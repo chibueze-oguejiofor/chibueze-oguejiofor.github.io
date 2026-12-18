@@ -1,8 +1,9 @@
-// Bio page academic timeline: a heading on the page, then one black card per
-// degree (the navbar's black) with white text and the years in gold. A thin
-// gold connector runs down through the cards' ring markers, showing in the
-// gaps between cards. Hovering a card turns its degree title gold and fills
-// its marker, like the navbar links. Nothing moves on hover.
+// Bio page academic timeline: a heading on the page, then one white card per
+// degree drawn as a thin black outline (the navbar's black), with dark text
+// and the years in dark gold. A thin gold connector runs down through the
+// cards' ring markers, showing in the gaps between cards. Hovering a card
+// turns its degree title dark gold and fills its marker. Nothing moves on
+// hover. (Dec 2026: the owner preferred this outline to black filled cards.)
 .bio-timeline-section {
   margin-top: 60px;
 }
@@ -25,12 +26,14 @@
   }
 }
 
-// Geometry: a card has $tl-pad-y of padding above its first line, and a
-// 1.5em line, so the first line's centre is 0.75em below the padding. The
-// 16px marker sits $tl-marker-x in from the card's left edge, centred on
-// that line; the connector is a 2px strip through the markers' centres
-// (x = $tl-marker-x + 7px .. + 9px). Cards are opaque and painted above it,
-// so it only shows in the gaps.
+// Geometry: a card has a $tl-border outline and $tl-pad-y of padding above
+// its first line, and a 1.5em line, so the first line's centre is 0.75em
+// below the padding. The 16px marker sits $tl-marker-x in from the card's
+// padding edge (just inside the outline), centred on that line; the
+// connector is a 2px strip through the markers' centres
+// (x = $tl-border + $tl-marker-x + 7px .. + 9px). Cards are opaque and
+// painted above it, so it only shows in the gaps.
+$tl-border: 1px;
 $tl-pad-y: 22px;
 $tl-marker-x: 24px;
 $tl-marker-x-sm: 16px;
@@ -44,7 +47,7 @@ $tl-marker-x-sm: 16px;
     position: absolute;
     top: $tl-pad-y;
     bottom: $tl-pad-y;
-    left: $tl-marker-x + 7px;
+    left: $tl-border + $tl-marker-x + 7px;
     width: 2px;
     background: $primary;
   }
@@ -52,12 +55,13 @@ $tl-marker-x-sm: 16px;
     position: relative;
     margin-bottom: 18px;
     padding: $tl-pad-y 30px ($tl-pad-y + 2px) ($tl-marker-x + 16px + 22px);
+    border: $tl-border solid $ink;
     border-radius: 8px;
     text-align: left;
     font-size: 0.95em;
     line-height: 1.5;
-    color: rgba($white, 0.9);
-    background: $ink;
+    color: $text;
+    background: $white;
     &:last-child {
       margin-bottom: 0;
     }
@@ -71,7 +75,7 @@ $tl-marker-x-sm: 16px;
       height: 16px;
       border: 2px solid $primary;
       border-radius: 50%;
-      background: $ink;
+      background: $white;
       transition: background 0.2s;
     }
     p {
@@ -81,16 +85,14 @@ $tl-marker-x-sm: 16px;
     // Degree title, then the years
     b {
       font-weight: 600;
-      color: $white;
+      color: $ink;
       transition: color 0.2s;
     }
-    // The year range never breaks across lines
+    // The year range never breaks across lines. Dark gold: the brand gold is
+    // too light for text on white.
     p b + b {
-      color: $primary;
+      color: $gold-ink;
       white-space: nowrap;
-    }
-    em {
-      color: rgba($white, 0.84);
     }
     u {
       text-decoration-color: $primary;
@@ -98,19 +100,11 @@ $tl-marker-x-sm: 16px;
       text-underline-offset: 3px;
     }
     a {
-      color: $gold-light;
-      text-decoration: underline;
-      text-decoration-color: rgba($gold-light, 0.6);
-      text-underline-offset: 3px;
-      transition: color 0.2s;
-      &:hover,
-      &:focus {
-        color: $white;
-      }
+      @include text-link;
     }
     &:hover {
       b {
-        color: $primary;
+        color: $gold-ink;
       }
       &::before {
         background: $primary;
@@ -127,7 +121,7 @@ $tl-marker-x-sm: 16px;
   }
   .bio-timeline {
     &::before {
-      left: $tl-marker-x-sm + 7px;
+      left: $tl-border + $tl-marker-x-sm + 7px;
     }
     .bio-timeline-item {
       padding: 20px 20px 22px ($tl-marker-x-sm + 16px + 14px);

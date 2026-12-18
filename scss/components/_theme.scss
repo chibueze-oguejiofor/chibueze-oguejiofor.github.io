@@ -261,15 +261,31 @@ html.dark-mode {
   .bio-timeline-heading {
     color: $white;
   }
-  // Cards go one step blacker than the page, with a hairline edge
+  // Cards: the page colour inside a light-gray outline. The hovers are
+  // restated here, since these rest-state rules outrank the light :hover ones
   .bio-timeline .bio-timeline-item {
-    background: $dark-ink;
-    box-shadow: 0 0 0 1px $dark-hairline;
+    background: $dark-page;
+    border-color: $dark-muted;
+    color: $dark-text;
     &::before {
-      background: $dark-ink;
+      background: $dark-page;
     }
-    &:hover::before {
-      background: $primary;
+    b {
+      color: $white;
+    }
+    p b + b {
+      color: $primary;
+    }
+    a {
+      @include dark-text-link;
+    }
+    &:hover {
+      b {
+        color: $primary;
+      }
+      &::before {
+        background: $primary;
+      }
     }
   }
 

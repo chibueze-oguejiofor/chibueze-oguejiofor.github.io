@@ -24,7 +24,7 @@ $gold-dark: #8c7535; // ND dark gold (reference value)
 // WCAG AA, so text uses this slightly deeper shade (5.4:1).
 $gold-ink: #7d6830;
 
-$ink: $gray-900; // the "black" of the navbar, timeline cards, footer, buttons
+$ink: $gray-900; // the "black" of the navbar, footer, buttons and timeline card outlines
 $text: #2b2b2b; // body text on white
 $muted: #5f6368; // secondary text on white (6:1)
 $hairline: #e5e5e5; // rules and card frames on white
@@ -32,7 +32,7 @@ $hairline: #e5e5e5; // rules and card frames on white
 // Dark-mode palette (applied in components/_theme.scss)
 $dark-page: #121416;
 $dark-surface: #1b1e22;
-$dark-ink: #0b0c0d; // navbar / timeline cards / footer: one step blacker than the page
+$dark-ink: #0b0c0d; // navbar / footer: one step blacker than the page
 $dark-hairline: #2c3136;
 $dark-text: #e8e8e8;
 $dark-muted: #a9b0b7;
