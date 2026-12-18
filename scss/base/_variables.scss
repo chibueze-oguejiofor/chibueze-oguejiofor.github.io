@@ -14,4 +14,30 @@ $gray-800: #343a40 !default;
 $gray-900: #212529 !default;
 $black: #000 !default;
 
-$primary: #fed136 !default;
+// Gold + black palette. The golds are the University of Notre Dame brand
+// values as defined in nd.edu's stylesheet (--brand-gold, --brand-gold-light,
+// --brand-gold-dark).
+$primary: #ae9142 !default; // ND brand gold: accents, rules, gold text on black
+$gold-light: #ddc278; // link text on dark backgrounds
+$gold-dark: #8c7535; // ND dark gold (reference value)
+// Gold-toned text on white. ND's dark gold is 4.46:1 on #fff, just short of
+// WCAG AA, so text uses this slightly deeper shade (5.4:1).
+$gold-ink: #7d6830;
+
+$ink: $gray-900; // the "black" of the navbar, timeline cards, footer, buttons
+$text: #2b2b2b; // body text on white
+$muted: #5f6368; // secondary text on white (6:1)
+$hairline: #e5e5e5; // rules and card frames on white
+
+// Dark-mode palette (applied in components/_theme.scss)
+$dark-page: #121416;
+$dark-surface: #1b1e22;
+$dark-ink: #0b0c0d; // navbar / timeline cards / footer: one step blacker than the page
+$dark-hairline: #2c3136;
+$dark-text: #e8e8e8;
+$dark-muted: #a9b0b7;
+
+// Layout
+$nav-h: 75px; // fixed navbar height from 992px up (72px bar + 3px gold rule)
+$nav-h-mobile: 63px; // collapsed navbar height below 992px
+$container-max: 1380px;

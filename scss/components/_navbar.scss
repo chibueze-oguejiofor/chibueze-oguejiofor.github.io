@@ -1,109 +1,383 @@
-// Styling for the navbar
+// Navbar. Arrangement follows the IAS header: name at the left, tracked
+// uppercase links with drop-down section menus, and a labelled Search button
+// at the far right. Colours are the site's own: black bar, gold name, white
+// links that turn gold on hover.
+//
+// The bar is a constant height (no scroll-shrink) and its inner .container
+// shares the page container's width and gutters, so the name's left edge and
+// the last control's right edge line up with the page content.
 #mainNav {
-  background-color: $gray-900;
-  .navbar-toggler {
-    font-size: 12px;
-    right: 0;
-    padding: 13px;
-    text-transform: uppercase;
-    color: white;
-    border: 0;
-    background-color: $primary;
-    @include heading-font;
+  padding: 0;
+  background-color: $ink;
+  border-top: 3px solid $primary;
+  @include body-font;
+
+  // Bootstrap zeroes this container's padding below 992px; restate the page
+  // container's gutters so the edges align at every width.
+  > .container {
+    min-height: $nav-h-mobile - 3px;
+    padding-right: 20px;
+    padding-left: 20px;
+    @media (min-width: 576px) {
+      padding-right: 15px;
+      padding-left: 15px;
+    }
   }
+
   .navbar-brand {
+    // Fluid below 992px so the name and the menu button share one row on
+    // every phone (down to 320px wide)
+    margin-right: 0.5rem;
+    padding: 0;
+    font-size: clamp(0.95rem, 4.6vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
     color: $primary;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    @include script-font;
+    @include heading-font-text;
     &.active,
     &:active,
     &:focus,
     &:hover {
-      color: darken($primary, 10%);
+      color: $gold-light;
     }
   }
+
+  .navbar-toggler {
+    padding: 7px 11px;
+    font-size: 17px;
+    line-height: 1;
+    color: $white;
+    border: 1px solid rgba($white, 0.4);
+    border-radius: 2px;
+    background-color: transparent;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+    &:hover,
+    &:focus {
+      color: $ink;
+      border-color: $primary;
+      background-color: $primary;
+      outline: none;
+    }
+  }
+
   .navbar-nav {
     .nav-item {
       .nav-link {
-        font-size: 13px;
-        font-weight: 500;
-        padding: 0.75em 0;
-        letter-spacing: 1.5px;
+        position: relative;
+        padding: 13px 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 22px;
+        letter-spacing: 2px;
         text-transform: uppercase;
+        @include caps-size-adjust;
         white-space: nowrap;
-        color: white;
-        @include heading-font;
+        color: $white;
+        transition: color 0.2s, background-size 0.3s ease, background-color 0.2s, border-color 0.2s;
         &.active,
-        &:hover {
+        &:hover,
+        &:focus {
           color: $primary;
         }
       }
     }
   }
-}
-@media(min-width:992px) {
-  #mainNav {
-    padding-top: 25px;
-    padding-bottom: 25px;
-    -webkit-transition: padding-top 0.3s, padding-bottom 0.3s;
-    -moz-transition: padding-top 0.3s, padding-bottom 0.3s;
-    transition: padding-top 0.3s, padding-bottom 0.3s;
-    border: none;
-    background-color: $gray-900;
-    .navbar-brand {
-      font-size: 1.75rem;
-      -webkit-transition: all 0.3s;
-      -moz-transition: all 0.3s;
-      transition: all 0.3s;
-    }
-    .navbar-nav {
-      .nav-item {
-        .nav-link {
-          padding: 1.1em 1em !important;
-        }
+
+  // Section links under each page link
+  .submenu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    a {
+      display: block;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      color: rgba($white, 0.88);
+      text-decoration: none;
+      transition: color 0.2s;
+      &:hover,
+      &:focus {
+        color: $primary;
+        text-decoration: none;
       }
     }
-    &.navbar-shrink {
-      padding-top: 0;
-      padding-bottom: 0;
-      background-color: $gray-900;
-      .navbar-brand {
-        font-size: 1.25rem;
-        padding: 12px 0;
+  }
+  .submenu-toggle {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $white;
+    cursor: pointer;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -3px 0 0 -5px;
+      border-top: 6px solid currentColor;
+      border-right: 5px solid transparent;
+      border-left: 5px solid transparent;
+      transition: transform 0.2s;
+    }
+    &:hover,
+    &:focus {
+      color: $primary;
+      outline: none;
+    }
+  }
+
+  .nav-search i {
+    margin-right: 9px;
+    font-size: 0.8125rem;
+    color: $primary;
+    transition: color 0.2s;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Below 992px: hamburger menu. Links stack; a caret button beside each page
+// link expands its section list.
+// ---------------------------------------------------------------------------
+@media (max-width: 991.98px) {
+  #mainNav {
+    .navbar-collapse {
+      max-height: calc(100vh - #{$nav-h-mobile});
+      overflow-y: auto;
+    }
+    .navbar-nav {
+      padding: 4px 0 14px;
+      .nav-item {
+        border-top: 1px solid rgba($white, 0.12);
+      }
+    }
+    .has-submenu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      > .nav-link {
+        flex: 1 1 auto;
+      }
+      > .submenu {
+        display: none;
+        flex: 0 0 100%;
+        padding: 0 0 12px 16px;
+        border-left: 2px solid rgba($primary, 0.6);
+        margin: 0 0 12px 2px;
+        a {
+          padding: 7px 0;
+        }
+      }
+      &.expanded > .submenu {
+        display: block;
+      }
+      &.expanded > .submenu-toggle::before {
+        transform: rotate(180deg);
       }
     }
   }
 }
-// Keep every nav link (esp. "Satellite Products") on one line: the row must
-// actually fit, or the nowrap above would push the icon buttons off-screen.
-// 992–1199px: container is 960px — cap the unshrunk brand and tighten links
-// (the .navbar-shrink brand rule above still wins via higher specificity).
-@media(min-width:992px) and (max-width: 1199.98px) {
+
+// ---------------------------------------------------------------------------
+// 992px and up: one row. Each page link opens its section list on hover or
+// keyboard focus.
+// ---------------------------------------------------------------------------
+@media (min-width: 992px) {
   #mainNav {
+    > .container {
+      min-height: $nav-h - 3px;
+    }
     .navbar-brand {
-      font-size: 1.4rem;
+      margin-right: 1.5rem;
+      font-size: 1.5rem;
     }
     .navbar-nav {
+      align-items: center;
       .nav-item {
         .nav-link {
-          padding: 1.1em 0.5em !important;
-          letter-spacing: 1px;
+          // Full bar height, so the drop-down hangs flush from the bar's edge
+          padding: 25px 17px;
+          // Gold underline under the link text: grows in on hover, stays on
+          // the current page's link. Sized to the content box (the 2px taken
+          // off is the trailing letter-space).
+          background-image: linear-gradient($primary, $primary);
+          background-repeat: no-repeat;
+          background-origin: content-box;
+          background-position: 0 calc(100% + 7px);
+          background-size: 0 2px;
+          &.active,
+          &:hover,
+          &:focus {
+            background-size: calc(100% - 2px) 2px;
+          }
         }
       }
+    }
+    .navbar-nav .nav-item.has-submenu {
+      position: relative;
+      // Caret in the link's right padding
+      > .nav-link {
+        padding-right: 35px;
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          right: 15px;
+          margin-top: -2px;
+          border-top: 5px solid currentColor;
+          border-right: 4px solid transparent;
+          border-left: 4px solid transparent;
+          transition: transform 0.2s;
+        }
+      }
+      &:hover > .nav-link,
+      &:focus-within > .nav-link {
+        color: $primary;
+        background-size: calc(100% - 2px) 2px;
+        &::after {
+          transform: rotate(180deg);
+        }
+      }
+      > .submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 1035;
+        min-width: 270px;
+        max-width: 340px;
+        padding: 20px 24px 22px;
+        background: $ink;
+        border-top: 3px solid $primary;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        li + li {
+          margin-top: 12px;
+        }
+      }
+      // The last page link's menu opens leftward so it stays inside the page
+      > .submenu-right {
+        right: 0;
+        left: auto;
+      }
+      &:hover > .submenu,
+      &:focus-within > .submenu {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+    .submenu-toggle {
+      display: none;
+    }
+
+    // Search: outlined gold button that fills on hover and while its panel is open
+    .navbar-nav .nav-item .nav-link.nav-search {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 14px;
+      padding: 8px 15px 8px 16px;
+      border: 1px solid rgba($primary, 0.8);
+      border-radius: 2px;
+      background-image: none;
+      line-height: 20px;
+      &:hover,
+      &:focus,
+      &[aria-expanded='true'] {
+        color: $ink;
+        border-color: $primary;
+        background-color: $primary;
+        i {
+          color: $ink;
+        }
+      }
+    }
+    // Theme toggle: last control, flush with the container's right edge
+    .navbar-nav .nav-item .nav-link#theme-toggle {
+      padding-right: 0;
+      padding-left: 18px;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      background-image: none;
     }
   }
 }
-// ≥1200px: the full-size row overflows the 1140px container by a few px at
-// page top (unshrunk brand) — slightly tighter link gaps close the deficit.
-@media(min-width:1200px) {
+
+// The full-size row is about 1150px wide, so it only fits once the 92% page
+// container reaches that (viewports from 1320px). Below that it steps down
+// twice; each step must keep every link on one line with a clear gap after
+// the name.
+//
+// 1200–1319px: slightly smaller name, tighter gaps and tracking.
+@media (min-width: 1200px) and (max-width: 1319.98px) {
   #mainNav {
-    .navbar-nav {
-      .nav-item {
-        .nav-link {
-          padding: 1.1em 0.75em !important;
-        }
+    .navbar-brand {
+      margin-right: 1rem;
+      font-size: 1.3rem;
+    }
+    .navbar-nav .nav-item .nav-link {
+      padding-right: 11px;
+      padding-left: 11px;
+      letter-spacing: 1.5px;
+    }
+    .navbar-nav .nav-item.has-submenu > .nav-link {
+      padding-right: 27px;
+      &::after {
+        right: 10px;
       }
+    }
+    .navbar-nav .nav-item .nav-link.nav-search {
+      margin-left: 10px;
+      padding: 8px 13px 8px 14px;
+    }
+    .navbar-nav .nav-item .nav-link#theme-toggle {
+      padding-right: 0;
+      padding-left: 14px;
+    }
+  }
+}
+
+// 992–1199px: tracking and gaps tighten further, the name shrinks and Search
+// drops its label.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #mainNav {
+    .navbar-brand {
+      margin-right: 0.75rem;
+      font-size: 1.2rem;
+    }
+    .navbar-nav .nav-item .nav-link {
+      padding-right: 9px;
+      padding-left: 9px;
+      font-size: 0.8125rem;
+      letter-spacing: 1.2px;
+    }
+    .navbar-nav .nav-item.has-submenu > .nav-link {
+      padding-right: 23px;
+      &::after {
+        right: 7px;
+      }
+    }
+    .navbar-nav .nav-item .nav-link.nav-search {
+      margin-left: 8px;
+      padding: 8px 11px;
+      i {
+        margin-right: 0;
+      }
+      .nav-search-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+    }
+    .navbar-nav .nav-item .nav-link#theme-toggle {
+      padding-left: 12px;
     }
   }
 }

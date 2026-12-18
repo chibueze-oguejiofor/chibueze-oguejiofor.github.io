@@ -6,24 +6,56 @@
     $('.navbar-collapse').collapse('hide');
   });
 
-  // Collapse Navbar
-  var navbarCollapse = function() {
-    if ($("#mainNav").offset().top > 100) {
-      $("#mainNav").addClass("navbar-shrink");
-    } else {
-      $("#mainNav").removeClass("navbar-shrink");
-    }
-  };
-  // Collapse now if page is not at top
-  navbarCollapse();
-  // Collapse the navbar when page is scrolled
-  $(window).scroll(navbarCollapse);
-
   // Highlight active nav item based on current page
   var page = window.location.pathname.split('/').pop() || 'index.html';
   $('.navbar-nav .nav-link').each(function() {
     if ($(this).attr('href') === page) {
       $(this).addClass('active');
+    }
+  });
+
+  // Navbar section menus. From 992px up they open on hover / keyboard focus
+  // (CSS only); in the hamburger menu the caret button beside each page link
+  // expands its list.
+  $('.submenu-toggle').click(function() {
+    var $item = $(this).closest('.has-submenu');
+    var open = !$item.hasClass('expanded');
+    $item.toggleClass('expanded', open);
+    $(this).attr('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Section links that name a portfolio pop-up (research.html#portfolioModal4)
+  // open that pop-up: on arrival from another page, and directly when already
+  // on the page.
+  var showModalFor = function(hash) {
+    if (!/^#portfolioModal\d+$/.test(hash || '')) {
+      return false;
+    }
+    var $modal = $(hash);
+    if (!$modal.length || !$modal.hasClass('portfolio-modal')) {
+      return false;
+    }
+    $modal.modal('show');
+    return true;
+  };
+  $('.submenu a').click(function(e) {
+    var parts = ($(this).attr('href') || '').split('#');
+    if (parts.length === 2 && parts[0] === page && showModalFor('#' + parts[1])) {
+      e.preventDefault();
+    }
+    // Drop focus so the hover/focus menu closes once the pointer leaves
+    this.blur();
+    $('.navbar-collapse').collapse('hide');
+  });
+  showModalFor(window.location.hash);
+  $(window).on('hashchange', function() {
+    showModalFor(window.location.hash);
+  });
+  // Clear the pop-up's hash on close, so reloading doesn't reopen it and the
+  // same section link works again
+  $('.portfolio-modal').on('hidden.bs.modal', function() {
+    if (window.location.hash === '#' + this.id && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   });
 
@@ -88,13 +120,19 @@
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
 
+  // The search panel drops from the navbar under the Search button; it is
+  // built on first use.
   var $searchOverlay = null;
+
+  var searchIsOpen = function() {
+    return !!$searchOverlay && $searchOverlay.hasClass('active');
+  };
 
   var closeSearch = function() {
     if ($searchOverlay) {
       $searchOverlay.removeClass('active');
-      $('body').removeClass('search-open');
     }
+    $('#search-toggle').attr('aria-expanded', 'false');
   };
 
   var renderResults = function(query) {
@@ -136,8 +174,10 @@
   };
 
   var buildSearchOverlay = function() {
+    // The .container lines the panel's right edge up with the page content
     $searchOverlay = $(
       '<div class="site-search-overlay" role="dialog" aria-label="Site search">' +
+      '<div class="container">' +
       '<div class="site-search-box">' +
       '<div class="site-search-input-wrap">' +
       '<input type="text" class="site-search-input" placeholder="Search this site…" aria-label="Search this site" autocomplete="off">' +
@@ -145,13 +185,9 @@
       '</div>' +
       '<ul class="site-search-results"></ul>' +
       '</div>' +
+      '</div>' +
       '</div>'
     ).appendTo('body');
-    $searchOverlay.on('click', function(e) {
-      if (e.target === this) {
-        closeSearch();
-      }
-    });
     $searchOverlay.find('.site-search-close').click(closeSearch);
     $searchOverlay.find('.site-search-input').on('input', function() {
       renderResults($(this).val());
@@ -170,20 +206,33 @@
       buildSearchOverlay();
     }
     $searchOverlay.addClass('active');
-    $('body').addClass('search-open');
+    $('#search-toggle').attr('aria-expanded', 'true');
     $searchOverlay.find('.site-search-input').val('').trigger('focus');
     $searchOverlay.find('.site-search-results').empty();
   };
 
+  // The Search button toggles the panel
   $('#search-toggle').click(function(e) {
     e.preventDefault();
     $('.navbar-collapse').collapse('hide');
-    openSearch();
+    if (searchIsOpen()) {
+      closeSearch();
+    } else {
+      openSearch();
+    }
+  });
+
+  // Clicking anywhere outside the panel closes it
+  $(document).on('click', function(e) {
+    if (searchIsOpen() && !$(e.target).closest('.site-search-box, #search-toggle').length) {
+      closeSearch();
+    }
   });
 
   $(document).keydown(function(e) {
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' && searchIsOpen()) {
       closeSearch();
+      $('#search-toggle').trigger('focus');
     }
   });
 

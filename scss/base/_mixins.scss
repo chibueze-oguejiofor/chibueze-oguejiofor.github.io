@@ -1,31 +1,98 @@
-// Font Mixins — two families, mirroring the eric-weinstein.com type system:
-// Source Serif 4 for body/prose/item text, Inter for headings, nav and labels.
-$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+// Font mixins. Two families, mirroring the type system of the IAS site
+// (ias.edu), which sets text in Gill Sans Nova and headings in Bodoni URW.
+// Both of those are Adobe-licensed, so:
+//  - text uses the Gill Sans that ships with macOS / iOS / iPadOS (and Gill
+//    Sans MT from Office on Windows), falling back to Lato from Google Fonts;
+//  - headings use Bodoni Moda from Google Fonts.
+$font-sans: 'Gill Sans Nova', 'Gill Sans', 'Gill Sans MT', 'Lato', 'Helvetica Neue', Arial, sans-serif;
+$font-display: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, 'Times New Roman', serif;
 
-@mixin serif-font {
-  font-family: $font-serif;
-}
+// Gill Sans has a small x-height (0.449 of the em, measured in Chrome), so it
+// is set large (21px body). `font-size-adjust` pins that x-height ratio:
+// Gill Sans renders unchanged, while the Lato fallback (x-height 0.506) is
+// scaled down to the same apparent size instead of looking oversized.
+$sans-x-height: 0.449;
+// Capital height of Gill Sans (0.682 of the em; Lato's is 0.717).
+$sans-cap-height: 0.682;
+
 @mixin body-font {
-  font-family: $font-serif;
+  font-family: $font-sans;
+  font-size-adjust: $sans-x-height;
+}
+// For text set in capitals (nav links, buttons, small labels) the x-height is
+// the wrong yardstick: matching it leaves Lato's capitals about 7% shorter
+// than Gill Sans's. Match the capital height instead. Browsers without the
+// two-value syntax keep the inherited x-height adjustment.
+@mixin caps-size-adjust {
+  font-size-adjust: cap-height $sans-cap-height;
+}
+// Kept under its old name: every former serif call site is now body text.
+@mixin serif-font {
+  @include body-font;
+}
+// Display cut, for the big page titles and modal titles: Bodoni Moda's
+// optical-size axis follows the font size, giving the high-contrast strokes.
+@mixin heading-font {
+  font-family: $font-display;
+  font-size-adjust: none;
+  font-optical-sizing: auto;
+}
+// Text cut, for every heading of about 28px and under (group titles, tile
+// titles, the timeline heading, the navbar name): the optical size is pinned
+// low, which thickens Bodoni's hairlines so hyphens, commas and thin strokes
+// stay legible at small sizes and on non-retina screens.
+@mixin heading-font-text {
+  font-family: $font-display;
+  font-size-adjust: none;
+  font-variation-settings: 'opsz' 8;
 }
 @mixin script-font {
-  font-family: $font-sans;
+  @include heading-font-text;
 }
-@mixin heading-font {
-  font-family: $font-sans;
-}
-// Small tracked uppercase label (the reference site's section-label /
-// attribution treatment). Inner <b> inherits the weight so Bootstrap's
-// `b { font-weight: bolder }` can't push it to an unloaded 700.
+// Small tracked uppercase label (nav links, footer label, link labels).
+// Inner <b> inherits the weight so Bootstrap's `b { font-weight: bolder }`
+// can't push it heavier.
 @mixin label-font {
-  @include heading-font;
-  font-weight: 500;
-  font-size: 0.78rem;
+  @include body-font;
+  font-weight: 600;
+  font-size: 0.875rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  @include caps-size-adjust;
+  letter-spacing: 2px;
   b,
   strong {
     font-weight: inherit;
+  }
+}
+// Link inside running text: the text colour with a gold underline. Gold-coloured
+// text is reserved for dark backgrounds, where it has enough contrast.
+@mixin text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: $primary;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+  &:hover,
+  &:focus {
+    color: $gold-ink;
+    text-decoration-color: $gold-ink;
+  }
+}
+// Small tracked uppercase link (publication links, card DOI links), after the
+// IAS publication-list link treatment.
+@mixin label-link {
+  @include label-font;
+  font-size: 0.8125rem;
+  color: $text;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid $primary;
+  transition: color 0.2s, border-color 0.2s;
+  &:hover,
+  &:focus {
+    color: $gold-ink;
+    border-bottom-color: $gold-ink;
+    text-decoration: none;
   }
 }

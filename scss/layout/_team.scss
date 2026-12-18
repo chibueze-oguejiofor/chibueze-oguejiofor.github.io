@@ -1,18 +1,73 @@
-// Styling for the team section
-.team-member {
-  margin-bottom: 50px;
+// Bio page profile: two columns from 992px up. The left column (headshot,
+// role, profile buttons) stays in view while the right column (bio text,
+// timeline panel, CV line) scrolls; below 992px they stack and the left
+// column's content is centred above the text.
+.profile {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  column-gap: 80px;
+  align-items: start;
+}
+.profile-aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 56px);
   text-align: center;
+}
+.profile-main {
+  min-width: 0;
+}
+// Headshot: circular, inside a thin gold ring
+.profile-photo {
+  display: inline-block;
+  border-radius: 50%;
   img {
-    width: 225px;
-    height: 225px;
-    border: 7px solid fade-out($black, 0.9);
+    display: block;
+    width: 240px;
+    height: 240px;
+    padding: 6px;
+    border: 2px solid $primary;
+    border-radius: 50%;
+    background: $white;
+    object-fit: cover;
   }
-  h4 {
-    margin-top: 25px;
+}
+.bio-prose {
+  a {
+    @include text-link;
+  }
+  p:last-child {
     margin-bottom: 0;
-    text-transform: none;
   }
-  p {
-    margin-top: 0;
+}
+// "View complete CV here."
+.bio-cv {
+  margin: 44px 0 0;
+  a {
+    @include text-link;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .profile {
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 52px;
+  }
+  .profile-photo img {
+    width: 200px;
+    height: 200px;
+  }
+}
+@media (max-width: 991.98px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+  .profile-aside {
+    position: static;
+  }
+}
+// Short windows: the left column would not fit under the navbar, so let it scroll
+@media (min-width: 992px) and (max-height: 620px) {
+  .profile-aside {
+    position: static;
   }
 }

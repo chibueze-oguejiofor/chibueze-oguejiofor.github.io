@@ -15,12 +15,13 @@
       flex-direction: column;
       flex: 1 1 auto;
       width: 100%;
-      max-width: 400px;
+      // No width cap: the tile fills its column of the wide page grid
+      max-width: none;
       margin: 0 auto;
-      // Hairline frame (same as .bio-timeline-item); hover lifts the tile 4px with
-      // a soft shadow (modeled on profconradi.com's .gallery-item) and darkens the
-      // frame to #333 like the timeline boxes — no scale, no yellow ring.
-      border: 1px solid #e8e8e8;
+      // Hairline frame; hover lifts the tile 4px with a soft shadow (modeled on
+      // profconradi.com's .gallery-item) and darkens the frame to #333.
+      // No scale, no coloured ring.
+      border: 1px solid $hairline;
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       &:hover {
         transform: translateY(-4px);
@@ -35,6 +36,10 @@
       max-width: none;
       margin: 0;
       cursor: pointer;
+      // The thumbnails are figures drawn for a white page and some are
+      // transparent PNGs: a white backing keeps their black axis labels
+      // readable in dark mode too.
+      background-color: $white;
       img {
         display: block;
         width: 100%;
@@ -49,28 +54,33 @@
       width: 100%;
       max-width: none;
       margin: 0;
-      padding: 25px;
-      text-align: center;
+      padding: 24px 26px 26px;
+      text-align: left;
       background-color: $white;
+      // Tile title: the IAS h3
       h4 {
-        margin: 0;
+        margin: 0 0 8px;
         text-transform: none;
-        font-size: 1.05rem;
-        font-weight: 600;
-        @include serif-font;
+        font-size: 1.4375rem;
+        font-weight: 500;
+        line-height: 1.25;
+        @include heading-font-text;
       }
       p {
-        font-size: 0.95rem;
-        font-style: italic;
+        font-size: 18px;
+        line-height: 1.45;
         margin: 0;
-        @include serif-font;
+        @include body-font;
       }
-      // Trailing DOI link (research page): pin to the caption's bottom edge
+      // Trailing DOI link (research page): pinned to the caption's bottom edge
       > a {
-        align-self: center;
+        align-self: flex-start;
         margin-top: auto;
-        padding-top: 0.35rem;
-        font-size: 0.95rem;
+        @include label-link;
+      }
+      // Keeps the link clear of the description when the caption has no slack
+      p:not(:last-child) {
+        margin-bottom: 18px;
       }
     }
   }
@@ -94,6 +104,18 @@
     }
   }
 }
+// 768–991px: three tiles share a narrow row, so the caption text steps down
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .page-section .portfolio-item .portfolio-caption {
+    padding: 18px 18px 20px;
+    h4 {
+      font-size: 1.2rem;
+    }
+    p {
+      font-size: 16px;
+    }
+  }
+}
 
 .portfolio-modal {
   .modal-dialog {
@@ -101,28 +123,35 @@
     max-width: 100vw;
   }
   .modal-content {
-    padding: 100px 0;
+    padding: 90px 0 80px;
     text-align: center;
     h2 {
-      font-size: 2.2rem;
-      font-weight: 700;
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.15;
       letter-spacing: 0.02em;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
+      @media (max-width: 767.98px) {
+        font-size: 1.9rem;
+      }
       @media (max-width: 575.98px) {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
       }
     }
     p {
-      margin-bottom: 30px;
+      margin-bottom: 1.5625rem;
     }
     p.item-intro,
     p.item-note {
-      font-size: 1.08rem;
       font-style: italic;
-      @include serif-font;
+      @include body-font;
     }
     p.item-intro {
-      margin: 20px 0 30px;
+      margin: 0 0 32px;
+    }
+    // Links in the modal text ("published", "contact me")
+    p a {
+      @include text-link;
     }
     .modal-abstract {
       text-align: left;
@@ -133,6 +162,15 @@
     }
     img {
       margin-bottom: 30px;
+    }
+    // The MP4s carry fixed 650px width/height attributes. Cap the width to the
+    // dialog and let the height follow the video's own proportions, so a
+    // narrow screen gets a scaled video rather than a 650px-tall empty box.
+    video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 30px;
     }
     button {
       cursor: pointer;

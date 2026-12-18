@@ -1,106 +1,140 @@
-// Spacing before the timeline heading
-// Scoped under .team-member to outrank its blanket `p { margin-top: 0 }`
-.bio-timeline-heading,
-.team-member p.bio-timeline-heading {
-  margin-top: 90px;
-  // Bold, underlined, uppercase Inter at body size (restores the pre-typography-pass look)
-  @include heading-font;
-  font-size: 1em;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: underline;
+// Bio page academic timeline: a heading on the page, then one black card per
+// degree (the navbar's black) with white text and the years in gold. A thin
+// gold connector runs down through the cards' ring markers, showing in the
+// gaps between cards. Hovering a card turns its degree title gold and fills
+// its marker, like the navbar links. Nothing moves on hover.
+.bio-timeline-section {
+  margin-top: 60px;
 }
 
-// Bio page academic timeline — vertical connector line running through the
-// degree badges' centres (box border 1px + badge left 14px + radius 15px =
-// 30px; 1 + 9 + 13 = 23px on phones). Boxes paint over it, so only the gap
-// segments between boxes are visible.
+.bio-timeline-heading {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: $black;
+  @include heading-font-text;
+  // Short gold rule, as under the page titles
+  &::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 16px;
+    background: $primary;
+  }
+}
+
+// Geometry: a card has $tl-pad-y of padding above its first line, and a
+// 1.5em line, so the first line's centre is 0.75em below the padding. The
+// 16px marker sits $tl-marker-x in from the card's left edge, centred on
+// that line; the connector is a 2px strip through the markers' centres
+// (x = $tl-marker-x + 7px .. + 9px). Cards are opaque and painted above it,
+// so it only shows in the gaps.
+$tl-pad-y: 22px;
+$tl-marker-x: 24px;
+$tl-marker-x-sm: 16px;
 .bio-timeline {
-  list-style: none;
-  padding: 0;
   position: relative;
-  margin: 30px 0;
-  &:before {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 30px;
-    transform: translateX(-50%);
+    top: $tl-pad-y;
+    bottom: $tl-pad-y;
+    left: $tl-marker-x + 7px;
     width: 2px;
-    height: 100%;
-    background: #ddd;
-    @media (max-width: 575.98px) {
-      left: 23px;
-    }
+    background: $primary;
   }
   .bio-timeline-item {
     position: relative;
-    // Left-aligned text (overrides .team-member's centring); the wide left
-    // padding is the degree badge's gutter (badge at left 14px + 30px + 12px
-    // gap = 56px; 9 + 26 + 9 = 44px on phones).
+    margin-bottom: 18px;
+    padding: $tl-pad-y 30px ($tl-pad-y + 2px) ($tl-marker-x + 16px + 22px);
+    border-radius: 8px;
     text-align: left;
-    padding: 20px 24px 20px 56px;
-    margin-bottom: 48px;
-    background: #f5f5f5;
-    border: 1px solid #e8e8e8;
-    border-radius: 6px;
-    @media (max-width: 575.98px) {
-      padding: 18px 18px 18px 44px;
-    }
-    // Hover is a flat highlight mirroring the GitHub profile pill
-    // (.github-link:hover in base/_page.scss) — no transform, so nothing moves.
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    &:hover {
-      border-color: #333;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-    // Degree marker: round gray badge holding the Font Awesome graduation cap
-    // (same `fa-graduation-cap` glyph as the Google Scholar profile button),
-    // inset inside the box's top-left corner and vertically centred on the
-    // first (degree-title) line: padding-top 20 + half a 27.2px line = 33.6,
-    // minus half the 30px badge ≈ 19px. The box's symmetric side padding
-    // reserves the space so centred text never runs under it.
-    &:before {
-      content: "\f19d"; // fa-graduation-cap
-      font-family: "Font Awesome 5 Free";
-      font-weight: 900; // solid style — mandatory in FA5
-      font-style: normal;
-      font-variant: normal;
-      text-rendering: auto;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1;
-      font-size: 13px;
-      color: #fff;
-      position: absolute;
-      top: 19px;
-      left: 14px;
-      width: 30px;
-      height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: $gray-600;
-      @media (max-width: 575.98px) {
-        width: 26px;
-        height: 26px;
-        font-size: 12px;
-        left: 9px; // 18 + 13.6 − 13 ≈ 19px top still holds
-      }
-    }
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: rgba($white, 0.9);
+    background: $ink;
     &:last-child {
       margin-bottom: 0;
     }
+    // Ring marker
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(#{$tl-pad-y} + 0.75em - 8px);
+      left: $tl-marker-x;
+      width: 16px;
+      height: 16px;
+      border: 2px solid $primary;
+      border-radius: 50%;
+      background: $ink;
+      transition: background 0.2s;
+    }
     p {
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.5;
     }
+    // Degree title, then the years
     b {
       font-weight: 600;
+      color: $white;
+      transition: color 0.2s;
+    }
+    // The year range never breaks across lines
+    p b + b {
+      color: $primary;
+      white-space: nowrap;
     }
     em {
-      color: $gray-700;
+      color: rgba($white, 0.84);
+    }
+    u {
+      text-decoration-color: $primary;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a {
+      color: $gold-light;
+      text-decoration: underline;
+      text-decoration-color: rgba($gold-light, 0.6);
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+      &:hover,
+      &:focus {
+        color: $white;
+      }
+    }
+    &:hover {
+      b {
+        color: $primary;
+      }
+      &::before {
+        background: $primary;
+      }
+    }
+  }
+}
+@media (max-width: 575.98px) {
+  .bio-timeline-section {
+    margin-top: 48px;
+  }
+  .bio-timeline-heading {
+    font-size: 1.5rem;
+  }
+  .bio-timeline {
+    &::before {
+      left: $tl-marker-x-sm + 7px;
+    }
+    .bio-timeline-item {
+      padding: 20px 20px 22px ($tl-marker-x-sm + 16px + 14px);
+      &::before {
+        top: calc(20px + 0.75em - 8px);
+        left: $tl-marker-x-sm;
+      }
     }
   }
 }

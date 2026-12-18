@@ -1,33 +1,46 @@
-// Dark/light theme + site search overlay
+// Dark/light theme + site search panel
 // The `dark-mode` class is set on <html> by an inline boot script in each
 // page's <head> (localStorage 'theme', falling back to prefers-color-scheme)
 // and toggled by #theme-toggle in js/agency.js.
 
 // ---------------------------------------------------------------------------
-// Search overlay (light mode)
+// Search panel. Built by js/agency.js; drops from the navbar under the Search
+// button (the IAS arrangement) instead of covering the page. It sits in a
+// zero-height fixed strip holding a .container, so its right edge lines up
+// with the page content and the Search button at every width. Always black
+// with white text, in both themes, like the navbar's drop-down menus.
 // ---------------------------------------------------------------------------
-body.search-open {
-  overflow: hidden;
-}
-
 .site-search-overlay {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
+  top: var(--nav-h);
   right: 0;
-  bottom: 0;
-  z-index: 2000;
-  background: rgba(33, 37, 41, 0.6);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  left: 0;
+  z-index: 1040;
+  height: 0;
   &.active {
     display: block;
   }
+  > .container {
+    position: relative;
+    height: 0;
+  }
   .site-search-box {
-    max-width: 640px;
-    margin: 12vh auto 0;
-    padding: 0 15px;
+    position: absolute;
+    top: 0;
+    right: 15px;
+    width: 460px;
+    max-width: calc(100% - 30px);
+    padding: 16px;
+    background: $ink;
+    border-top: 3px solid $primary;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+    @media (max-width: 575.98px) {
+      right: 20px;
+      left: 20px;
+      width: auto;
+      max-width: none;
+    }
   }
   .site-search-input-wrap {
     position: relative;
@@ -35,155 +48,236 @@ body.search-open {
   input.site-search-input {
     width: 100%;
     font-size: 18px;
-    @include heading-font;
-    padding: 14px 48px 14px 18px;
-    border: 1px solid #e8e8e8;
-    border-radius: 6px;
-    background: #fff;
-    color: #212529;
+    line-height: 1.4;
+    @include body-font;
+    padding: 10px 44px 10px 14px;
+    border: 2px solid $white;
+    border-radius: 0;
+    background: $white;
+    color: $text;
     outline: none;
+    &::placeholder {
+      color: $muted;
+    }
     &:focus {
       border-color: $primary;
     }
   }
   .site-search-close {
     position: absolute;
-    right: 6px;
+    right: 4px;
     top: 50%;
     transform: translateY(-50%);
     border: 0;
     background: transparent;
-    font-size: 20px;
+    font-size: 22px;
     line-height: 1;
-    color: $gray-600;
+    color: $muted;
     padding: 8px 12px;
     cursor: pointer;
-    &:hover {
-      color: #212529;
+    &:hover,
+    &:focus {
+      color: $black;
+      outline: none;
     }
   }
   ul.site-search-results {
     list-style: none;
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     padding: 0;
-    max-height: 55vh;
+    max-height: 60vh;
     overflow-y: auto;
-    border-radius: 6px;
+    &:empty {
+      margin: 0;
+    }
     li a {
       display: block;
-      padding: 12px 18px;
-      background: #fff;
-      border-bottom: 1px solid #e8e8e8;
-      color: #212529;
+      padding: 12px 8px;
+      border-top: 1px solid rgba($white, 0.14);
+      color: $white;
       text-decoration: none;
+      transition: background 0.2s;
       &:hover,
       &:focus {
-        background: #f5f5f5;
-        color: #212529;
+        background: rgba($white, 0.07);
+        color: $white;
+        outline: none;
+        // The highlighted row is lighter than the panel, where the brand
+        // gold drops to 4.1:1, so label and title step up to the light gold
+        .site-search-page,
+        .site-search-title {
+          color: $gold-light;
+        }
       }
     }
-    li:last-child a {
-      border-bottom: 0;
+    li:first-child a {
+      border-top: 0;
     }
     .site-search-page {
       display: block;
-      @include heading-font;
-      font-size: 11px;
+      @include body-font;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: $gray-600;
+      @include caps-size-adjust;
+      color: $primary;
       margin-bottom: 2px;
     }
     .site-search-title {
       display: block;
-      @include serif-font;
       font-weight: 600;
-      font-size: 15px;
-      line-height: 1.4;
+      font-size: 17px;
+      line-height: 1.35;
+      color: $white;
+      transition: color 0.2s;
     }
     .site-search-snippet {
       display: block;
-      font-size: 13px;
-      line-height: 1.5;
-      color: $gray-700;
+      margin-top: 2px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: rgba($white, 0.74);
       mark {
         background: rgba($primary, 0.5);
-        color: inherit;
+        color: $white;
         padding: 0 1px;
       }
     }
     li.site-search-empty {
-      padding: 12px 18px;
-      background: #fff;
-      border-radius: 6px;
-      color: $gray-600;
+      padding: 12px 8px 4px;
+      font-size: 17px;
+      color: rgba($white, 0.8);
     }
   }
 }
 
 // ---------------------------------------------------------------------------
 // Dark mode overrides
+//
+// Specificity note: every rule here starts with `html.dark-mode`, which adds
+// (0,1,1) to its selector. A dark REST-state rule therefore out-ranks the
+// matching light-mode :hover rule, so wherever a rest state is restyled below
+// and the light theme has a hover on the same property, the hover is restated.
 // ---------------------------------------------------------------------------
+@mixin dark-text-link {
+  color: $gold-light;
+  text-decoration-color: rgba($gold-light, 0.6);
+  &:hover,
+  &:focus {
+    color: $white;
+    text-decoration-color: $gold-light;
+  }
+}
+@mixin dark-label-link {
+  color: $dark-text;
+  border-bottom-color: $primary;
+  &:hover,
+  &:focus {
+    color: $gold-light;
+    border-bottom-color: $gold-light;
+  }
+}
+
 html.dark-mode {
   color-scheme: dark;
 
   body {
-    background-color: #1a1d21;
-    color: #e9ecef;
+    background-color: $dark-page;
+    color: $dark-text;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: $white;
+  }
+
+  a {
+    color: $dark-text;
+    &:hover {
+      color: $gold-light;
+    }
   }
 
   .text-muted {
-    color: #adb5bd !important;
+    color: $dark-muted !important;
   }
 
   .bg-offwhite {
-    background-color: #1a1d21 !important;
+    background-color: $dark-page !important;
   }
 
-  // Bio timeline boxes
-  .bio-timeline {
-    &:before {
-      background: #3a3f44;
+  // Navbar, drop-down menus and search panel: one step blacker than the page,
+  // with a hairline edge so they still read as separate surfaces
+  #mainNav {
+    background-color: $dark-ink;
+    box-shadow: 0 1px 0 $dark-hairline;
+  }
+  @media (min-width: 992px) {
+    // Spelled as in _navbar.scss: a shorter selector would lose to it
+    #mainNav .navbar-nav .nav-item.has-submenu > .submenu {
+      background: $dark-ink;
+      box-shadow: 0 0 0 1px $dark-hairline, 0 16px 32px rgba(0, 0, 0, 0.6);
     }
-    .bio-timeline-item {
-      background: #2a2e33;
-      border-color: #3a3f44;
-      // Dark counterpart of the .github-link hover. Must restate border/background:
-      // this rest-state rule out-specifies the light-mode :hover rule in _timeline.scss.
-      &:hover {
-        border-color: #adb5bd;
-        background: #3a3f44;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  .site-search-overlay {
+    .site-search-box {
+      background: $dark-ink;
+      box-shadow: 0 0 0 1px $dark-hairline, 0 16px 32px rgba(0, 0, 0, 0.6);
+    }
+    input.site-search-input {
+      background: $dark-surface;
+      border-color: $dark-hairline;
+      color: $dark-text;
+      &::placeholder {
+        color: $dark-muted;
       }
-      em {
-        color: #ced4da;
+      &:focus {
+        border-color: $primary;
+      }
+    }
+    .site-search-close {
+      color: $dark-muted;
+      &:hover,
+      &:focus {
+        color: $white;
       }
     }
   }
 
-  // Publications section boxes
-  ul.pub-list > li {
-    background: #2a2e33;
-    border-color: #3a3f44;
+  // Bio page
+  .profile-photo img {
+    background: $dark-page;
   }
-  ul.pub-list ul.pub-entries > li::before {
-    background: #2a2e33;
+  .bio-tagline::first-line {
+    color: $dark-text;
   }
-  // Must out-rank the rest-state rule above: (0,4,5) vs (0,3,5). The light-mode
-  // `li:hover::before` fill is only (0,3,4), so `html.dark-mode` would win the tie.
-  ul.pub-list ul.pub-entries > li:hover::before {
-    background: $primary;
+  .bio-prose a,
+  .bio-cv a {
+    @include dark-text-link;
   }
-  ul.pub-list > li > p.text-muted {
-    border-bottom-color: #3a3f44;
+  .bio-timeline-heading {
+    color: $white;
+  }
+  // Cards go one step blacker than the page, with a hairline edge
+  .bio-timeline .bio-timeline-item {
+    background: $dark-ink;
+    box-shadow: 0 0 0 1px $dark-hairline;
+    &::before {
+      background: $dark-ink;
+    }
+    &:hover::before {
+      background: $primary;
+    }
   }
 
   // Academic profile pill buttons (bio page)
   .scholar-link {
-    background: #2a2e33;
-    border-color: #3a3f44;
-    color: #e9ecef;
+    background: $dark-surface;
+    border-color: $dark-hairline;
+    color: $dark-text;
   }
   .orcid-link:hover {
     border-color: #a6ce39;
@@ -192,89 +286,72 @@ html.dark-mode {
   }
   .gscholar-link:hover {
     border-color: #4285f4;
-    color: #7baaf7;
-    background: rgba(66, 133, 244, 0.12);
+    color: #8ab4f8;
+    background: rgba(66, 133, 244, 0.14);
   }
   .github-link:hover {
-    border-color: #adb5bd;
-    color: #ffffff;
-    background: #3a3f44;
+    border-color: $dark-muted;
+    color: $white;
+    background: $dark-hairline;
+  }
+
+  // Publications
+  ul.pub-list > li {
+    border-top-color: $dark-hairline;
+  }
+  ul.pub-list > li > p.text-muted {
+    color: $white !important;
+  }
+  ul.pub-list ul.pub-entries > li::before {
+    background: $dark-page;
+  }
+  ul.pub-list ul.pub-entries > li:hover::before {
+    background: $primary;
+  }
+  ul.pub-list .pub-links a {
+    @include dark-label-link;
   }
 
   // Portfolio grids (research / satellite products)
   .portfolio-caption {
-    background-color: #2a2e33 !important;
+    background-color: $dark-surface !important;
   }
-  // Dark hairline, as on the timeline boxes. The :hover must be restated here:
-  // this rest-state rule (0,4,1) out-specifies the light-mode :hover (0,4,0).
+  .page-section .portfolio-item .portfolio-caption > a {
+    @include dark-label-link;
+  }
   .page-section .portfolio-item .portfolio-card {
-    border-color: #3a3f44;
+    border-color: $dark-hairline;
     &:hover {
-      border-color: #adb5bd;
+      border-color: $dark-muted;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
     }
   }
 
   // Bootstrap modals (portfolio pop-ups)
   .modal-content {
-    background-color: #22262b;
-    color: #e9ecef;
+    background-color: #16181b;
+    color: $dark-text;
+  }
+  .portfolio-modal .modal-content p a {
+    @include dark-text-link;
   }
   .close-modal {
     .lr,
     .lr .rl {
-      background-color: #e9ecef;
+      background-color: $dark-text;
     }
   }
 
-  // Social buttons (contact page + footer)
-  ul.social-buttons li a {
-    background-color: #2a2e33;
-    &:active,
-    &:focus,
-    &:hover {
-      background-color: $primary;
-    }
+  // Buttons: outlined on dark surfaces; the light theme's gold hover still applies
+  .btn-primary {
+    color: $white;
+    background-color: transparent;
+    border-color: $primary;
   }
 
-  // Search overlay
-  .site-search-overlay {
-    background: rgba(0, 0, 0, 0.7);
-    input.site-search-input {
-      background: #2a2e33;
-      border-color: #3a3f44;
-      color: #e9ecef;
-      &:focus {
-        border-color: $primary;
-      }
-    }
-    .site-search-close {
-      color: #adb5bd;
-      &:hover {
-        color: #e9ecef;
-      }
-    }
-    ul.site-search-results {
-      li a {
-        background: #2a2e33;
-        border-bottom-color: #3a3f44;
-        color: #e9ecef;
-        &:hover,
-        &:focus {
-          background: #343a40;
-          color: #e9ecef;
-        }
-      }
-      .site-search-page {
-        color: #adb5bd;
-      }
-      .site-search-snippet {
-        color: #ced4da;
-      }
-      li.site-search-empty {
-        background: #2a2e33;
-        color: #adb5bd;
-      }
-    }
+  // Footer
+  .footer {
+    background-color: $dark-ink;
+    box-shadow: 0 -1px 0 $dark-hairline;
   }
 }

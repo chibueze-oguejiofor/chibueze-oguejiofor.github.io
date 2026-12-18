@@ -1,7 +1,16 @@
 // Button Styles
 .btn {
-  @include heading-font;
-  font-weight: 700;
+  @include body-font;
+  padding: 12px 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  @include caps-size-adjust;
+  border-radius: 2px;
+  i {
+    margin-right: 6px;
+  }
 }
 
 .btn-xl {
@@ -9,18 +18,20 @@
   padding: 20px 40px;
 }
 
+// Black with white text; gold with black text on hover (the navbar's motif)
 .btn-primary {
-  background-color: $primary;
-  border-color: $primary;
+  color: $white;
+  background-color: $ink;
+  border-color: $ink;
   &:active,
   &:focus,
   &:hover {
-    background-color: darken($primary, 7.5%) !important;
-    border-color: darken($primary, 7.5%) !important;
-    color: white;
+    color: $ink !important;
+    background-color: $primary !important;
+    border-color: $primary !important;
   }
   &:active,
   &:focus {
-    box-shadow: 0 0 0 0.2rem rgba(254, 209, 55,.5) !important;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.45) !important;
   }
 }

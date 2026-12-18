@@ -1,32 +1,73 @@
-// Global styling for this template
-body {
-  overflow-x: hidden;
-  font-size: 18px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  @include body-font;
+// Global styling. Type scale, spacing and page width follow the IAS site
+// (ias.edu): 21px text (19px on small screens) at line-height 1.5 with 25px
+// between paragraphs, Bodoni headings at 55 / 28 / 23px, and a page that
+// spans 92% of the viewport.
+
+// Height of the fixed navbar, used for anchor offsets and the search panel.
+:root {
+  --nav-h: #{$nav-h-mobile};
 }
-@media (max-width: 575.98px) {
-  body {
-    font-size: 17px;
+@media (min-width: 992px) {
+  :root {
+    --nav-h: #{$nav-h};
   }
 }
 
-p {
-  line-height: 1.65;
+html {
+  // Anchor targets (navbar dropdown links) stop clear of the fixed navbar
+  scroll-padding-top: calc(var(--nav-h) + 28px);
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-// Source Serif 4 is loaded at 400/600 only — keep bold deterministic
+body {
+  overflow-x: hidden;
+  font-size: 21px;
+  line-height: 1.5;
+  color: $text;
+  background-color: $white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  @include body-font;
+}
+@media (max-width: 767.98px) {
+  body {
+    font-size: 19px;
+  }
+}
+
+// Icon fonts must not inherit the text face's x-height adjustment
+.fa,
+.fas,
+.far,
+.fal,
+.fab {
+  font-size-adjust: none;
+}
+
+p {
+  line-height: 1.5;
+  margin-bottom: 1.5625rem;
+}
+
+// Gill Sans ships Regular / SemiBold / Bold: keep bold at SemiBold
+// (the Lato fallback resolves 600 to its Bold)
 b,
 strong {
   font-weight: 600;
 }
 
+// Default link colour. Links in running text get the gold underline via the
+// `text-link` mixin where they occur; component links style themselves.
 a {
-  color: $primary;
+  color: $text;
   &:hover {
-    color: darken($primary, 10%);
+    color: $gold-ink;
   }
 }
 
@@ -34,48 +75,98 @@ a {
   color: $primary !important;
 }
 
+// Bootstrap's muted gray, deepened for contrast on white
+.text-muted {
+  color: $muted !important;
+}
+
 h1,
 h2,
 h3,
-h4,
+h4 {
+  font-weight: 500;
+  color: $black;
+  @include heading-font;
+}
 h5,
 h6 {
-  font-weight: 600;
-  @include heading-font;
+  font-weight: 700;
+  text-transform: uppercase;
+  @include body-font;
+  @include caps-size-adjust;
+}
+
+// Page width: 92% of the viewport, capped, instead of Bootstrap's fixed steps
+.container {
+  padding-right: 20px;
+  padding-left: 20px;
+}
+@media (min-width: 576px) {
+  .container {
+    width: 92%;
+    max-width: none;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+}
+@media (min-width: 1500px) {
+  .container {
+    max-width: $container-max;
+  }
 }
 
 .page-section {
-  padding: 100px 0;
+  padding: 64px 0 88px;
+  // Page title: the IAS h1 treatment, closed by a short gold rule
   h2.section-heading {
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-top: 0;
-    margin-bottom: 15px;
-  }
-  h3.section-subheading {
-    font-size: 1.08rem;
-    font-weight: 400;
-    font-style: italic;
-    margin-bottom: 75px;
-    text-transform: none;
-    @include serif-font;
+    margin: 0 0 46px;
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    &::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin-top: 22px;
+      background: $primary;
+    }
   }
 }
-@media(min-width:768px) {
-  section {
-    padding: 150px 0;
+@media (min-width: 576px) {
+  .page-section h2.section-heading {
+    font-size: 2.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .page-section h2.section-heading {
+    font-size: 3.4375rem;
+  }
+}
+// First section sits under the fixed navbar
+section.page-section:first-of-type {
+  padding-top: calc(var(--nav-h) + 56px);
+}
+@media (max-width: 767.98px) {
+  .page-section {
+    padding-bottom: 64px;
+  }
+  section.page-section:first-of-type {
+    padding-top: calc(var(--nav-h) + 40px);
   }
 }
 
 // Highlight color customization
 ::-moz-selection {
   background: $primary;
+  color: #111;
   text-shadow: none;
 }
 
 ::selection {
   background: $primary;
+  color: #111;
   text-shadow: none;
 }
 
@@ -91,43 +182,59 @@ img::-moz-selection {
   background-color: #ffffff !important;
 }
 
-.page-section:first-of-type {
-  padding-top: 130px;
-}
-
+// Publications: one row per group, the group title in a left column and its
+// entries on the right, groups separated by hairlines (no boxes).
 ul.pub-list {
   list-style: none;
-  padding-left: 0;
+  margin: 0;
+  padding: 0;
   > li {
-    padding: 20px 24px;
-    margin-bottom: 30px;
-    background: #f5f5f5;
-    border: 1px solid #e8e8e8;
-    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+    padding: 48px 0;
+    border-top: 1px solid $hairline;
+    &:first-child {
+      padding-top: 6px;
+      border-top: 0;
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
   }
-  // Group titles: small tracked label over a hairline rule
+  // Group title (the IAS h2). Stays in view while its entries scroll past.
+  // `.text-muted` carries an !important gray, hence the !important here.
   > li > p.text-muted {
-    @include label-font;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.75rem;
-    border-bottom: 1px solid #e8e8e8;
+    position: sticky;
+    top: calc(var(--nav-h) + 28px);
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: $black !important;
+    @include heading-font-text;
   }
   ul.pub-entries {
     list-style: none;
-    padding-left: 4px;
     margin: 0;
+    padding: 0;
     > li {
       position: relative;
-      padding: 8px 0 8px 22px;
+      padding: 0 0 28px 30px;
+      &:last-child {
+        padding-bottom: 0;
+      }
+      // Gold ring bullet, centred on the first line; fills on hover
       &::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 16px;
-        width: 10px;
-        height: 10px;
+        top: calc(0.75em - 6px);
+        width: 12px;
+        height: 12px;
         border-radius: 50%;
-        background: #f5f5f5;
+        background: $white;
         border: 2px solid $primary;
         transition: background 0.2s;
       }
@@ -136,12 +243,48 @@ ul.pub-list {
       }
     }
   }
+  // An entry's links, on their own line below the citation
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    margin-top: 10px;
+    a {
+      @include label-link;
+    }
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  ul.pub-list > li {
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 44px;
+  }
+}
+@media (max-width: 991.98px) {
+  ul.pub-list {
+    > li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 22px;
+      padding: 40px 0;
+    }
+    > li > p.text-muted {
+      position: static;
+    }
+  }
 }
 
-// Bio page tagline under the headshot (role / employer)
+// Bio page tagline under the headshot (role / employer): the role line in
+// semibold, the employer line in muted italic
 .bio-tagline {
-  font-size: 1.08rem;
+  margin: 22px 0 0;
+  font-size: 0.95em;
   font-style: italic;
+  line-height: 1.4;
+  &::first-line {
+    font-style: normal;
+    font-weight: 600;
+    color: $text;
+  }
 }
 
 // Academic profile pill buttons (bio page)
@@ -151,21 +294,22 @@ ul.pub-list {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin: 16px 0 8px;
+  margin: 20px 0 0;
 }
 
 .scholar-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 16px;
+  gap: 8px;
+  padding: 7px 17px;
   border-radius: 100px;
-  font-size: 14px;
-  font-weight: 500;
-  @include heading-font;
-  border: 1px solid #e2e5ea;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  @include body-font;
+  border: 1px solid #d9dce1;
   background: #ffffff;
-  color: $gray-900;
+  color: $text;
   text-decoration: none;
   transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
   &:hover {
@@ -174,7 +318,7 @@ ul.pub-list {
   }
 }
 
-// Outranks the headshot rule `.team-member img { width/height: 225px; border: … }`
+// Outranks the headshot rule `.profile-photo img { width/height: …; border: … }`
 .scholar-links .scholar-link img {
   width: 16px;
   height: 16px;
@@ -184,13 +328,13 @@ ul.pub-list {
 
 .orcid-link:hover {
   border-color: #a6ce39;
-  color: #5a8a00;
+  color: #4a7300;
   background: #f6ffe0;
 }
 
 .gscholar-link:hover {
   border-color: #4285f4;
-  color: #4285f4;
+  color: #1a5fd0;
   background: #f0f5ff;
 }
 
