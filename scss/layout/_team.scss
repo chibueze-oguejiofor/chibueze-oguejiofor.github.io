@@ -1,11 +1,11 @@
 // Bio page (the landing page), after ubadah.sy (Dec 2026).
 //
-// One two-column section (.bio-page). Left: the name in bold Newsreader with a
-// small Ph.D., the role line in wide tracking, the three bio paragraphs, then
-// the academic timeline behind a hairline (_timeline.scss). Right: the
-// headshot with the CV and academic-profile pill buttons under it; from 992px
-// this column stays in view while the left one scrolls. Below 992px the
-// headshot and buttons move above the text, centred.
+// One two-column section (.bio-page), like ubadah.sy/bio. Left (.hero-text):
+// the name in bold Newsreader with a small Ph.D., the role line in wide
+// tracking and the three bio paragraphs. Right: the headshot with the CV and
+// academic-profile pill buttons (.hero-photo), then the academic timeline
+// (.bio-timeline-section, _timeline.scss). Below 992px it is one column:
+// headshot and buttons (centred), the text, then the timeline.
 
 .bio-page {
   padding: calc(var(--header-h) + 32px) 0 64px;
@@ -13,8 +13,13 @@
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "photo"
+    "text"
+    "timeline";
 }
 .hero-text {
+  grid-area: text;
   min-width: 0;
 }
 
@@ -63,8 +68,10 @@
   }
 }
 
-// Academic timeline, set off from the bio by a hairline
+// Academic timeline, set off from what is above it by a hairline
 .bio-timeline-section {
+  grid-area: timeline;
+  min-width: 0;
   max-width: 45rem;
   margin-top: 40px;
   padding-top: 32px;
@@ -73,7 +80,7 @@
 
 // Headshot: circular, inside a thin blue ring
 .hero-photo {
-  order: -1;
+  grid-area: photo;
   margin-bottom: 32px;
   text-align: center;
 }
@@ -180,19 +187,19 @@
   .bio-page {
     padding: 96px 0 96px;
   }
+  // The text spans both rows; any height it has beyond the photo and the
+  // timeline goes to the second row, below the timeline
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "text photo"
+      "text timeline";
     column-gap: 48px;
     align-items: start;
   }
-  // The headshot column stays in view beside the bio and timeline
   .hero-photo {
-    order: 0;
-    width: 220px;
     margin: 0;
-    position: sticky;
-    top: 96px;
-    align-self: start;
   }
   .profile-photo img {
     width: 220px;
@@ -213,20 +220,12 @@
 }
 @media (min-width: 1200px) {
   .hero-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 420px);
     column-gap: 64px;
-  }
-  .hero-photo {
-    width: clamp(300px, 28vw, 420px);
   }
   .profile-photo img {
     width: clamp(300px, 28vw, 420px);
     height: clamp(300px, 28vw, 420px);
     padding: 8px;
-  }
-}
-// Short windows: the headshot column would not fit, so let it scroll
-@media (min-width: $rail-bp) and (max-height: 699.98px) {
-  .hero-photo {
-    position: static;
   }
 }
