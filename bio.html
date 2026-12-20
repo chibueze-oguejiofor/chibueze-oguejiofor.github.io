@@ -42,7 +42,7 @@
 
   <!-- Custom styles for this template -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-mode');}})();</script>
-  <link href="css/agency.css?v=20" rel="stylesheet">
+  <link href="css/agency.css?v=21" rel="stylesheet">
 
 </head>
 
@@ -104,8 +104,9 @@
 
   <main class="site-main" id="main-content">
 
-    <!-- First screen: name, role, introduction and links beside the headshot -->
-    <section class="bio-hero" id="about">
+    <!-- Bio: name, role, the three paragraphs and the timeline on the left;
+         the headshot with the CV and profile buttons on the right -->
+    <section class="bio-page" id="about">
       <div class="page-wrap">
         <div class="hero-grid">
           <div class="hero-text">
@@ -113,63 +114,65 @@
             <p class="hero-role"><span>Scientist II &middot;</span> <span>Verisk Catastrophe &amp; Risk Solutions,</span> <span>United States</span></p>
             <div class="hero-prose">
               <p>I am a research scientist, applying my expertise in modeling and understanding the submesoscale dynamics of hurricanes towards an improved representation of their physics in natural catastrophe risk models.</p>
+
+              <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b>tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
+
+              <p>In addition, I also investigate the <b>physics of turbulence</b> and coherent turbulent structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls and their influence on storm dynamics.</p>
             </div>
-            <div class="quiet-actions">
-              <a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">CV <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
-              <a href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">ORCID <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
-              <a href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
-              <a href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">GitHub <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+
+            <div class="bio-timeline-section" id="timeline">
+              <h2 class="bio-aside-heading">Timeline of my academic journey</h2>
+              <ul class="bio-timeline">
+                <li class="bio-timeline-item">
+                  <p class="tl-degree">Ph.D. in Civil and Environmental Engineering &amp; Earth Sciences (Fluid Dynamics)</p>
+                  <p class="tl-place">University of Notre Dame, United States.</p>
+                  <p class="tl-years">2020 - 2024</p>
+                  <p class="tl-thesis"><u>Dissertation</u>: <em>On the Internal Processes Modulating Tropical Cyclone Intensity: Turbulent Stresses &amp; Submesoscale Dynamics.</em> <a href="https://doi.org/10.7274/27260892.v1" target="_blank">[DOI]</a></p>
+                </li>
+                <li class="bio-timeline-item">
+                  <p class="tl-degree">Postgraduate (PGd.) in Earth System Physics</p>
+                  <p class="tl-place">International Center for Theoretical Physics (ICTP), Italy.</p>
+                  <p class="tl-years">2019 - 2020</p>
+                  <p class="tl-thesis"><u>Thesis</u>: <em>Local and Non-Local PBL schemes in WRF model - Impact on the Intensification of Tropical cyclone Idai.</em></p>
+                </li>
+                <li class="bio-timeline-item">
+                  <p class="tl-degree">Masters (MSc.) in Mathematical Sciences</p>
+                  <p class="tl-place">African Institute for Mathematical Sciences (AIMS), Rwanda.</p>
+                  <p class="tl-years">2018 - 2019</p>
+                  <p class="tl-thesis"><u>Thesis</u>: <em>Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean, using the UEMS-WRF regional climate model.</em></p>
+                </li>
+                <li class="bio-timeline-item">
+                  <p class="tl-degree">Bachelors (BSc.) in Geophysics</p>
+                  <p class="tl-place">University of Lagos, Nigeria.</p>
+                  <p class="tl-years">2012 - 2017</p>
+                </li>
+              </ul>
             </div>
           </div>
+
           <div class="hero-photo">
             <a class="profile-photo" href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
               <img src="img/Chibueze.jpg" alt="Chibueze's headshot">
             </a>
+            <div class="scholar-links">
+              <a class="scholar-link cv-link" href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">
+                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                CV
+              </a>
+              <a class="scholar-link orcid-link" href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">
+                <img src="img/orcid.svg" alt="" width="16" height="16">
+                ORCID
+              </a>
+              <a class="scholar-link github-link" href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                GitHub
+              </a>
+              <a class="scholar-link gscholar-link" href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                Google Scholar
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bio (left) and academic timeline (right) -->
-    <section class="bio-body">
-      <div class="page-wrap">
-        <div class="bio-grid">
-
-          <div class="bio-prose">
-            <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b>tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
-
-            <p>In addition, I also investigate the <b>physics of turbulence</b> and coherent turbulent structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls and their influence on storm dynamics.</p>
-          </div>
-
-          <aside class="bio-aside" id="timeline">
-            <h2 class="bio-aside-heading">Timeline of my academic journey</h2>
-            <ul class="bio-timeline">
-              <li class="bio-timeline-item">
-                <p class="tl-degree">Ph.D. in Civil and Environmental Engineering &amp; Earth Sciences (Fluid Dynamics)</p>
-                <p class="tl-place">University of Notre Dame, United States.</p>
-                <p class="tl-years">2020 - 2024</p>
-                <p class="tl-thesis"><u>Dissertation</u>: <em>On the Internal Processes Modulating Tropical Cyclone Intensity: Turbulent Stresses &amp; Submesoscale Dynamics.</em> <a href="https://doi.org/10.7274/27260892.v1" target="_blank">[DOI]</a></p>
-              </li>
-              <li class="bio-timeline-item">
-                <p class="tl-degree">Postgraduate (PGd.) in Earth System Physics</p>
-                <p class="tl-place">International Center for Theoretical Physics (ICTP), Italy.</p>
-                <p class="tl-years">2019 - 2020</p>
-                <p class="tl-thesis"><u>Thesis</u>: <em>Local and Non-Local PBL schemes in WRF model - Impact on the Intensification of Tropical cyclone Idai.</em></p>
-              </li>
-              <li class="bio-timeline-item">
-                <p class="tl-degree">Masters (MSc.) in Mathematical Sciences</p>
-                <p class="tl-place">African Institute for Mathematical Sciences (AIMS), Rwanda.</p>
-                <p class="tl-years">2018 - 2019</p>
-                <p class="tl-thesis"><u>Thesis</u>: <em>Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean, using the UEMS-WRF regional climate model.</em></p>
-              </li>
-              <li class="bio-timeline-item">
-                <p class="tl-degree">Bachelors (BSc.) in Geophysics</p>
-                <p class="tl-place">University of Lagos, Nigeria.</p>
-                <p class="tl-years">2012 - 2017</p>
-              </li>
-            </ul>
-          </aside>
-
         </div>
       </div>
     </section>

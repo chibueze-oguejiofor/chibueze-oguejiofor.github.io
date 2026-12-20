@@ -1,10 +1,7 @@
-// Bio page academic timeline: the right-hand column of .bio-grid, set as the
-// plain list of ubadah.sy's "academic training" (Dec 2026; replaces the
-// outlined cards). Each degree: title in medium weight, institution, years,
+// Bio page academic timeline, under the bio paragraphs (.bio-timeline-section),
+// set as the plain list of ubadah.sy's "academic training" (Dec 2026; replaces
+// the outlined cards). Each degree: title in medium weight, institution, years,
 // then the dissertation / thesis line, all at 14px with no boxes or markers.
-.bio-aside {
-  min-width: 0;
-}
 .bio-aside-heading {
   margin: 0 0 16px;
   font-size: 1.125rem;

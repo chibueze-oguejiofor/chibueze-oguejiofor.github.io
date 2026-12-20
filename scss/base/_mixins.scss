@@ -64,29 +64,3 @@ $font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
-// Quiet action (the model's "bio →  cv ↗" row): blue text, no underline, a
-// trailing arrow at 60% that turns solid on hover.
-@mixin quiet-action {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: $primary;
-  text-decoration: none;
-  transition: color 0.2s;
-  .quiet-action-arrow {
-    font-size: 0.875rem;
-    opacity: 0.6;
-    font-variant-emoji: text;
-    transition: opacity 0.2s;
-  }
-  &:hover,
-  &:focus {
-    color: $navy;
-    text-decoration: none;
-    .quiet-action-arrow {
-      opacity: 1;
-    }
-  }
-}

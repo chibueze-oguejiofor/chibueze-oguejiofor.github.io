@@ -345,16 +345,42 @@ html.dark-mode {
     color: $dark-text;
   }
   .hero-prose a,
-  .bio-prose a,
   .tl-thesis a {
     @include dark-text-link;
   }
-  .quiet-actions a {
-    color: $cyan;
-    &:hover,
-    &:focus {
-      color: $white;
-    }
+  .bio-timeline-section {
+    border-top-color: $dark-hairline;
+  }
+  // CV and profile pills; each brand hover is restated, because the dark
+  // rest-state rule outranks the light :hover
+  .scholar-link {
+    background: $dark-surface;
+    border-color: $dark-hairline;
+    color: $dark-text;
+  }
+  .cv-link:hover,
+  .cv-link:focus {
+    border-color: $sky;
+    color: $white;
+    background: rgba($sky, 0.14);
+  }
+  .orcid-link:hover,
+  .orcid-link:focus {
+    border-color: #a6ce39;
+    color: #a6ce39;
+    background: rgba(166, 206, 57, 0.12);
+  }
+  .gscholar-link:hover,
+  .gscholar-link:focus {
+    border-color: #4285f4;
+    color: #8ab4f8;
+    background: rgba(66, 133, 244, 0.14);
+  }
+  .github-link:hover,
+  .github-link:focus {
+    border-color: $dark-muted;
+    color: $white;
+    background: $dark-hairline;
   }
   .profile-photo img {
     border-color: $sky;

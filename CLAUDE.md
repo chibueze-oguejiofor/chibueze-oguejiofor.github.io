@@ -10,14 +10,19 @@ Personal portfolio website for Chibueze Nnamdi Oguejiofor, hosted via GitHub Pag
 
 Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redirects to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The four real pages are:
 
-- **`bio.html`** is the landing page, in two parts.
-  - **First screen**, `section.bio-hero#about`. It is a two-column `.hero-grid` with text on the left and the headshot on the right, and fills about 80% of the window with its content vertically centred. From top to bottom:
+- **`bio.html`** is the landing page: one section, `section.bio-page#about > .page-wrap > .hero-grid`, in two columns.
+  - **Left, `.hero-text`**, from top to bottom:
     - `h1.hero-name`: "Chibueze N." / "Oguejiofor" with a small `<small>Ph.D.</small>`;
     - `p.hero-role`: "Scientist II · Verisk Catastrophe & Risk Solutions, United States", in three `span`s that never break inside from 576px;
-    - `.hero-prose`: the first bio paragraph;
-    - `.quiet-actions`: CV ↗, ORCID ↗, Google Scholar ↗, GitHub ↗.
-    - The headshot is `a.profile-photo > img/Chibueze.jpg`, a circle with a thin blue ring. Below 992px it moves above the text.
-  - **Below**, `section.bio-body > .bio-grid`: the other two paragraphs in `.bio-prose` on the left, and `aside.bio-aside#timeline` on the right. The aside holds the academic timeline as a **plain list**: each `li.bio-timeline-item` is `p.tl-degree`, `p.tl-place`, `p.tl-years`, then an optional `p.tl-thesis` with the [DOI] link. There are no cards.
+    - `.hero-prose`: **the three bio paragraphs, together** (the owner wants them read as one bio, even though the page scrolls);
+    - `div.bio-timeline-section#timeline`, behind a hairline: `h2.bio-aside-heading` and the academic timeline as a **plain list**. Each `li.bio-timeline-item` is `p.tl-degree`, `p.tl-place`, `p.tl-years`, then an optional `p.tl-thesis` with the [DOI] link. There are no cards.
+  - **Right, `.hero-photo`**: the headshot `a.profile-photo > img/Chibueze.jpg` (a circle with a thin blue ring), then `div.scholar-links`, four **pill buttons with logos**, in the owner's order:
+    - CV (`.cv-link`, `fa-file-pdf`, the PDF);
+    - ORCID (`.orcid-link`, `img/orcid.svg`);
+    - GitHub (`.github-link`, `fab fa-github`);
+    - Google Scholar (`.gscholar-link`, `fa-graduation-cap`).
+
+    Each pill hovers in its brand colour. From 992px this column is sticky; below 992px it moves above the text, centred.
 - **`research.html`** is a `.tile-grid` of three tiles in the owner's chosen order. The pop-up ids are not in tile order:
   1. Eddies In The Hurricane Eyewall (`#portfolioModal2`)
   2. Turbulence In Hurricanes (`#portfolioModal1`)
@@ -81,7 +86,7 @@ There is no npm toolchain. The former gulp pipeline (`package.json`, `package-lo
 The owner's **colour theme was kept** (see Colours below).
 
 The owner's choices for this redesign:
-- the bio landing page as a first screen (name, role, intro, links | photo), then the other paragraphs and the timeline in two columns;
+- the bio landing page as name, role, the three paragraphs together and then the timeline on the left, with the headshot and the CV / ORCID / GitHub / Google Scholar pill buttons (logos and brand hovers) on the right. This was revised the same day: the first version, a first screen with only the first paragraph and quiet text links, left a large gap on a laptop and split the bio;
 - the timeline as a plain list;
 - section links kept, as flyouts beside the toolbar;
 - the toolbar and footer light, not navy.
@@ -128,7 +133,6 @@ All custom styling lives in `scss/`; there are no inline `<style>` blocks in the
   - `body-font` and `heading-font`; the old names `heading-font-text`, `serif-font`, `script-font` and `caps-size-adjust` survive as aliases or no-ops;
   - `text-link`: `$primary` text with a 1px `$slate` underline at a 0.2em offset, which turns `currentColor` on hover while the text turns `$navy`;
   - `label-link`: `text-link` at 13px;
-  - `quiet-action`: 16px blue text with a trailing ↗ at 60% that turns solid on hover;
   - `label-font`: 12px tracked uppercase.
 - `_page.scss`: the globals:
   - `:root { --header-h }` and `scroll-padding-top`;
@@ -159,11 +163,12 @@ All custom styling lives in `scss/`; there are no inline `<style>` blocks in the
 - `_theme.scss`: the **search panel and dark mode**. It is imported last so its overrides win.
 
 **`layout/`:**
-- `_team.scss`: the bio page's hero and body grid.
-  - The name size is fluid, `clamp(2.75rem, 1rem + 4.2vw, 4.5rem)`, so "Oguejiofor" never wraps.
-  - At 992–1199px the photo is 220px and the role line drops to 16px, which keeps it to two lines.
-  - From 1200px the photo is `clamp(300px, 28vw, 420px)`.
-  - The body is `minmax(0,1fr) 363px` with a 64px gap; it is 300px with a 48px gap at 992–1199px, and stacks below.
+- `_team.scss`: the bio page.
+  - `.hero-grid` is one column below 992px, then `minmax(0,1fr) auto` with the columns aligned to the top and a 48 / 40 / 64px gap at 992 / 992–1199 / 1200px+.
+  - The name size is fluid, `clamp(2.75rem, 1rem + 4.2vw, 4.5rem)`, so "Oguejiofor" never wraps. The role line drops to 16px at 992–1199px to stay on two lines.
+  - `.hero-prose` paragraphs are 16px apart; `.bio-timeline-section` sits 40px below them over a 32px-padded `$hairline` rule.
+  - `.hero-photo` has a set width (220px at 992–1199px, `clamp(300px, 28vw, 420px)` from 1200px, like the photo) and is `position: sticky; top: 96px` from 992px. It is static on windows under 700px tall.
+  - `.scholar-links` is a grid, `repeat(auto-fit, minmax(150px, 1fr))` with a 10px gap and a 360px max: 2×2 under the large photo and on phones, one column under the 220px photo. The `.scholar-link` pills (white, `#d9dce1` border, 100px radius, 15px / 500) restore the pre-Dec-20 brand hovers: ORCID green, Google Scholar blue, GitHub gray, and CV in `$primary`. Dark-mode versions are in `_theme.scss`.
 - `_timeline.scss`: the plain timeline list. It uses 14px text, a medium-weight degree, the institution at 75% and the years and thesis in `$muted`. The heading is an 18px lowercase light serif.
 - `_portfolio.scss`: the tiles and modals.
   - **The grid.** `.tile-grid` is a CSS grid: 3 columns from 992px, 2 from 576px, 1 below, with a 32 / 40px gap.
@@ -229,7 +234,7 @@ All dark styles live in one `html.dark-mode` block in `scss/components/_theme.sc
 | Toolbar | the page colour at 95% with a white 15% hairline |
 
 **Specificity gotchas** (each has bitten once):
-- The leading `html.dark-mode` adds (0,1,1) to every dark rule. So a dark *rest-state* rule silently beats the matching light-mode `:hover` rule. Wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block: toolbar links, icon buttons, flyout links, `.portfolio-card`, links and quiet actions, and `.btn-primary`, whose light hover is `!important`, so the dark one is too.
+- The leading `html.dark-mode` adds (0,1,1) to every dark rule. So a dark *rest-state* rule silently beats the matching light-mode `:hover` rule. Wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block: toolbar links, icon buttons, flyout links, `.portfolio-card`, links, the bio's `.scholar-link` pills, and `.btn-primary`, whose light hover is `!important`, so the dark one is too.
 - In the other direction, a dark rule must be spelled at least as specifically as the light one it overrides. For example, the flyout panel needs `.side-nav-list > li.has-submenu > .submenu`.
 
 ### Search
@@ -270,7 +275,6 @@ The toolbar's search button toggles a floating panel built by `js/agency.js`.
 - `mail/`, `js/contact_me.js`, `js/jqBootstrapValidation.js`;
 - `scss/layout/_masthead.scss`, `_services.scss`, `_contact.scss`;
 - `img/*_old*`;
-- `img/orcid.svg`, unused since the profile pills became quiet links.
 
 **Analytics:** every real page carries inline GTM (`GTM-KDPB6FF`) and gtag (`UA-51796304-2`) snippets in `<head>`.
 
@@ -288,12 +292,12 @@ Serve locally (`python3 -m http.server <port>`) and check each changed page:
 The theme choice persists across pages via localStorage. Things that have gone wrong before and are worth a look after a style change:
 
 - **No horizontal overflow** at any width, 320px included (`scrollWidth === innerWidth`). The bio role line's non-breaking segments only apply from 576px for this reason.
-- **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The bio name stays on two lines.
+- **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The bio name stays on two lines, and the bio's photo column stays in view (sticky) while the text scrolls past it.
 - **Flyouts** open on hover and keyboard focus and stay open while the pointer crosses the gap. A section link opens the right pop-up from another page and from the same page. In the phone menu, the carets expand the lists, and Escape, a link click and a resize all close the menu.
 - **Hover states in dark mode** actually change something (see the specificity gotchas):
   - toolbar links brighten;
   - tiles lift 4px with a neutral frame (no colour accent, no scale);
-  - links and quiet actions change colour.
+  - links change colour, and each bio pill turns its brand colour.
 - The three `.portfolio-card` heights match at desktop width.
 - **Contrast:** cyan text appears only in dark mode. On light surfaces, blue text is `$primary` (10:1), never `$sky` or `$cyan`.
 - **Screenshots:** puppeteer's clipped screenshots can drop a `:hover` mid-transition and show a half-faded flyout. Inject `*{transition:none!important}` before capturing hover states.
