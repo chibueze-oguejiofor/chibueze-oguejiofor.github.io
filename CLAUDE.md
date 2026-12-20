@@ -8,64 +8,293 @@ Personal portfolio website for Chibueze Nnamdi Oguejiofor, hosted via GitHub Pag
 
 ## Pages
 
-Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redirects to `bio.html` (no navbar, no CSS/JS) — the old Contact page was retired in Aug 2026 (its content duplicated the footer); the redirect keeps old links alive. The four real pages are:
+Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redirects to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The four real pages are:
 
-- `bio.html` — landing page, a two-column `.profile` grid: sticky left column `aside.profile-aside` (headshot in a thin blue ring, `.bio-tagline` role / employer, academic-profile pill buttons `.scholar-links`: ORCID / Google Scholar / GitHub, brand-colored hovers; ORCID icon is self-hosted `img/orcid.svg`) and right column `.profile-main` (bio prose `.bio-prose#about`, the academic timeline `.bio-timeline-section#timeline` — a Bodoni heading over **four separate white cards with a thin navy outline**, one per degree — and the CV line `p.bio-cv`). Stacks into one centred column below 992px
-- `research.html` — portfolio grid (3 items, equal-height tiles, in the owner's chosen order: Eddies In The Hurricane Eyewall `#portfolioModal2`, Turbulence In Hurricanes `#portfolioModal1`, Tropical Cyclone Rapid Intensification `#portfolioModal4` — the modal ids are not in tile order; keep the navbar submenu and the `searchIndex` entries in the same order) + Bootstrap modals (the RI and Turbulence modals carry the verbatim JAS abstracts as two left-aligned paragraphs inside a `div.modal-abstract`, closed by a muted italic `p.item-note` publication line)
-- `publications.html` — three groups (`ul.pub-list > li`, ids `peer-reviewed`, `thesis-dissertation`, `conferences`), each a two-column row: the group title (`p.text-muted`, rendered as a sticky near-black Bodoni heading) on the left and a `ul.pub-entries` bullet list on the right (one `li` per publication; blue ring bullets that fill on hover), hairline rules between groups, single column below 992px. An entry's links are grouped in a trailing `div.pub-links` block (small tracked-uppercase blue links with a slate underline) so they always start on their own line below the citation. Author lists are AMS-style: the owner surname-first in bold (`Oguejiofor, C.N.`), coauthors as initials + surname with every known middle initial (`G.H. Bryan`, `R. Rotunno`, `P.P. Sullivan`, `D.H. Richter`, `C.E. Wainwright`, `J.E. Rudzin`), a serial comma and `and` before the last author, title and venue separated by a period. Dashes in venue/title text are spaced hyphens (` - `) site-wide; no en/em dashes anywhere
-- `satellite-products.html` — portfolio grid (3 items, equal-height tiles; thumbnails CSS-cropped to a square frame) + modals with MP4s
+- **`bio.html`** is the landing page, in two parts.
+  - **First screen**, `section.bio-hero#about`. It is a two-column `.hero-grid` with text on the left and the headshot on the right, and fills about 80% of the window with its content vertically centred. From top to bottom:
+    - `h1.hero-name`: "Chibueze N." / "Oguejiofor" with a small `<small>Ph.D.</small>`;
+    - `p.hero-role`: "Scientist II · Verisk Catastrophe & Risk Solutions, United States", in three `span`s that never break inside from 576px;
+    - `.hero-prose`: the first bio paragraph;
+    - `.quiet-actions`: CV ↗, ORCID ↗, Google Scholar ↗, GitHub ↗.
+    - The headshot is `a.profile-photo > img/Chibueze.jpg`, a circle with a thin blue ring. Below 992px it moves above the text.
+  - **Below**, `section.bio-body > .bio-grid`: the other two paragraphs in `.bio-prose` on the left, and `aside.bio-aside#timeline` on the right. The aside holds the academic timeline as a **plain list**: each `li.bio-timeline-item` is `p.tl-degree`, `p.tl-place`, `p.tl-years`, then an optional `p.tl-thesis` with the [DOI] link. There are no cards.
+- **`research.html`** is a `.tile-grid` of three tiles in the owner's chosen order. The pop-up ids are not in tile order:
+  1. Eddies In The Hurricane Eyewall (`#portfolioModal2`)
+  2. Turbulence In Hurricanes (`#portfolioModal1`)
+  3. Tropical Cyclone Rapid Intensification (`#portfolioModal4`)
 
-**The navbar is duplicated verbatim in all 4 real pages** (no templating). Layout, left to right: the name (`.navbar-brand`), four links (Bio, Research, Publications, Satellite Products — rendered uppercase), a labelled **Search** button (`a#search-toggle.nav-search`, icon + `span.nav-search-label`), then the theme toggle. Each of the four links is an `li.nav-item.has-submenu` holding the page link, a `button.submenu-toggle` (the caret that expands the list in the mobile menu) and a `ul.submenu` of **section links** into that page: Bio → `#about`, `#timeline`, the CV PDF; Research and Satellite Products → their three tiles as `page.html#portfolioModalN` (the hash opens the pop-up); Publications → `#peer-reviewed`, `#thesis-dissertation`, `#conferences`. Any navbar change must be applied in all 4 files, and **a renamed/added tile or section needs its submenu entry updated in all 4 files too**. Each page hardcodes `active` on its own nav link (and `js/agency.js` also sets it by filename). Contact info lives only in the footer, which is duplicated on all 4 pages.
+  Keep the toolbar section links and the `searchIndex` entries in the same order. Each tile opens a Bootstrap modal. The RI and Turbulence modals carry the verbatim JAS abstracts as two left-aligned paragraphs inside a `div.modal-abstract`, closed by a muted italic `p.item-note` publication line.
+- **`publications.html`** is one 896px column with three groups: `ul.pub-list > li` with ids `peer-reviewed`, `thesis-dissertation` and `conferences`.
+  - Each group is a light lowercase Newsreader heading (`p.text-muted`) over a `ul.pub-entries` list, one `li` per publication, with no bullets.
+  - Groups after the first are set off by a hairline.
+  - An entry's links are grouped in a trailing `div.pub-links` row: 13px `text-link`s on their own line below the citation, labels in their written case.
+  - **Author lists** are AMS-style:
+    - the owner surname-first in bold (`Oguejiofor, C.N.`);
+    - coauthors as initials + surname with every known middle initial (`G.H. Bryan`, `R. Rotunno`, `P.P. Sullivan`, `D.H. Richter`, `C.E. Wainwright`, `J.E. Rudzin`);
+    - a serial comma and `and` before the last author;
+    - title and venue separated by a period.
+  - Dashes in venue and title text are spaced hyphens (` - `) site-wide; there are no en or em dashes anywhere.
+- **`satellite-products.html`** is a `.tile-grid` of three tiles, with thumbnails CSS-cropped to a square frame, and modals with MP4s.
+
+**Every page shares one navigation block, duplicated verbatim** in all 4 real pages (no templating). In order, it contains:
+
+- `a.skip-link`;
+- `header.site-header`, holding `a.site-brand` (the name, italic, on two lines) and `button.menu-toggle`. **`bio.html` leaves out `.site-brand`**, because its hero is the name.
+- `nav#sideNav.side-nav`, holding `ul.side-nav-list`. That list has four `li.has-submenu` items: Bio, Research, Publications and Satellite Products. Each item has:
+  - `a.side-link` (rendered lowercase);
+  - `button.submenu-toggle`, the caret used in the phone menu;
+  - `ul.submenu` with the **section links**:
+    - Bio → `#about`, `#timeline`, the CV PDF;
+    - Research and Satellite Products → their three tiles as `page.html#portfolioModalN` (the hash opens the pop-up);
+    - Publications → `#peer-reviewed`, `#thesis-dissertation`, `#conferences`.
+- `div.side-nav-controls`, with `button#search-toggle` and `button#theme-toggle` (both `.nav-icon`).
+
+The page content then sits in `main#main-content.site-main`. The modals stay outside `<main>`.
+
+Rules for changing the navigation:
+- Any navigation change must be applied in all 4 files.
+- **A renamed or added tile or section needs its submenu entry updated in all 4 files too.**
+- Each page hardcodes `active` + `aria-current="page"` on its own link, and `js/agency.js` also sets them by filename.
+
+Contact info lives only in the footer (`footer.site-footer#contact`), which is duplicated on all 4 pages.
 
 ## Build Commands
 
-There is no npm toolchain (the former gulp pipeline — `package.json`, `package-lock.json`, `gulpfile.js`, `.travis.yml`, `.browserslistrc` — was removed in Aug 2026 to clear Dependabot alerts). The build uses the globally installed `sass` CLI and `terser`:
+There is no npm toolchain. The former gulp pipeline (`package.json`, `package-lock.json`, `gulpfile.js`, `.travis.yml`, `.browserslistrc`) was removed in Aug 2026 to clear Dependabot alerts. The build uses the globally installed `sass` CLI and `terser`:
 
-- `sass scss/agency.scss css/agency.css --load-path=node_modules` — compile CSS (this is what pages link)
-- `sass scss/agency.scss css/agency.min.css --load-path=node_modules --style=compressed --no-source-map` — minified CSS (built but not linked)
-- `terser js/agency.js -o js/agency.min.js --compress --mangle` — minify JS (pages load the **minified** file)
+- `sass scss/agency.scss css/agency.css --load-path=node_modules` compiles the CSS. This is the file pages link.
+- `sass scss/agency.scss css/agency.min.css --load-path=node_modules --style=compressed --no-source-map` builds the minified CSS. It is built but not linked.
+- `terser js/agency.js -o js/agency.min.js --compress --mangle` minifies the JS. Pages load the **minified** file.
 
-**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 4 pages** or GitHub Pages serves stale assets.
+**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 4 pages**, or GitHub Pages serves stale assets.
 
 ## Architecture
 
-**Design (Dec 2026 redesign):** at the owner's request the look is modeled on the IAS site (https://www.ias.edu/nccr/projects — its type, sizes, spacing, wide page and header arrangement). **Colours (19 Dec 2026):** the original Notre Dame gold-on-black palette was replaced, colours only, by the softer navy/blue/white "glacier" theme of https://biaozhao.scholar.princeton.edu/people/biao-zhao-phd (an OpenScholar site whose `theme--glacier` custom properties supply the values; it returns 403 to plain fetches, so read it with headless Chrome). The page is a faint cool off-white (`$page-bg: #f8f9fb`, the model's own; cards stay pure white), text and headings `#121212`, navbar/footer/menus/buttons navy (`$ink` = `$navy: #042133`; the timeline cards are only outlined in it), links and accents on light surfaces in link blue (`$primary: #084266`) over a slate (`#bac7d8`) underline, and cyan (`$cyan: #4ef1ff`) as the accent on navy (nav hover/active, Search button, footer circles). Fonts, sizes, layout and hover mechanics were not changed by the recolour, and page content was not changed by the redesign.
+### Design
 
-**Styles:** all custom styling lives in `scss/` (no inline `<style>` blocks in the HTML). Entry point `scss/agency.scss` imports:
-- `base/` — `_variables.scss` (Bootstrap grays; the glacier palette: `$navy: #042133` (`$ink`), `$primary: #084266` (links and accents on light surfaces, and the tone-on-tone 3px top rules on navy), `$cyan: #4ef1ff` (accent on navy; links in dark mode), `$sky: #03a9f4` (rules, markers, bullets and outlines in dark mode, where `$primary` is too dark to see), `$slate: #bac7d8` (link underlines at rest), `$page-bg: #f8f9fb`, `$text`/`$heading: #121212`, `$muted: #566170` (6:1; the model's own `#828b97` fails AA), `$hairline: #e3e8ef`; the navy-tinted dark palette `$dark-*`; `$nav-h: 75px` / `$nav-h-mobile: 63px`; `$container-max: 1380px`), `_mixins.scss` (font stacks and mixins — see **Typography**; `text-link` = `$primary` text + 2px `$slate` underline that turns `$primary` on hover (the text colour itself doesn't change, as on the model site), `label-link` = small tracked-uppercase `$primary` link with a 2px `$slate` bottom border that turns `$primary` on hover), `_page.scss` (globals: `:root { --nav-h }`, `html { scroll-padding-top }` so anchors clear the fixed navbar, body 21px / 1.5 (19px ≤767.98px), 25px paragraph gap, `b, strong { 600 }`; the wide page — `.container` is 92% of the viewport from 576px, capped at 1380px from 1500px; `.page-section` padding, with the first section clearing the navbar via `--nav-h`; `h2.section-heading` page titles (left-aligned, with a 64×3px blue rule `::after`); `ul.pub-list` two-column groups + `ul.pub-entries` hover-fill bullets + `.pub-links`; `.bio-tagline`; `.scholar-links`/`.scholar-link` pills)
-- `components/` — `_buttons.scss` (`.btn-primary`: navy with white text, `$primary` blue with white text on hover; in dark mode outlined in `$sky`, filling `$sky` with navy text), `_navbar.scss` (`#mainNav`: navy bar with a 3px `$primary` (tone-on-tone blue) top rule and a **constant height** — no scroll-shrink; brand in the Bodoni text cut, white, cyan on hover; white uppercase links turning cyan, the active/hovered link underlined in cyan via a `background-image`; desktop dropdowns — navy panel, blue top rule — opened by `:hover`/`:focus-within`; the outlined cyan Search button that fills cyan with navy text; below 992px the collapse scrolls inside the screen and each `.has-submenu` expands via `.expanded`. **Three desktop tiers keep the row on one line: 992–1199.98px (tightest, Search label visually hidden), 1200–1319.98px, and full size from 1320px — don't widen links or tracking without re-checking all three.** The submenu rules are written as `#mainNav .navbar-nav .nav-item.has-submenu …` on purpose: a shorter selector loses to the template's `.navbar-nav .nav-item .nav-link`), `_theme.scss` (**search panel + dark mode — imported last so overrides win**)
-- `layout/` — `_masthead.scss` (dead), `_services.scss` (dead), `_portfolio.scss` (grids + modals; each tile's link+caption sit in a `.portfolio-card` wrapper carrying a 1px `$hairline` frame at rest and, on hover, a `translateY(-4px)` lift with a soft `0 12px 24px rgba(0,0,0,.1)` shadow and the frame darkened to `#333` (Oct 2026, modeled on profconradi.com's `.gallery-item` — no scale, no colour accent, nothing else shifts); `a.portfolio-link` wraps only the `<img>` and has a **white backing**, because some thumbnails are transparent PNGs whose black axis labels would vanish on the dark page. **Equal-height tiles:** `.portfolio-item` is a column flexbox, the card `flex: 1` fills it and `.portfolio-caption` `flex: 1` absorbs the slack; the template's `max-width: 400px; margin: 0 auto` on link/caption is reset to `width: 100%; max-width: none; margin: 0` (auto cross-axis margins would disable flex stretch, and the tiles fill the wide grid). Thumbnails are `display: block; object-fit: cover` with a per-page frame — `#research … img { aspect-ratio: 1200 / 920 }` (matches the files, no crop) and `#satellite-products … img { aspect-ratio: 1 / 1 }` (near-square sources, ≤4.5% trimmed per side). Captions are left-aligned: `h4` Bodoni text cut 1.4375rem, `p` 18px, trailing DOI `> a` a `label-link` pinned to the caption bottom with `margin-top: auto`; modal `h2` is Bodoni 2.5rem (1.9rem ≤767.98px, 1.5rem ≤575.98px), `p.item-intro` and `p.item-note` (the closing "This work is currently published…" line, also `.text-muted`) are italic; `.modal-content` is `text-align: center`, and the `.modal-abstract` wrapper (abstract paragraphs + the `item-note`) overrides that with `text-align: left` while title/intro/image/button stay centered; modal `video { max-width: 100%; height: auto }` so the MP4s, which carry fixed 650px attributes, scale with their own proportions on phones), `_timeline.scss` (the bio timeline. **The owner turned down both one large black panel and then four black filled cards (Dec 2026); it is now four separate white cards drawn as a thin outline in the navbar's navy**: `.bio-timeline-heading` is a near-black Bodoni heading on the page with a 56×3px blue rule; each `li.bio-timeline-item` is a white card with a 1px `$ink` border (`$tl-border`), 8px radius, `$text` body, `$text` degree title and the year range (`p b + b`, never wrapping) in `$primary`; the [DOI] link is a `text-link`; a 16px `$primary` ring marker `::before` sits at the card's top-left, centred on the title line; a 2px `$primary` connector (`.bio-timeline::before`, its `left` includes `$tl-border` so it stays centred on the markers) runs through the marker centres and shows only in the 18px gaps between the opaque cards. Hover turns the degree title `$primary` and fills the marker — **no transform, nothing moves**. In dark mode the card is the page colour with a `$dark-muted` (light-gray) outline, white title, `$sky` years, connector and marker, and a `$cyan` link, and the title/marker hovers are restated there. The upstream `.timeline` block lower in the file is unused), `_team.scss` (the bio's `.profile` grid: `300px minmax(0,1fr)` with an 80px gap, 240px / 52px at 992–1199px, one column below; `.profile-aside` is sticky under the navbar, static below 992px and on short windows; the 240px round headshot with a blue ring (`$sky` in dark mode); `.bio-prose a` / `.bio-cv a` are `text-link`s), `_contact.scss` (targets `section#contact`, matched by nothing — dead), `_footer.scss` (navy band; white `.footer h6` "Connect with me" label; outlined social circles that fill cyan on hover)
+**Design (20 Dec 2026 redesign).** At the owner's request, the fonts, font sizes and page arrangement are modeled on https://ubadah.sy/, an Astro + Tailwind site. That means:
+- a floating toolbar at the left edge;
+- lowercase light-serif page titles;
+- a centred content column;
+- a quiet footer.
 
-**Typography (Dec 2026):** two families, after the IAS site (which uses the Adobe-licensed Gill Sans Nova and Bodoni URW). **Text** is `$font-sans`: `'Gill Sans Nova', 'Gill Sans', 'Gill Sans MT', 'Lato', …` — the Gill Sans that ships with macOS/iOS, falling back to **Lato** (Google Fonts) on Windows/Android. **Headings** are `$font-display`: **Bodoni Moda** (Google Fonts variable font with an optical-size axis), weight 500. Sizes follow IAS: body 21px / line-height 1.5 (19px on phones), page titles 55px from 1024px (44px from 576px, 36px on phones), section/group headings 28px, tile titles 23px, nav links and labels 14px uppercase with 2px tracking. Three things to know before touching type:
-- `font-size-adjust: 0.449` (Gill Sans's x-height ratio, set by `body-font`) makes the Lato fallback render at the same apparent size instead of looking oversized; uppercase labels add `caps-size-adjust` (`font-size-adjust: cap-height 0.682`) so Lato's capitals match too. Headings and Font Awesome icons reset it to `none`. On a Mac the Lato path can only be seen by removing the Gill Sans names from the stack in dev tools.
-- Bodoni Moda's hairlines get too thin at small sizes: `heading-font` (auto optical size) is only for the big page and modal titles; **every heading of about 28px or less uses `heading-font-text`**, which pins `font-variation-settings: 'opsz' 8` for sturdier strokes (navbar name, timeline heading, publication group titles, tile titles).
-- Only Bodoni Moda 400–700 and Lato 400 / 700 (+ italics) are loaded, from one Google Fonts `<link>` (plus two `preconnect` hints) just after the Font Awesome link in each page's `<head>`. Semibold text asks for 600, which Gill Sans has (SemiBold) and Lato resolves to 700.
+The owner's **colour theme was kept** (see Colours below).
 
-Links in running text are link blue over a slate underline that turns blue on hover; cyan text appears only on navy (12:1) and in dark mode. Mixin names `serif-font` and `script-font` survive from the old design and now alias `body-font` and `heading-font-text`.
+The owner's choices for this redesign:
+- the bio landing page as a first screen (name, role, intro, links | photo), then the other paragraphs and the timeline in two columns;
+- the timeline as a plain list;
+- section links kept, as flyouts beside the toolbar;
+- the toolbar and footer light, not navy.
 
-**Dark mode:** an inline boot script in each page's `<head>` (just before the CSS link) applies `dark-mode` on `<html>` from `localStorage('theme')`, falling back to system `prefers-color-scheme` — this prevents a flash of the wrong theme. The navbar `#theme-toggle` button (moon/sun icon) toggles the class and persists the choice. All dark styles live in one `html.dark-mode` override block in `scss/components/_theme.scss` (navy-tinted palette: page `#0b1620`, surfaces `#12202c`, pop-ups `#0f1c28`, hairlines `#233243`, text `#e6ebf1`, muted `#a4b1c0`; links `$cyan`, and the rules, markers, bullets, headshot ring and label underlines switch from `$primary` to `$sky`, which has its own dark overrides). The navbar, dropdowns, search panel and footer go one step blacker than the page (`$dark-ink: #06111a`) with a hairline edge so they still read as separate surfaces; the timeline cards are the page colour inside a light-gray outline. **Specificity gotchas** (each has bitten once): the leading `html.dark-mode` adds (0,1,1) to every dark rule, so a dark *rest-state* rule silently beats the matching light-mode `:hover` rule — wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block (`.portfolio-card`, `ul.pub-entries > li::before`, the timeline title and marker, links, pills, `.btn-primary` — whose light hover is `!important`, so the dark one is too); and in the other direction a dark rule must be spelled at least as specifically as the light one it overrides (the dropdown panel needs the full `#mainNav .navbar-nav .nav-item.has-submenu > .submenu`).
+The model's particle animation was not wanted; the bio shows the plain headshot. The previous IAS-modeled look (Dec 2026: Gill Sans / Bodoni, navy top navbar, navy footer, outlined timeline cards) is gone.
 
-**Search:** the navbar Search button toggles a panel anchored under it (460px wide, aligned to the content's right edge; full content width on phones), built by `js/agency.js`: navy with a blue top rule, live results as you type, closed by Escape, a second click, the × button or a click outside; `aria-expanded` on the button tracks it. The searchable content is a **hand-maintained static index array (`searchIndex`) in `js/agency.js`** — when adding/changing site content, update the matching index entries and re-minify. Panel styles are at the top of `_theme.scss` (result labels and the highlighted row's title are `$cyan`; matches are marked with `rgba($cyan, .3)`).
+**Colours** are the navy/blue/white "glacier" theme of https://biaozhao.scholar.princeton.edu/people/biao-zhao-phd, adopted 19 Dec 2026. Its `theme--glacier` custom properties supply the values. The site returns 403 to plain fetches, so read it with headless Chrome.
 
-**JavaScript:** `js/agency.js` (source) → `js/agency.min.js` (loaded). Handles: mobile-menu collapse on nav click, the mobile `.submenu-toggle` carets, active-link highlight, theme toggle, the search panel/index, and **modal deep links** — a URL hash naming a `.portfolio-modal` (`#portfolioModalN`) opens it on load, on `hashchange` and from a submenu click on the same page, and closing the modal clears the hash. `js/jqBootstrapValidation.js` is unused.
+| Role | Variable / value |
+|---|---|
+| Page background | `$page-bg: #f8f9fb` |
+| Text and headings | `#121212` |
+| Links and accents on light surfaces | `$primary: #084266`, over a slate `#bac7d8` underline |
+| Toolbar and flyout surfaces | white, with an `rgba($ink, .18)` hairline and a soft shadow |
+| Card surfaces | pure white |
+| The current-page bar in the toolbar | `$primary` |
+| Buttons | navy (`$ink` = `$navy: #042133`) |
+| Accent in dark mode | cyan (`$cyan: #4ef1ff`) |
 
-**Vendor assets:** checked into `vendor/` (Bootstrap, Font Awesome, jQuery, jQuery Easing). Font Awesome icons are used for the navbar search (`fa-search`) and theme (`fa-moon`/`fa-sun`) controls, the profile pills, the modal close button and the footer circles.
+The model's cream and forest green were deliberately not used.
 
-**Dead files:** `css/agency_old.css`, `css/agency.min_old.css`, `mail/`, `js/contact_me.js`, `js/jqBootstrapValidation.js`, `scss/layout/_masthead.scss`, `scss/layout/_services.scss`, `img/*_old*`.
+### Layout
+
+Layout constants live in `_variables.scss`:
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `$rail-bp` | 992px | The toolbar shows from here; below it, the phone layout |
+| `$header-h` | 80px | Desktop top strip |
+| `$header-h-mobile` | 68px | Phone top bar |
+| `$main-offset` | 200px | Left padding of `<main>` that clears the 180px toolbar |
+| `$wrap-wide` | 1152px | Content column for bio and tile pages |
+| `$wrap-narrow` | 896px | Content column for publications |
+
+`.page-wrap` / `.page-wrap--narrow` centre the column in the space right of the toolbar.
+
+### Styles
+
+All custom styling lives in `scss/`; there are no inline `<style>` blocks in the HTML. The entry point `scss/agency.scss` imports the files below.
+
+**`base/`:**
+- `_variables.scss`: the palette, the navy-tinted dark palette `$dark-*`, and the layout constants above.
+- `_mixins.scss`: the font stacks and mixins:
+  - `body-font` and `heading-font`; the old names `heading-font-text`, `serif-font`, `script-font` and `caps-size-adjust` survive as aliases or no-ops;
+  - `text-link`: `$primary` text with a 1px `$slate` underline at a 0.2em offset, which turns `currentColor` on hover while the text turns `$navy`;
+  - `label-link`: `text-link` at 13px;
+  - `quiet-action`: 16px blue text with a trailing ↗ at 60% that turns solid on hover;
+  - `label-font`: 12px tracked uppercase.
+- `_page.scss`: the globals:
+  - `:root { --header-h }` and `scroll-padding-top`;
+  - body 16px / 1.5, with headings in Newsreader 300;
+  - `.skip-link`;
+  - `.site-main` (padded clear of the toolbar from 992px);
+  - `.page-section` padding;
+  - `.page-wrap`;
+  - `.page-title`, the lowercase h1 at 60 / 48 / 36px;
+  - the Bootstrap `.container`, which only the modals still use;
+  - the publications list styles.
+
+**`components/`:**
+- `_buttons.scss`: `.btn` at 14px / 500 in normal case with a 4px radius. `.btn-primary` is navy with white text and turns `$primary` blue on hover. In dark mode it is outlined in `$sky` and fills `$sky` with navy text.
+- `_navbar.scss`: the **left toolbar, top strip and phone menu**.
+  - **From 992px**, `.side-nav` is fixed at `left: 0; top: 50%` (vertically centred), 180px wide, white at 95% with a hairline and soft shadow.
+    - `.side-link` labels are 14px lowercase at 70% text.
+    - The current page is at weight 500, with a full-height 2px `$primary` bar from `::before`.
+    - On hover, a half-height faint bar appears and a 1px underline grows in from the left (`::after`, `scaleX`).
+    - Each `.has-submenu` opens its `.submenu` as an **opaque flyout panel to the right of the toolbar** on `:hover` / `:focus-within`. An invisible `::before` bridge lets the pointer cross the gap.
+    - `.site-header` is a fixed 80px strip in the page colour at 80% with a 12px backdrop blur. It ignores pointer events, except for the name at top 24px / left 24px.
+  - **Below 992px**, `.site-header` is a fixed top bar (name left, menu button right). The menu button toggles `html.menu-open`, which turns `.side-nav` into a full-screen overlay:
+    - centred Newsreader 24px links;
+    - the caret buttons that expand each page's section list;
+    - then the search and theme buttons.
+    - The page behind is scroll-locked.
+  - Z-order: the phone bar (1035) and overlay (1032) sit under Bootstrap's modal backdrop (1040), so pop-ups dim them.
+- `_theme.scss`: the **search panel and dark mode**. It is imported last so its overrides win.
+
+**`layout/`:**
+- `_team.scss`: the bio page's hero and body grid.
+  - The name size is fluid, `clamp(2.75rem, 1rem + 4.2vw, 4.5rem)`, so "Oguejiofor" never wraps.
+  - At 992–1199px the photo is 220px and the role line drops to 16px, which keeps it to two lines.
+  - From 1200px the photo is `clamp(300px, 28vw, 420px)`.
+  - The body is `minmax(0,1fr) 363px` with a 64px gap; it is 300px with a 48px gap at 992–1199px, and stacks below.
+- `_timeline.scss`: the plain timeline list. It uses 14px text, a medium-weight degree, the institution at 75% and the years and thesis in `$muted`. The heading is an 18px lowercase light serif.
+- `_portfolio.scss`: the tiles and modals.
+  - **The grid.** `.tile-grid` is a CSS grid: 3 columns from 992px, 2 from 576px, 1 below, with a 32 / 40px gap.
+  - **The card.** Each `.portfolio-item` is a column flexbox with `.portfolio-card` (`flex: 1`), so tiles in a row are equal height. The card is white with a 1px `$hairline` frame. On hover it lifts by `translateY(-4px)` with a `0 12px 24px rgba(0,0,0,.1)` shadow and the frame darkens to `#333`. This is the profconradi.com model: no scale, no colour accent.
+  - **The link.** `a.portfolio-link` wraps only the `<img>` and has a **white backing**, because some thumbnails are transparent PNGs.
+  - **Thumbnail frames:**
+    - `#research … img { aspect-ratio: 1200 / 920 }`;
+    - `#satellite-products … img { aspect-ratio: 1 / 1 }`.
+  - **Captions.** The `h4` is Newsreader 20px / 400. The `p` is 15px muted. The trailing DOI `> a` is a `label-link` pinned to the caption bottom.
+  - **Modals.**
+    - The background is `$page-bg` and the `h2` is Newsreader 300 at 40 / 30 / 26px. The titles are in their written case (no `text-uppercase`).
+    - Body text is 18px / 28px, and `p.item-intro` / `p.item-note` are italic.
+    - `.modal-abstract` is left-aligned.
+    - `video { max-width: 100%; height: auto }`.
+- `_footer.scss`: `.site-footer`, the five contact icons as plain `$muted` icons that turn `$primary` on hover, then the "Connect with me" `p.footer-label`.
+- Dead layout files: `_masthead.scss`, `_services.scss` and `_contact.scss`.
+
+### Typography
+
+The site uses two Google Fonts families, after ubadah.sy:
+- **Text** is `$font-sans`: **Libre Franklin**.
+- **Headings** are `$font-display`: **Newsreader**, a variable serif whose optical-size axis follows the font size through `font-optical-sizing: auto`.
+
+Both load from one Google Fonts `<link>` (plus two `preconnect` hints), just after the Font Awesome link in each page's `<head>`:
+
+```
+family=Libre+Franklin:ital,wght@0,300..700;1,400
+family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,300..500
+```
+
+Sizes follow the model:
+
+| Element | Size |
+|---|---|
+| Body | 16px / 1.5 |
+| Prose (bio paragraphs, pop-up text) | 18px / 28px (16px / 1.625 under 768px) |
+| Page titles | Newsreader 300, 60px from 1024px, 48px from 768px, 36px on phones; lowercase via CSS |
+| Publication group headings | 24px light, lowercase |
+| Timeline heading | 18px light, lowercase |
+| Tile titles | 20px |
+| Toolbar labels | 14px lowercase |
+| Small links | 13px |
+| Bio name | Newsreader 700, up to 72px |
+
+`text-transform: lowercase` is the only case change. Content is stored in its normal case.
+
+### Dark mode
+
+An inline boot script in each page's `<head>`, just before the CSS link, applies `dark-mode` on `<html>` from `localStorage('theme')`, falling back to the system `prefers-color-scheme`. This prevents a flash of the wrong theme. The toolbar's `#theme-toggle` button (moon / sun icon) toggles the class and persists the choice.
+
+All dark styles live in one `html.dark-mode` block in `scss/components/_theme.scss`. The palette is navy-tinted:
+
+| Role | Value |
+|---|---|
+| Page | `#0b1620` |
+| Tile surfaces | `#12202c` |
+| Pop-ups, flyouts and the search panel | `#0f1c28` |
+| Hairlines | `#233243` |
+| Text | `#e6ebf1` |
+| Muted text | `#a4b1c0` |
+| Links | `$cyan` (`dark-text-link`) |
+| Toolbar bar and headshot ring | `$sky` |
+| Toolbar | the page colour at 95% with a white 15% hairline |
+
+**Specificity gotchas** (each has bitten once):
+- The leading `html.dark-mode` adds (0,1,1) to every dark rule. So a dark *rest-state* rule silently beats the matching light-mode `:hover` rule. Wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block: toolbar links, icon buttons, flyout links, `.portfolio-card`, links and quiet actions, and `.btn-primary`, whose light hover is `!important`, so the dark one is too.
+- In the other direction, a dark rule must be spelled at least as specifically as the light one it overrides. For example, the flyout panel needs `.side-nav-list > li.has-submenu > .submenu`.
+
+### Search
+
+The toolbar's search button toggles a floating panel built by `js/agency.js`.
+- **Shape and position.** It is in the toolbar's surface style, `min(560px, 100vw − 32px)` wide. From 992px it sits at 96px from the top, centred over the content column; below 992px it sits just under the top bar.
+- **Behaviour:**
+  - results appear live as you type;
+  - Enter opens the first result;
+  - Escape closes search first and then the phone menu;
+  - a second click, the × button or a click outside also closes it;
+  - `aria-expanded` on the button tracks it.
+- **Data.** The searchable content is a **hand-maintained static index array (`searchIndex`) in `js/agency.js`**. When adding or changing site content, update the matching index entries and re-minify.
+- **Styles** are at the top of `_theme.scss`: result labels in `$primary`, matches marked with `rgba($primary, .12)`; in dark mode, `$cyan` and `rgba($cyan, .25)`.
+
+### JavaScript
+
+`js/agency.js` (the source) → `js/agency.min.js` (the file pages load). It handles:
+- **The phone menu:** `html.menu-open`, the icon swap, focus moving to the panel and back to the button. It closes on a link click, on Escape, and on a resize to ≥992px.
+- **The active link highlight.**
+- **The `.submenu-toggle` carets.**
+- **The theme toggle.**
+- **The search panel and its index.**
+- **Modal deep links:** a URL hash naming a `.portfolio-modal` (`#portfolioModalN`) opens it on load, on `hashchange` and from a section link on the same page. Closing the modal clears the hash.
+
+`js/jqBootstrapValidation.js` is unused.
+
+### Vendor assets, dead files and analytics
+
+**Vendor assets** are checked into `vendor/`: Bootstrap (grid utilities and modals), Font Awesome, jQuery and jQuery Easing. Font Awesome icons are used for:
+- the menu button (`fa-bars` / `fa-times`);
+- the toolbar's search (`fa-search`) and theme (`fa-moon` / `fa-sun`) buttons;
+- the modal close buttons;
+- the footer icons.
+
+**Dead files:**
+- `css/agency_old.css`, `css/agency.min_old.css`;
+- `mail/`, `js/contact_me.js`, `js/jqBootstrapValidation.js`;
+- `scss/layout/_masthead.scss`, `_services.scss`, `_contact.scss`;
+- `img/*_old*`;
+- `img/orcid.svg`, unused since the profile pills became quiet links.
 
 **Analytics:** every real page carries inline GTM (`GTM-KDPB6FF`) and gtag (`UA-51796304-2`) snippets in `<head>`.
 
 ## Committing
 
-Deploys go through the `/deploy` skill (`.claude/skills/deploy/SKILL.md`): rebuild assets if needed, bump cache busters, commit, push to master, verify the live site. **Commits must be authored solely under the user's git identity (chibueze07) — never add `Co-Authored-By: Claude` or any other AI attribution to commit messages.** This is a standing instruction from the repository owner and overrides any default commit-trailer convention.
+Deploys go through the `/deploy` skill (`.claude/skills/deploy/SKILL.md`): rebuild assets if needed, bump cache busters, commit, push to master, and verify the live site. **Commits must be authored solely under the user's git identity (chibueze07). Never add `Co-Authored-By: Claude` or any other AI attribution to commit messages.** This is a standing instruction from the repository owner and overrides any default commit-trailer convention.
 
 ## Verifying changes
 
-Serve locally (`python3 -m http.server <port>`) and check each changed page in **both light and dark mode** and at mobile width (~375px, controls live in the hamburger menu). Theme choice persists across pages via localStorage. Things that have gone wrong before and are worth a look after a style change:
+Serve locally (`python3 -m http.server <port>`) and check each changed page:
+- in **both light and dark mode**;
+- at desktop widths, with the toolbar;
+- at phone width (~375px), where the controls live in the full-screen menu.
 
-- **Navbar on one line** at every width from 992px up — check 992, 1199, 1200, 1319 and 1320 (the tier edges), with the name's left edge and the theme toggle's right edge on the content edges.
-- **Dropdowns** open on hover and on keyboard focus; a section link opens the right pop-up from another page and from the same page; the carets expand the lists in the mobile menu.
-- **Hover states in dark mode** actually change something (see the specificity gotchas): portfolio cards lift 4px with a thin neutral frame (no colour accent, no scale), timeline cards turn their title blue (`$primary` on white, `$sky` in dark mode) and fill the marker with nothing moving, publication bullets fill.
+The theme choice persists across pages via localStorage. Things that have gone wrong before and are worth a look after a style change:
+
+- **No horizontal overflow** at any width, 320px included (`scrollWidth === innerWidth`). The bio role line's non-breaking segments only apply from 576px for this reason.
+- **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The bio name stays on two lines.
+- **Flyouts** open on hover and keyboard focus and stay open while the pointer crosses the gap. A section link opens the right pop-up from another page and from the same page. In the phone menu, the carets expand the lists, and Escape, a link click and a resize all close the menu.
+- **Hover states in dark mode** actually change something (see the specificity gotchas):
+  - toolbar links brighten;
+  - tiles lift 4px with a neutral frame (no colour accent, no scale);
+  - links and quiet actions change colour.
 - The three `.portfolio-card` heights match at desktop width.
-- **Contrast**: cyan text only on navy or the dark page; on light surfaces, blue text is `$primary` (10:1), never `$sky` or `$cyan`.
-- Automated test loads should block the Google Analytics / Tag Manager hosts so test visits are not recorded.
+- **Contrast:** cyan text appears only in dark mode. On light surfaces, blue text is `$primary` (10:1), never `$sky` or `$cyan`.
+- **Screenshots:** puppeteer's clipped screenshots can drop a `:hover` mid-transition and show a half-faded flyout. Inject `*{transition:none!important}` before capturing hover states.
+- **Analytics:** automated test loads should block the Google Analytics / Tag Manager hosts, so test visits are not recorded.

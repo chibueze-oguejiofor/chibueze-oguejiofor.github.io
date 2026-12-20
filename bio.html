@@ -38,11 +38,11 @@
   <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300..700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,300..500&display=swap" rel="stylesheet" type="text/css">
 
   <!-- Custom styles for this template -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-mode');}})();</script>
-  <link href="css/agency.css?v=19" rel="stylesheet">
+  <link href="css/agency.css?v=20" rel="stylesheet">
 
 </head>
 
@@ -52,177 +52,160 @@
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDPB6FF" height="0" width="0" style="display:none;visibility:hidden"></iframe>
   </noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Chibueze N. Oguejiofor, Ph.D.</a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive"
-        aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item has-submenu">
-            <a class="nav-link active" href="bio.html">Bio</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Bio sections"></button>
-            <ul class="submenu">
-              <li><a href="bio.html#about">About</a></li>
-              <li><a href="bio.html#timeline">Timeline of my academic journey</a></li>
-              <li><a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">Complete CV (PDF)</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="research.html">Research</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Research sections"></button>
-            <ul class="submenu">
-              <li><a href="research.html#portfolioModal2">Eddies In The Hurricane Eyewall</a></li>
-              <li><a href="research.html#portfolioModal1">Turbulence In Hurricanes</a></li>
-              <li><a href="research.html#portfolioModal4">Tropical Cyclone Rapid Intensification</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="publications.html">Publications</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Publications sections"></button>
-            <ul class="submenu">
-              <li><a href="publications.html#peer-reviewed">Peer-Reviewed Journal Publications</a></li>
-              <li><a href="publications.html#thesis-dissertation">Thesis &amp; Dissertation</a></li>
-              <li><a href="publications.html#conferences">Conferences</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="satellite-products.html">Satellite Products</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Satellite Products sections"></button>
-            <ul class="submenu submenu-right">
-              <li><a href="satellite-products.html#portfolioModal1001">Synthetic Aperture Radar (SAR)</a></li>
-              <li><a href="satellite-products.html#portfolioModal1002">Cloud Profiling Radars &amp; Multispectral Imagers</a></li>
-              <li><a href="satellite-products.html#portfolioModal1003">Geostationary Satellite</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-control nav-search" href="#" id="search-toggle" role="button" aria-expanded="false" aria-label="Search"><i class="fas fa-search"></i><span class="nav-search-label">Search</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-control" href="#" id="theme-toggle" role="button" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"><i class="fas fa-moon"></i></a>
-          </li>
+  <!-- Navigation: name + menu button (top), floating left toolbar / phone menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+  </header>
+  <nav class="side-nav" id="sideNav" aria-label="Main navigation">
+    <ul class="side-nav-list">
+      <li class="has-submenu">
+        <a class="side-link active" href="bio.html" aria-current="page">Bio</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Bio sections"></button>
+        <ul class="submenu">
+          <li><a href="bio.html#about">About</a></li>
+          <li><a href="bio.html#timeline">Timeline of my academic journey</a></li>
+          <li><a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">Complete CV (PDF)</a></li>
         </ul>
-      </div>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link" href="research.html">Research</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Research sections"></button>
+        <ul class="submenu">
+          <li><a href="research.html#portfolioModal2">Eddies In The Hurricane Eyewall</a></li>
+          <li><a href="research.html#portfolioModal1">Turbulence In Hurricanes</a></li>
+          <li><a href="research.html#portfolioModal4">Tropical Cyclone Rapid Intensification</a></li>
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link" href="publications.html">Publications</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Publications sections"></button>
+        <ul class="submenu">
+          <li><a href="publications.html#peer-reviewed">Peer-Reviewed Journal Publications</a></li>
+          <li><a href="publications.html#thesis-dissertation">Thesis &amp; Dissertation</a></li>
+          <li><a href="publications.html#conferences">Conferences</a></li>
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link" href="satellite-products.html">Satellite Products</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Satellite Products sections"></button>
+        <ul class="submenu">
+          <li><a href="satellite-products.html#portfolioModal1001">Synthetic Aperture Radar (SAR)</a></li>
+          <li><a href="satellite-products.html#portfolioModal1002">Cloud Profiling Radars &amp; Multispectral Imagers</a></li>
+          <li><a href="satellite-products.html#portfolioModal1003">Geostationary Satellite</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="side-nav-controls">
+      <button class="nav-icon" id="search-toggle" type="button" aria-expanded="false" aria-label="Search" title="Search"><i class="fas fa-search"></i></button>
+      <button class="nav-icon" id="theme-toggle" type="button" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"><i class="fas fa-moon"></i></button>
     </div>
   </nav>
 
-  <!-- People -->
-  <section class="page-section" id="people">
-    <div class="container">
-      <div class="profile">
+  <main class="site-main" id="main-content">
 
-        <!-- Left column: headshot, role, academic profiles -->
-        <aside class="profile-aside">
-          <a class="profile-photo" href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
-            <img src="img/Chibueze.jpg" alt="Chibueze's headshot">
-          </a>
-          <p class="text-muted bio-tagline">Scientist II
-            <br>Verisk Catastrophe & Risk Solutions, United States.
-          </p>
-          <div class="scholar-links">
-            <a class="scholar-link orcid-link" href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">
-              <img src="img/orcid.svg" alt="ORCID" width="16" height="16">
-              ORCID
-            </a>
-            <a class="scholar-link gscholar-link" href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">
-              <i class="fas fa-graduation-cap"></i>
-              Google Scholar
-            </a>
-            <a class="scholar-link github-link" href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>
-              GitHub
+    <!-- First screen: name, role, introduction and links beside the headshot -->
+    <section class="bio-hero" id="about">
+      <div class="page-wrap">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1 class="hero-name"><span>Chibueze N.</span> <span>Oguejiofor <small>Ph.D.</small></span></h1>
+            <p class="hero-role"><span>Scientist II &middot;</span> <span>Verisk Catastrophe &amp; Risk Solutions,</span> <span>United States</span></p>
+            <div class="hero-prose">
+              <p>I am a research scientist, applying my expertise in modeling and understanding the submesoscale dynamics of hurricanes towards an improved representation of their physics in natural catastrophe risk models.</p>
+            </div>
+            <div class="quiet-actions">
+              <a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">CV <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+              <a href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">ORCID <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+              <a href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+              <a href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">GitHub <span class="quiet-action-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <a class="profile-photo" href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
+              <img src="img/Chibueze.jpg" alt="Chibueze's headshot">
             </a>
           </div>
-        </aside>
+        </div>
+      </div>
+    </section>
 
-        <!-- Right column: bio, academic timeline, CV -->
-        <div class="profile-main">
+    <!-- Bio (left) and academic timeline (right) -->
+    <section class="bio-body">
+      <div class="page-wrap">
+        <div class="bio-grid">
 
-          <div class="bio-prose" id="about">
-            <p>I am a research scientist, applying my expertise in modeling and understanding the submesoscale dynamics of hurricanes towards an improved representation of their physics in natural catastrophe risk models.</p>
+          <div class="bio-prose">
+            <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b>tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
 
-            <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b> tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
-
-            <p>In addition, I also investigate the <b> physics of turbulence </b> and organized structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls  and how they modulate storm structure and intensity changes.</p>
+            <p>In addition, I also investigate the <b>physics of turbulence</b> and coherent turbulent structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls and their influence on storm dynamics.</p>
           </div>
 
-          <div class="bio-timeline-section" id="timeline">
-            <p class="bio-timeline-heading">Timeline of my academic journey</p>
-
+          <aside class="bio-aside" id="timeline">
+            <h2 class="bio-aside-heading">Timeline of my academic journey</h2>
             <ul class="bio-timeline">
               <li class="bio-timeline-item">
-                <p><b>Ph.D. in Civil and Environmental Engineering & Earth Sciences (Fluid Dynamics), </b> <b>2020 - 2024</b> <br>University of Notre Dame, United States.</p> <u>Dissertation</u>: <em>  On the Internal Processes Modulating Tropical Cyclone Intensity: Turbulent Stresses & Submesoscale Dynamics. </em>
-                <a href="https://doi.org/10.7274/27260892.v1" target="_blank">[DOI]</a>
+                <p class="tl-degree">Ph.D. in Civil and Environmental Engineering &amp; Earth Sciences (Fluid Dynamics)</p>
+                <p class="tl-place">University of Notre Dame, United States.</p>
+                <p class="tl-years">2020 - 2024</p>
+                <p class="tl-thesis"><u>Dissertation</u>: <em>On the Internal Processes Modulating Tropical Cyclone Intensity: Turbulent Stresses &amp; Submesoscale Dynamics.</em> <a href="https://doi.org/10.7274/27260892.v1" target="_blank">[DOI]</a></p>
               </li>
               <li class="bio-timeline-item">
-                <p><b>Postgraduate (PGd.) in Earth System Physics, </b> <b>2019 - 2020</b>  <br>International Center for Theoretical Physics (ICTP), Italy.</p> <u>Thesis</u>: <em>  Local and Non-Local PBL schemes in WRF model - Impact on the Intensification of Tropical cyclone Idai. </em>
+                <p class="tl-degree">Postgraduate (PGd.) in Earth System Physics</p>
+                <p class="tl-place">International Center for Theoretical Physics (ICTP), Italy.</p>
+                <p class="tl-years">2019 - 2020</p>
+                <p class="tl-thesis"><u>Thesis</u>: <em>Local and Non-Local PBL schemes in WRF model - Impact on the Intensification of Tropical cyclone Idai.</em></p>
               </li>
               <li class="bio-timeline-item">
-                <p><b>Masters (MSc.) in Mathematical Sciences, </b> <b>2018 - 2019</b> <br>African Institute for Mathematical Sciences (AIMS), Rwanda.</p> <u>Thesis</u>: <em> Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean, using the UEMS-WRF regional climate model. </em>
+                <p class="tl-degree">Masters (MSc.) in Mathematical Sciences</p>
+                <p class="tl-place">African Institute for Mathematical Sciences (AIMS), Rwanda.</p>
+                <p class="tl-years">2018 - 2019</p>
+                <p class="tl-thesis"><u>Thesis</u>: <em>Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean, using the UEMS-WRF regional climate model.</em></p>
               </li>
               <li class="bio-timeline-item">
-                <p><b>Bachelors (BSc.) in Geophysics, </b>  <b>2012 - 2017</b> <br>University of Lagos, Nigeria.</p>
+                <p class="tl-degree">Bachelors (BSc.) in Geophysics</p>
+                <p class="tl-place">University of Lagos, Nigeria.</p>
+                <p class="tl-years">2012 - 2017</p>
               </li>
             </ul>
-          </div>
-
-          <p class="bio-cv">View complete CV
-            <a class="text" href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">here</a>.
-          </p>
+          </aside>
 
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <!-- Footer -->
-  <footer class="footer page-section" id="contact">
-    <div class="container">
-      <div class="row align-items-center">
-
-        <div class="col-md-12">
-          <h6>Connect with me</h6>
-          <ul class="list-inline social-buttons">
-            <li class="list-inline-item">
-              <a href="mailto:oguejiofor.n.chibueze@gmail.com">
-                <i class="far fa-envelope"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://twitter.com/Tethysicx" target="_blank">
-                <i class="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://github.com/chibueze-oguejiofor" target="_blank">
-                <i class="fab fa-github"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
-                <i class="fab fa-linkedin"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&authuser=1&user=DgbfTCoAAAAJ" target="=_blank">
-                <i class="fab fa-google"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <ul class="list-inline quicklinks">
-
-          </ul>
-        </div>
-      </div>
-    </div>
-
+  <footer class="site-footer" id="contact">
+    <ul class="social-buttons">
+      <li>
+        <a href="mailto:oguejiofor.n.chibueze@gmail.com" aria-label="Email">
+          <i class="far fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://twitter.com/Tethysicx" target="_blank" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/chibueze-oguejiofor" target="_blank" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&authuser=1&user=DgbfTCoAAAAJ" target="=_blank" aria-label="Google Scholar">
+          <i class="fab fa-google"></i>
+        </a>
+      </li>
+    </ul>
+    <p class="footer-label">Connect with me</p>
   </footer>
 
   <!-- Bootstrap core JavaScript -->
@@ -233,7 +216,7 @@
   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
   <!-- Custom scripts for this template -->
-  <script src="js/agency.min.js?v=10"></script>
+  <script src="js/agency.min.js?v=11"></script>
 
 </body>
 

@@ -1,21 +1,22 @@
-// Global styling. Type scale, spacing and page width follow the IAS site
-// (ias.edu): 21px text (19px on small screens) at line-height 1.5 with 25px
-// between paragraphs, Bodoni headings at 55 / 28 / 23px, and a page that
-// spans 92% of the viewport.
+// Global styling. Type scale and page arrangement follow ubadah.sy (Dec 2026):
+// 16px Libre Franklin text, 18px prose, light Newsreader headings with 60px
+// lowercase page titles, and content in a centred column (1152px for the bio
+// and tile pages, 896px for lists) to the right of a floating left toolbar.
 
-// Height of the fixed navbar, used for anchor offsets and the search panel.
+// Height of the fixed strip / bar at the top, used for anchor offsets and the
+// search panel.
 :root {
-  --nav-h: #{$nav-h-mobile};
+  --header-h: #{$header-h-mobile};
 }
-@media (min-width: 992px) {
+@media (min-width: $rail-bp) {
   :root {
-    --nav-h: #{$nav-h};
+    --header-h: #{$header-h};
   }
 }
 
 html {
-  // Anchor targets (navbar dropdown links) stop clear of the fixed navbar
-  scroll-padding-top: calc(var(--nav-h) + 28px);
+  // Anchor targets (toolbar section links) stop clear of the fixed top strip
+  scroll-padding-top: calc(var(--header-h) + 24px);
   scroll-behavior: smooth;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -26,7 +27,7 @@ html {
 
 body {
   overflow-x: hidden;
-  font-size: 21px;
+  font-size: 1rem;
   line-height: 1.5;
   color: $text;
   background-color: $page-bg;
@@ -35,34 +36,18 @@ body {
   text-rendering: optimizeLegibility;
   @include body-font;
 }
-@media (max-width: 767.98px) {
-  body {
-    font-size: 19px;
-  }
-}
-
-// Icon fonts must not inherit the text face's x-height adjustment
-.fa,
-.fas,
-.far,
-.fal,
-.fab {
-  font-size-adjust: none;
-}
 
 p {
   line-height: 1.5;
-  margin-bottom: 1.5625rem;
+  margin-bottom: 1rem;
 }
 
-// Gill Sans ships Regular / SemiBold / Bold: keep bold at SemiBold
-// (the Lato fallback resolves 600 to its Bold)
 b,
 strong {
   font-weight: 600;
 }
 
-// Default link colour. Links in running text get the slate underline via the
+// Default link colour. Links in running text get the underline via the
 // `text-link` mixin where they occur; component links style themselves.
 a {
   color: $primary;
@@ -84,19 +69,38 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 500;
+  font-weight: 300;
   color: $heading;
   @include heading-font;
 }
 h5,
 h6 {
-  font-weight: 700;
-  text-transform: uppercase;
-  @include body-font;
-  @include caps-size-adjust;
+  @include label-font;
 }
 
-// Page width: 92% of the viewport, capped, instead of Bootstrap's fixed steps
+// Skip link: hidden until focused
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: $white;
+  color: $text;
+  font-size: 0.875rem;
+  transform: translateY(-300%);
+  transition: transform 0.2s;
+  &:focus {
+    transform: none;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    color: $text;
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// Bootstrap .container: only the pop-ups use it now
 .container {
   padding-right: 20px;
   padding-left: 20px;
@@ -115,45 +119,66 @@ h6 {
   }
 }
 
-.page-section {
-  padding: 64px 0 88px;
-  // Page title: the IAS h1 treatment, closed by a short blue rule
-  h2.section-heading {
-    margin: 0 0 46px;
-    font-size: 2.25rem;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.005em;
-    &::after {
-      content: '';
-      display: block;
-      width: 64px;
-      height: 3px;
-      margin-top: 22px;
-      background: $primary;
-    }
+// ---------------------------------------------------------------------------
+// Page frame: <main> clears the left toolbar from 992px up; each page's
+// content sits in a centred column.
+// ---------------------------------------------------------------------------
+.site-main {
+  display: block;
+}
+@media (min-width: $rail-bp) {
+  .site-main {
+    padding-left: $main-offset;
   }
 }
+
+.page-section {
+  padding: calc(var(--header-h) + 36px) 0 64px;
+}
+@media (min-width: $rail-bp) {
+  .page-section {
+    padding: 96px 0;
+  }
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: $wrap-wide + 40px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.page-wrap--narrow {
+  max-width: $wrap-narrow + 40px;
+}
 @media (min-width: 576px) {
-  .page-section h2.section-heading {
-    font-size: 2.75rem;
+  .page-wrap {
+    max-width: $wrap-wide + 64px;
+    padding: 0 32px;
+  }
+  .page-wrap--narrow {
+    max-width: $wrap-narrow + 64px;
+  }
+}
+
+// Page title (the model's lowercase light serif h1)
+.page-title {
+  margin: 0 0 48px;
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+@media (min-width: 768px) {
+  .page-title {
+    margin-bottom: 64px;
+    font-size: 3rem;
+    line-height: 1;
   }
 }
 @media (min-width: 1024px) {
-  .page-section h2.section-heading {
-    font-size: 3.4375rem;
-  }
-}
-// First section sits under the fixed navbar
-section.page-section:first-of-type {
-  padding-top: calc(var(--nav-h) + 56px);
-}
-@media (max-width: 767.98px) {
-  .page-section {
-    padding-bottom: 64px;
-  }
-  section.page-section:first-of-type {
-    padding-top: calc(var(--nav-h) + 40px);
+  .page-title {
+    font-size: 3.75rem;
   }
 }
 
@@ -178,68 +203,45 @@ img::-moz-selection {
   background: transparent;
 }
 
-.bg-offwhite {
-  background-color: #ffffff !important;
-}
-
-// Publications: one row per group, the group title in a left column and its
-// entries on the right, groups separated by hairlines (no boxes).
+// ---------------------------------------------------------------------------
+// Publications: one column (the model's publication list). Each group has a
+// light serif heading; groups after the first are set off by a hairline.
+// ---------------------------------------------------------------------------
 ul.pub-list {
   list-style: none;
   margin: 0;
   padding: 0;
   > li {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    column-gap: 64px;
-    align-items: start;
-    padding: 48px 0;
+    margin-top: 48px;
+    padding-top: 40px;
     border-top: 1px solid $hairline;
     &:first-child {
-      padding-top: 6px;
+      margin-top: 0;
+      padding-top: 0;
       border-top: 0;
     }
-    &:last-child {
-      padding-bottom: 0;
-    }
   }
-  // Group title (the IAS h2). Stays in view while its entries scroll past.
-  // `.text-muted` carries an !important gray, hence the !important here.
+  // Group heading. `.text-muted` carries an !important gray, hence the
+  // !important here.
   > li > p.text-muted {
-    position: sticky;
-    top: calc(var(--nav-h) + 28px);
-    margin: 0;
-    font-size: 1.75rem;
-    font-weight: 500;
-    line-height: 1.25;
+    margin: 0 0 28px;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.3;
+    text-transform: lowercase;
     color: $heading !important;
-    @include heading-font-text;
+    @include heading-font;
   }
   ul.pub-entries {
     list-style: none;
     margin: 0;
     padding: 0;
     > li {
-      position: relative;
-      padding: 0 0 28px 30px;
+      margin-bottom: 32px;
+      font-size: 1rem;
+      line-height: 1.625;
       &:last-child {
-        padding-bottom: 0;
-      }
-      // Blue ring bullet, centred on the first line; fills on hover
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: calc(0.75em - 6px);
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: $page-bg;
-        border: 2px solid $primary;
-        transition: background 0.2s;
-      }
-      &:hover::before {
-        background: $primary;
+        margin-bottom: 0;
       }
     }
   }
@@ -247,99 +249,10 @@ ul.pub-list {
   .pub-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 26px;
-    margin-top: 10px;
+    gap: 4px 16px;
+    margin-top: 8px;
     a {
       @include label-link;
     }
   }
-}
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  ul.pub-list > li {
-    grid-template-columns: 230px minmax(0, 1fr);
-    column-gap: 44px;
-  }
-}
-@media (max-width: 991.98px) {
-  ul.pub-list {
-    > li {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 22px;
-      padding: 40px 0;
-    }
-    > li > p.text-muted {
-      position: static;
-    }
-  }
-}
-
-// Bio page tagline under the headshot (role / employer): the role line in
-// semibold, the employer line in muted italic
-.bio-tagline {
-  margin: 22px 0 0;
-  font-size: 0.95em;
-  font-style: italic;
-  line-height: 1.4;
-  &::first-line {
-    font-style: normal;
-    font-weight: 600;
-    color: $text;
-  }
-}
-
-// Academic profile pill buttons (bio page)
-.scholar-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 0 0;
-}
-
-.scholar-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 17px;
-  border-radius: 100px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  @include body-font;
-  border: 1px solid #d9dce1;
-  background: #ffffff;
-  color: $text;
-  text-decoration: none;
-  transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
-  &:hover {
-    text-decoration: none;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  }
-}
-
-// Outranks the headshot rule `.profile-photo img { width/height: …; border: … }`
-.scholar-links .scholar-link img {
-  width: 16px;
-  height: 16px;
-  border: none;
-  flex-shrink: 0;
-}
-
-.orcid-link:hover {
-  border-color: #a6ce39;
-  color: #4a7300;
-  background: #f6ffe0;
-}
-
-.gscholar-link:hover {
-  border-color: #4285f4;
-  color: #1a5fd0;
-  background: #f0f5ff;
-}
-
-.github-link:hover {
-  border-color: #333;
-  color: #333;
-  background: #f5f5f5;
 }

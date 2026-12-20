@@ -1,43 +1,48 @@
-// Footer: a navy band closing every page (the navbar's navy), with white
-// text and outlined icon circles that fill cyan on hover.
-.footer {
-  padding: 52px 0 58px;
+// Footer, after ubadah.sy (Dec 2026): a quiet, full-width centred block on the
+// page colour. The five contact icons as plain muted icons that turn blue on
+// hover, then "Connect with me" as a small uppercase line where the model puts
+// its copyright.
+.site-footer {
+  padding: 48px 32px;
   text-align: center;
-  color: $white;
-  background-color: $ink;
-  // "Connect with me": small tracked label
-  h6 {
-    margin-bottom: 20px;
-    color: $white;
-    @include label-font;
-  }
 }
 
 ul.social-buttons {
-  margin-bottom: 0;
-  li {
-    a {
-      font-size: 19px;
-      line-height: 48px;
-      display: block;
-      width: 50px;
-      height: 50px;
-      text-align: center;
-      -webkit-transition: all 0.3s;
-      -moz-transition: all 0.3s;
-      transition: all 0.3s;
-      color: $white;
-      border: 1px solid rgba($white, 0.5);
-      border-radius: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+    color: $muted;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: color 0.2s;
+    &:hover,
+    &:focus {
+      color: $primary;
+      text-decoration: none;
+    }
+    &:focus {
       outline: none;
-      background-color: transparent;
-      &:active,
-      &:focus,
-      &:hover {
-        color: $ink;
-        border-color: $cyan;
-        background-color: $cyan;
-      }
+    }
+    &:focus-visible {
+      outline: 2px solid $primary;
     }
   }
+}
+
+.footer-label {
+  margin: 0;
+  color: $muted;
+  @include label-font;
+  font-weight: 400;
 }

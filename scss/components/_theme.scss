@@ -4,77 +4,66 @@
 // and toggled by #theme-toggle in js/agency.js.
 
 // ---------------------------------------------------------------------------
-// Search panel. Built by js/agency.js; drops from the navbar under the Search
-// button (the IAS arrangement) instead of covering the page. It sits in a
-// zero-height fixed strip holding a .container, so its right edge lines up
-// with the page content and the Search button at every width. Always navy
-// with white text, in both themes, like the navbar's drop-down menus.
+// Search panel. Built by js/agency.js and opened by the toolbar's search
+// button: a floating dialog in the toolbar's surface style, centred over the
+// content column (from 992px) or just under the top bar (below 992px).
 // ---------------------------------------------------------------------------
 .site-search-overlay {
   display: none;
   position: fixed;
-  top: var(--nav-h);
+  top: 96px;
   right: 0;
   left: 0;
-  z-index: 1040;
+  z-index: 1046;
   height: 0;
   &.active {
     display: block;
   }
-  > .container {
-    position: relative;
-    height: 0;
-  }
   .site-search-box {
     position: absolute;
     top: 0;
-    right: 15px;
-    width: 460px;
-    max-width: calc(100% - 30px);
-    padding: 16px;
-    background: $ink;
-    border-top: 3px solid $primary;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
-    @media (max-width: 575.98px) {
-      right: 20px;
-      left: 20px;
-      width: auto;
-      max-width: none;
-    }
+    left: 50%;
+    width: min(560px, calc(100vw - 32px));
+    padding: 12px;
+    background-color: $white;
+    border: 1px solid rgba($ink, 0.18);
+    border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateX(-50%);
   }
   .site-search-input-wrap {
     position: relative;
   }
   input.site-search-input {
     width: 100%;
-    font-size: 18px;
+    padding: 10px 44px 10px 12px;
+    font-size: 1rem;
     line-height: 1.4;
     @include body-font;
-    padding: 10px 44px 10px 14px;
-    border: 2px solid $white;
-    border-radius: 0;
-    background: $white;
     color: $text;
+    background: $page-bg;
+    border: 1px solid rgba($ink, 0.25);
+    border-radius: 4px;
     outline: none;
     &::placeholder {
       color: $muted;
     }
     &:focus {
-      border-color: $cyan;
+      border-color: $primary;
     }
   }
   .site-search-close {
     position: absolute;
-    right: 4px;
     top: 50%;
-    transform: translateY(-50%);
-    border: 0;
-    background: transparent;
+    right: 4px;
+    padding: 6px 10px;
     font-size: 22px;
     line-height: 1;
     color: $muted;
-    padding: 8px 12px;
+    background: transparent;
+    border: 0;
     cursor: pointer;
+    transform: translateY(-50%);
     &:hover,
     &:focus {
       color: $text;
@@ -83,7 +72,7 @@
   }
   ul.site-search-results {
     list-style: none;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     padding: 0;
     max-height: 60vh;
     overflow-y: auto;
@@ -92,20 +81,18 @@
     }
     li a {
       display: block;
-      padding: 12px 8px;
-      border-top: 1px solid rgba($white, 0.14);
-      color: $white;
+      padding: 10px 8px;
+      color: $text;
       text-decoration: none;
-      transition: background 0.2s;
+      border-top: 1px solid $hairline;
+      transition: background-color 0.2s;
       &:hover,
       &:focus {
-        background: rgba($white, 0.07);
-        color: $white;
+        color: $text;
+        background-color: rgba($ink, 0.04);
         outline: none;
-        // The highlighted row's title turns cyan (9.9:1 on the lighter row)
-        .site-search-page,
         .site-search-title {
-          color: $cyan;
+          color: $primary;
         }
       }
     }
@@ -114,39 +101,52 @@
     }
     .site-search-page {
       display: block;
-      @include body-font;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      @include caps-size-adjust;
-      color: $cyan;
       margin-bottom: 2px;
+      font-size: 11px;
+      color: $primary;
+      @include label-font;
+      font-size: 11px;
     }
     .site-search-title {
       display: block;
-      font-weight: 600;
-      font-size: 17px;
+      font-size: 15px;
+      font-weight: 500;
       line-height: 1.35;
-      color: $white;
       transition: color 0.2s;
     }
     .site-search-snippet {
       display: block;
       margin-top: 2px;
-      font-size: 15px;
+      font-size: 13px;
       line-height: 1.45;
-      color: rgba($white, 0.74);
+      color: $muted;
       mark {
-        background: rgba($cyan, 0.3);
-        color: $white;
         padding: 0 1px;
+        color: $text;
+        background: rgba($primary, 0.12);
       }
     }
     li.site-search-empty {
-      padding: 12px 8px 4px;
-      font-size: 17px;
-      color: rgba($white, 0.8);
+      padding: 10px 8px 4px;
+      font-size: 15px;
+      color: $muted;
+    }
+  }
+}
+@media (min-width: $rail-bp) {
+  // Centred over the content column, right of the toolbar
+  .site-search-overlay .site-search-box {
+    left: calc(#{$main-offset} + (100% - #{$main-offset}) / 2);
+  }
+}
+@media (max-width: $rail-bp - 0.02px) {
+  .site-search-overlay {
+    top: calc(var(--header-h) + 8px);
+    .site-search-box {
+      right: 16px;
+      left: 16px;
+      width: auto;
+      transform: none;
     }
   }
 }
@@ -161,20 +161,11 @@
 // ---------------------------------------------------------------------------
 @mixin dark-text-link {
   color: $cyan;
-  text-decoration-color: rgba($cyan, 0.6);
+  text-decoration-color: rgba($cyan, 0.4);
   &:hover,
   &:focus {
     color: $white;
-    text-decoration-color: $cyan;
-  }
-}
-@mixin dark-label-link {
-  color: $dark-text;
-  border-bottom-color: $sky;
-  &:hover,
-  &:focus {
-    color: $cyan;
-    border-bottom-color: $cyan;
+    text-decoration-color: currentColor;
   }
 }
 
@@ -200,47 +191,114 @@ html.dark-mode {
     }
   }
 
-  // The deep link blue of the light theme's rules and markers is too dark to
-  // see on this page: they switch to the brighter sky blue
-  .page-section h2.section-heading::after {
-    background: $sky;
-  }
-
   .text-muted {
     color: $dark-muted !important;
   }
 
-  .bg-offwhite {
-    background-color: $dark-page !important;
+  .skip-link {
+    background: $dark-modal;
+    color: $dark-text;
+    &:focus {
+      outline-color: $sky;
+    }
   }
 
-  // Navbar, drop-down menus and search panel: one step blacker than the page,
-  // with a hairline edge so they still read as separate surfaces
-  #mainNav {
-    background-color: $dark-ink;
-    box-shadow: 0 1px 0 $dark-hairline;
+  // Top strip / bar and the name
+  .site-header {
+    background-color: rgba($dark-page, 0.8);
   }
-  @media (min-width: 992px) {
-    // Spelled as in _navbar.scss: a shorter selector would lose to it
-    #mainNav .navbar-nav .nav-item.has-submenu > .submenu {
-      background: $dark-ink;
-      box-shadow: 0 0 0 1px $dark-hairline, 0 16px 32px rgba(0, 0, 0, 0.6);
+  .site-brand {
+    color: $dark-text;
+    &:hover,
+    &:focus {
+      color: $dark-text;
     }
   }
+  .menu-toggle {
+    color: $dark-text;
+  }
+
+  // Toolbar links (hover and current page restated)
+  .side-link {
+    color: rgba($dark-text, 0.7);
+    &::before {
+      background: $sky;
+    }
+  }
+  .side-nav-list > li:hover > .side-link,
+  .side-nav-list > li:focus-within > .side-link,
+  .side-link:hover,
+  .side-link:focus,
+  .side-link.active {
+    color: $white;
+  }
+  .submenu-toggle {
+    color: rgba($dark-text, 0.6);
+    &:hover,
+    &:focus {
+      color: $white;
+    }
+  }
+  .nav-icon {
+    color: $dark-text;
+    &:hover,
+    &[aria-expanded='true'] {
+      background-color: $dark-surface;
+    }
+  }
+  @media (min-width: $rail-bp) {
+    .side-nav {
+      background-color: rgba($dark-page, 0.95);
+      border-color: rgba($white, 0.15);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+    .side-nav-controls {
+      border-top-color: rgba($white, 0.15);
+    }
+    // Spelled as in _navbar.scss: a shorter selector would lose to it
+    .side-nav-list > li.has-submenu > .submenu {
+      background-color: $dark-modal;
+      border-color: rgba($white, 0.15);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      a {
+        color: rgba($dark-text, 0.75);
+        &:hover,
+        &:focus {
+          color: $white;
+          background-color: rgba($white, 0.06);
+        }
+      }
+    }
+  }
+  @media (max-width: $rail-bp - 0.02px) {
+    &.menu-open .side-nav {
+      background-color: rgba($dark-page, 0.94);
+    }
+    .has-submenu > .submenu a {
+      color: $dark-muted;
+      &:hover,
+      &:focus {
+        color: $white;
+      }
+    }
+  }
+
+  // Search panel
   .site-search-overlay {
     .site-search-box {
-      background: $dark-ink;
-      box-shadow: 0 0 0 1px $dark-hairline, 0 16px 32px rgba(0, 0, 0, 0.6);
+      background-color: $dark-modal;
+      border-color: rgba($white, 0.15);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
     input.site-search-input {
+      color: $dark-text;
       background: $dark-surface;
       border-color: $dark-hairline;
-      color: $dark-text;
       &::placeholder {
         color: $dark-muted;
       }
       &:focus {
-        border-color: $cyan;
+        border-color: $sky;
       }
     }
     .site-search-close {
@@ -250,78 +308,74 @@ html.dark-mode {
         color: $white;
       }
     }
+    ul.site-search-results {
+      li a {
+        color: $dark-text;
+        border-top-color: $dark-hairline;
+        &:hover,
+        &:focus {
+          color: $dark-text;
+          background-color: rgba($white, 0.05);
+          .site-search-title {
+            color: $cyan;
+          }
+        }
+      }
+      .site-search-page {
+        color: $cyan;
+      }
+      .site-search-snippet {
+        color: $dark-muted;
+        mark {
+          color: $white;
+          background: rgba($cyan, 0.25);
+        }
+      }
+      li.site-search-empty {
+        color: $dark-muted;
+      }
+    }
   }
 
   // Bio page
+  .hero-name {
+    color: $white;
+  }
+  .hero-role {
+    color: $dark-text;
+  }
+  .hero-prose a,
+  .bio-prose a,
+  .tl-thesis a {
+    @include dark-text-link;
+  }
+  .quiet-actions a {
+    color: $cyan;
+    &:hover,
+    &:focus {
+      color: $white;
+    }
+  }
   .profile-photo img {
     border-color: $sky;
     background: $dark-page;
   }
-  .bio-tagline::first-line {
-    color: $dark-text;
-  }
-  .bio-prose a,
-  .bio-cv a {
-    @include dark-text-link;
-  }
-  .bio-timeline-heading {
+  .bio-aside-heading,
+  .tl-degree {
     color: $white;
-    &::after {
-      background: $sky;
-    }
   }
-  .bio-timeline::before {
-    background: $sky;
-  }
-  // Cards: the page colour inside a light-gray outline. The hovers are
-  // restated here, since these rest-state rules outrank the light :hover ones
-  .bio-timeline .bio-timeline-item {
-    background: $dark-page;
-    border-color: $dark-muted;
-    color: $dark-text;
-    &::before {
-      border-color: $sky;
-      background: $dark-page;
-    }
-    b {
-      color: $white;
-    }
-    p b + b {
-      color: $sky;
-    }
-    a {
-      @include dark-text-link;
-    }
-    &:hover {
-      b {
-        color: $sky;
-      }
-      &::before {
-        background: $sky;
-      }
-    }
-  }
-
-  // Academic profile pill buttons (bio page)
-  .scholar-link {
-    background: $dark-surface;
-    border-color: $dark-hairline;
+  .bio-timeline {
     color: $dark-text;
   }
-  .orcid-link:hover {
-    border-color: #a6ce39;
-    color: #a6ce39;
-    background: rgba(166, 206, 57, 0.12);
+  .tl-place {
+    color: rgba($dark-text, 0.75);
   }
-  .gscholar-link:hover {
-    border-color: #4285f4;
-    color: #8ab4f8;
-    background: rgba(66, 133, 244, 0.14);
+  .tl-years,
+  .tl-thesis {
+    color: $dark-muted;
   }
-  .github-link:hover {
-    border-color: $dark-muted;
-    color: $white;
-    background: $dark-hairline;
+  .tl-thesis u {
+    text-decoration-color: rgba($dark-muted, 0.6);
   }
 
   // Publications
@@ -331,39 +385,36 @@ html.dark-mode {
   ul.pub-list > li > p.text-muted {
     color: $white !important;
   }
-  ul.pub-list ul.pub-entries > li::before {
-    border-color: $sky;
-    background: $dark-page;
-  }
-  ul.pub-list ul.pub-entries > li:hover::before {
-    background: $sky;
-  }
   ul.pub-list .pub-links a {
-    @include dark-label-link;
+    @include dark-text-link;
   }
 
-  // Portfolio grids (research / satellite products)
-  .portfolio-caption {
-    background-color: $dark-surface !important;
-  }
-  .page-section .portfolio-item .portfolio-caption > a {
-    @include dark-label-link;
-  }
-  .page-section .portfolio-item .portfolio-card {
-    border-color: $dark-hairline;
-    &:hover {
-      border-color: $dark-muted;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  // Tiles (research / satellite products)
+  .portfolio-item {
+    .portfolio-card {
+      background-color: $dark-surface;
+      border-color: $dark-hairline;
+      &:hover {
+        border-color: $dark-muted;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      }
+    }
+    .portfolio-caption {
+      background-color: $dark-surface;
+      > a {
+        @include dark-text-link;
+      }
     }
   }
 
   // Bootstrap modals (portfolio pop-ups)
-  .modal-content {
+  .portfolio-modal .modal-content {
     background-color: $dark-modal;
+    border-color: rgba($white, 0.15);
     color: $dark-text;
-  }
-  .portfolio-modal .modal-content p a {
-    @include dark-text-link;
+    p a {
+      @include dark-text-link;
+    }
   }
   .close-modal {
     .lr,
@@ -392,8 +443,17 @@ html.dark-mode {
   }
 
   // Footer
-  .footer {
-    background-color: $dark-ink;
-    box-shadow: 0 -1px 0 $dark-hairline;
+  ul.social-buttons a {
+    color: $dark-muted;
+    &:hover,
+    &:focus {
+      color: $cyan;
+    }
+    &:focus-visible {
+      outline-color: $sky;
+    }
+  }
+  .footer-label {
+    color: $dark-muted;
   }
 }

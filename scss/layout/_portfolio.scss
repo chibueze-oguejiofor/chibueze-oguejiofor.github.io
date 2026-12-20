@@ -1,91 +1,96 @@
-// Styling for the portfolio section
-// Equal-height tiles: Bootstrap's .row is already flex (columns stretch), so
-// the column becomes a column-flex box, the card fills it, and the caption
-// absorbs the slack so every tile ends on the same line. The link/caption
-// `margin: 0 auto` from the template is reset here — auto cross-axis margins
-// would disable flex stretch and leave a short caption narrower than its card.
-.page-section {
-  .portfolio-item {
-    right: 0;
-    margin: 0 0 15px;
+// Research and Satellite Products tiles, and their pop-ups.
+//
+// Grid (.tile-grid): 3 columns from 992px, 2 from 576px, 1 below, as on the
+// model site's gallery. Tiles are equal height: each grid item is a column
+// flexbox, the card fills it and the caption absorbs the slack.
+.tile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 576px) {
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: $rail-bp) {
+  .tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .tile-grid {
+    gap: 40px;
+  }
+}
+
+.portfolio-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  .portfolio-card {
     display: flex;
     flex-direction: column;
-    .portfolio-card {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      width: 100%;
-      // No width cap: the tile fills its column of the wide page grid
-      max-width: none;
-      margin: 0 auto;
-      // Hairline frame; hover lifts the tile 4px with a soft shadow (modeled on
-      // profconradi.com's .gallery-item) and darkens the frame to #333.
-      // No scale, no coloured ring.
-      border: 1px solid $hairline;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-      &:hover {
-        transform: translateY(-4px);
-        border-color: #333;
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-      }
-    }
-    .portfolio-link {
-      position: relative;
-      display: block;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      cursor: pointer;
-      // The thumbnails are figures drawn for a white page and some are
-      // transparent PNGs: a white backing keeps their black axis labels
-      // readable in dark mode too.
-      background-color: $white;
-      img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: cover;
-      }
-    }
-    .portfolio-caption {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 24px 26px 26px;
-      text-align: left;
-      background-color: $white;
-      // Tile title: the IAS h3
-      h4 {
-        margin: 0 0 8px;
-        text-transform: none;
-        font-size: 1.4375rem;
-        font-weight: 500;
-        line-height: 1.25;
-        @include heading-font-text;
-      }
-      p {
-        font-size: 18px;
-        line-height: 1.45;
-        margin: 0;
-        @include body-font;
-      }
-      // Trailing DOI link (research page): pinned to the caption's bottom edge
-      > a {
-        align-self: flex-start;
-        margin-top: auto;
-        @include label-link;
-      }
-      // Keeps the link clear of the description when the caption has no slack
-      p:not(:last-child) {
-        margin-bottom: 18px;
-      }
+    flex: 1 1 auto;
+    width: 100%;
+    // Hairline frame; hover lifts the tile 4px with a soft shadow (modeled on
+    // profconradi.com's .gallery-item) and darkens the frame to #333.
+    // No scale, no coloured ring.
+    border: 1px solid $hairline;
+    background-color: $white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    &:hover {
+      transform: translateY(-4px);
+      border-color: #333;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
     }
   }
-  * {
-    z-index: 2;
+  .portfolio-link {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    // The thumbnails are figures drawn for a white page and some are
+    // transparent PNGs: a white backing keeps their black axis labels
+    // readable in dark mode too.
+    background-color: $white;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+  .portfolio-caption {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px 22px;
+    text-align: left;
+    background-color: $white;
+    // Tile title: light serif, as the model's item titles
+    h4 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.3;
+      text-transform: none;
+      @include heading-font;
+    }
+    p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    // Trailing DOI link (research page): pinned to the caption's bottom edge
+    > a {
+      align-self: flex-start;
+      margin-top: auto;
+      @include label-link;
+    }
+    // Keeps the link clear of the description when the caption has no slack
+    p:not(:last-child) {
+      margin-bottom: 16px;
+    }
   }
 }
 // Common thumbnail frame per page (CSS crop only; source files untouched).
@@ -97,26 +102,10 @@
 #satellite-products .portfolio-item .portfolio-link img {
   aspect-ratio: 1 / 1;
 }
-@media(min-width:767px) {
-  .page-section {
-    .portfolio-item {
-      margin: 0 0 30px;
-    }
-  }
-}
-// 768–991px: three tiles share a narrow row, so the caption text steps down
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .page-section .portfolio-item .portfolio-caption {
-    padding: 18px 18px 20px;
-    h4 {
-      font-size: 1.2rem;
-    }
-    p {
-      font-size: 16px;
-    }
-  }
-}
 
+// ---------------------------------------------------------------------------
+// Pop-ups (Bootstrap modals)
+// ---------------------------------------------------------------------------
 .portfolio-modal {
   .modal-dialog {
     margin: 1rem;
@@ -125,29 +114,40 @@
   .modal-content {
     padding: 90px 0 80px;
     text-align: center;
+    background-color: $page-bg;
+    border-color: rgba($ink, 0.18);
+    border-radius: 4px;
     h2 {
-      font-size: 2.5rem;
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
       margin-bottom: 14px;
+      font-size: 2.5rem;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
       @media (max-width: 767.98px) {
-        font-size: 1.9rem;
+        font-size: 1.875rem;
       }
       @media (max-width: 575.98px) {
-        font-size: 1.5rem;
+        font-size: 1.625rem;
       }
     }
     p {
-      margin-bottom: 1.5625rem;
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+      @media (max-width: 767.98px) {
+        font-size: 1rem;
+        line-height: 1.625;
+      }
     }
     p.item-intro,
     p.item-note {
       font-style: italic;
-      @include body-font;
     }
     p.item-intro {
       margin: 0 0 32px;
+    }
+    p.item-note {
+      font-size: 1rem;
     }
     // Links in the modal text ("published", "contact me")
     p a {
@@ -155,10 +155,6 @@
     }
     .modal-abstract {
       text-align: left;
-    }
-    ul.list-inline {
-      margin-top: 0;
-      margin-bottom: 30px;
     }
     img {
       margin-bottom: 30px;
@@ -188,24 +184,16 @@
       opacity: 0.3;
     }
     .lr {
-      /* Safari and Chrome */
       z-index: 1051;
       width: 1px;
       height: 75px;
       margin-left: 35px;
-      /* IE 9 */
-      -webkit-transform: rotate(45deg);
-      -ms-transform: rotate(45deg);
       transform: rotate(45deg);
       background-color: $ink;
       .rl {
-        /* Safari and Chrome */
         z-index: 1052;
         width: 1px;
         height: 75px;
-        /* IE 9 */
-        -webkit-transform: rotate(90deg);
-        -ms-transform: rotate(90deg);
         transform: rotate(90deg);
         background-color: $ink;
       }

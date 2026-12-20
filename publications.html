@@ -38,11 +38,11 @@
   <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300..700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,300..500&display=swap" rel="stylesheet" type="text/css">
 
   <!-- Custom styles for this template -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-mode');}})();</script>
-  <link href="css/agency.css?v=19" rel="stylesheet">
+  <link href="css/agency.css?v=20" rel="stylesheet">
 
 </head>
 
@@ -52,75 +52,63 @@
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDPB6FF" height="0" width="0" style="display:none;visibility:hidden"></iframe>
   </noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Chibueze N. Oguejiofor, Ph.D.</a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive"
-        aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="bio.html">Bio</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Bio sections"></button>
-            <ul class="submenu">
-              <li><a href="bio.html#about">About</a></li>
-              <li><a href="bio.html#timeline">Timeline of my academic journey</a></li>
-              <li><a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">Complete CV (PDF)</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="research.html">Research</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Research sections"></button>
-            <ul class="submenu">
-              <li><a href="research.html#portfolioModal2">Eddies In The Hurricane Eyewall</a></li>
-              <li><a href="research.html#portfolioModal1">Turbulence In Hurricanes</a></li>
-              <li><a href="research.html#portfolioModal4">Tropical Cyclone Rapid Intensification</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link active" href="publications.html">Publications</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Publications sections"></button>
-            <ul class="submenu">
-              <li><a href="publications.html#peer-reviewed">Peer-Reviewed Journal Publications</a></li>
-              <li><a href="publications.html#thesis-dissertation">Thesis &amp; Dissertation</a></li>
-              <li><a href="publications.html#conferences">Conferences</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-submenu">
-            <a class="nav-link" href="satellite-products.html">Satellite Products</a>
-            <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Satellite Products sections"></button>
-            <ul class="submenu submenu-right">
-              <li><a href="satellite-products.html#portfolioModal1001">Synthetic Aperture Radar (SAR)</a></li>
-              <li><a href="satellite-products.html#portfolioModal1002">Cloud Profiling Radars &amp; Multispectral Imagers</a></li>
-              <li><a href="satellite-products.html#portfolioModal1003">Geostationary Satellite</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-control nav-search" href="#" id="search-toggle" role="button" aria-expanded="false" aria-label="Search"><i class="fas fa-search"></i><span class="nav-search-label">Search</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-control" href="#" id="theme-toggle" role="button" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"><i class="fas fa-moon"></i></a>
-          </li>
+  <!-- Navigation: name + menu button (top), floating left toolbar / phone menu -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="site-brand" href="bio.html"><span>Chibueze N.</span> <span>Oguejiofor</span></a>
+    <button class="menu-toggle" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+  </header>
+  <nav class="side-nav" id="sideNav" aria-label="Main navigation">
+    <ul class="side-nav-list">
+      <li class="has-submenu">
+        <a class="side-link" href="bio.html">Bio</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Bio sections"></button>
+        <ul class="submenu">
+          <li><a href="bio.html#about">About</a></li>
+          <li><a href="bio.html#timeline">Timeline of my academic journey</a></li>
+          <li><a href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">Complete CV (PDF)</a></li>
         </ul>
-      </div>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link" href="research.html">Research</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Research sections"></button>
+        <ul class="submenu">
+          <li><a href="research.html#portfolioModal2">Eddies In The Hurricane Eyewall</a></li>
+          <li><a href="research.html#portfolioModal1">Turbulence In Hurricanes</a></li>
+          <li><a href="research.html#portfolioModal4">Tropical Cyclone Rapid Intensification</a></li>
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link active" href="publications.html" aria-current="page">Publications</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Publications sections"></button>
+        <ul class="submenu">
+          <li><a href="publications.html#peer-reviewed">Peer-Reviewed Journal Publications</a></li>
+          <li><a href="publications.html#thesis-dissertation">Thesis &amp; Dissertation</a></li>
+          <li><a href="publications.html#conferences">Conferences</a></li>
+        </ul>
+      </li>
+      <li class="has-submenu">
+        <a class="side-link" href="satellite-products.html">Satellite Products</a>
+        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Satellite Products sections"></button>
+        <ul class="submenu">
+          <li><a href="satellite-products.html#portfolioModal1001">Synthetic Aperture Radar (SAR)</a></li>
+          <li><a href="satellite-products.html#portfolioModal1002">Cloud Profiling Radars &amp; Multispectral Imagers</a></li>
+          <li><a href="satellite-products.html#portfolioModal1003">Geostationary Satellite</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="side-nav-controls">
+      <button class="nav-icon" id="search-toggle" type="button" aria-expanded="false" aria-label="Search" title="Search"><i class="fas fa-search"></i></button>
+      <button class="nav-icon" id="theme-toggle" type="button" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"><i class="fas fa-moon"></i></button>
     </div>
   </nav>
 
+  <main class="site-main" id="main-content">
+
   <!-- Publications -->
   <section class="page-section" id="publications">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <h2 class="section-heading">Publications</h2>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-12">
+    <div class="page-wrap page-wrap--narrow">
+      <h1 class="page-title">Publications</h1>
 
         <ul class="pub-list">
           <li id="peer-reviewed">
@@ -216,55 +204,40 @@
 
         </ul>
 
-        </div>
-      </div>
     </div>
-
-</section>
+  </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer page-section" id="contact">
-    <div class="container">
-      <div class="row align-items-center">
-
-        <div class="col-md-12">
-          <h6>Connect with me</h6>
-          <ul class="list-inline social-buttons">
-            <li class="list-inline-item">
-              <a href="mailto:oguejiofor.n.chibueze@gmail.com">
-                <i class="far fa-envelope"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://twitter.com/Tethysicx" target="_blank">
-                <i class="fab fa-twitter"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://github.com/chibueze-oguejiofor" target="_blank">
-                <i class="fab fa-github"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
-                <i class="fab fa-linkedin"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&authuser=1&user=DgbfTCoAAAAJ" target="=_blank">
-                <i class="fab fa-google"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <ul class="list-inline quicklinks">
-
-          </ul>
-        </div>
-      </div>
-    </div>
-
+  <footer class="site-footer" id="contact">
+    <ul class="social-buttons">
+      <li>
+        <a href="mailto:oguejiofor.n.chibueze@gmail.com" aria-label="Email">
+          <i class="far fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://twitter.com/Tethysicx" target="_blank" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/chibueze-oguejiofor" target="_blank" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&authuser=1&user=DgbfTCoAAAAJ" target="=_blank" aria-label="Google Scholar">
+          <i class="fab fa-google"></i>
+        </a>
+      </li>
+    </ul>
+    <p class="footer-label">Connect with me</p>
   </footer>
 
   <!-- Bootstrap core JavaScript -->
@@ -275,7 +248,7 @@
   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
   <!-- Custom scripts for this template -->
-  <script src="js/agency.min.js?v=10"></script>
+  <script src="js/agency.min.js?v=11"></script>
 
 </body>
 

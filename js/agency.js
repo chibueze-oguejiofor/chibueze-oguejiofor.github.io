@@ -1,22 +1,61 @@
 (function($) {
   "use strict";
 
-  // Close responsive menu on link click (theme/search controls excluded)
-  $('.nav-link:not(.nav-control)').click(function() {
-    $('.navbar-collapse').collapse('hide');
-  });
+  var RAIL_MIN = 992; // the left toolbar shows from here; below it, the phone menu
 
-  // Highlight active nav item based on current page
-  var page = window.location.pathname.split('/').pop() || 'index.html';
-  $('.navbar-nav .nav-link').each(function() {
-    if ($(this).attr('href') === page) {
-      $(this).addClass('active');
+  // Phone menu (below 992px): the menu button turns the toolbar <nav> into a
+  // full-screen menu (html.menu-open). Closed by the button, Escape, a link
+  // click, or widening the window to the toolbar layout.
+  var $menuToggle = $('.menu-toggle');
+  var menuIsOpen = function() {
+    return document.documentElement.classList.contains('menu-open');
+  };
+  var openMenu = function() {
+    document.documentElement.classList.add('menu-open');
+    $menuToggle.attr({ 'aria-expanded': 'true', 'aria-label': 'Close menu' })
+      .find('i').removeClass('fa-bars').addClass('fa-times');
+    // Focus the menu panel itself (not its first link, which would then look
+    // highlighted), so Tab continues into the menu
+    $('#sideNav').attr('tabindex', '-1').trigger('focus');
+  };
+  var closeMenu = function(restoreFocus) {
+    if (!menuIsOpen()) {
+      return;
+    }
+    document.documentElement.classList.remove('menu-open');
+    $menuToggle.attr({ 'aria-expanded': 'false', 'aria-label': 'Open menu' })
+      .find('i').removeClass('fa-times').addClass('fa-bars');
+    if (restoreFocus) {
+      $menuToggle.trigger('focus');
+    }
+  };
+  $menuToggle.click(function() {
+    if (menuIsOpen()) {
+      closeMenu(true);
+    } else {
+      openMenu();
+    }
+  });
+  $('#sideNav .side-link').click(function() {
+    closeMenu(false);
+  });
+  $(window).on('resize', function() {
+    if (window.innerWidth >= RAIL_MIN) {
+      closeMenu(false);
     }
   });
 
-  // Navbar section menus. From 992px up they open on hover / keyboard focus
-  // (CSS only); in the hamburger menu the caret button beside each page link
-  // expands its list.
+  // Highlight the current page's toolbar link
+  var page = window.location.pathname.split('/').pop() || 'index.html';
+  $('.side-nav-list > li > .side-link').each(function() {
+    if ($(this).attr('href') === page) {
+      $(this).addClass('active').attr('aria-current', 'page');
+    }
+  });
+
+  // Section links. From 992px up each page's list opens in a flyout on hover /
+  // keyboard focus (CSS only); in the phone menu the caret button beside each
+  // page link expands its list.
   $('.submenu-toggle').click(function() {
     var $item = $(this).closest('.has-submenu');
     var open = !$item.hasClass('expanded');
@@ -43,9 +82,9 @@
     if (parts.length === 2 && parts[0] === page && showModalFor('#' + parts[1])) {
       e.preventDefault();
     }
-    // Drop focus so the hover/focus menu closes once the pointer leaves
+    // Drop focus so the hover/focus flyout closes once the pointer leaves
     this.blur();
-    $('.navbar-collapse').collapse('hide');
+    closeMenu(false);
   });
   showModalFor(window.location.hash);
   $(window).on('hashchange', function() {
@@ -59,9 +98,9 @@
     }
   });
 
-  // Dark/light theme toggle — the <head> boot script in each page applies the
+  // Dark/light theme toggle: the <head> boot script in each page applies the
   // stored (or system-preferred) theme before first paint; this handles the
-  // navbar button and persists the visitor's choice.
+  // toolbar button and persists the visitor's choice.
   var setThemeIcon = function() {
     var dark = document.documentElement.classList.contains('dark-mode');
     $('#theme-toggle i').toggleClass('fa-moon', !dark).toggleClass('fa-sun', dark);
@@ -82,7 +121,7 @@
     // Bio
     { page: 'Bio', url: 'bio.html', title: 'Chibueze N. Oguejiofor, Ph.D. — Scientist II, Verisk', text: 'Scientist II Verisk Catastrophe & Risk Solutions United States research scientist modeling understanding submesoscale dynamics hurricanes physics natural catastrophe risk models' },
     { page: 'Bio', url: 'bio.html', title: 'Academic profiles — ORCID, Google Scholar, GitHub', text: 'ORCID 0000-0002-4950-7545 Google Scholar citations GitHub chibueze-oguejiofor profile links' },
-    { page: 'Bio', url: 'bio.html', title: 'Doctoral research at the University of Notre Dame', text: 'richter lab tropical cyclone rapid intensification air-sea interaction submesoscale turbulent scales storm intensity geostatistical framework sea surface temperature SST anomalies physics of turbulence roll vortices mesovortices streaks updraft-downdraft couplets hurricane eyewalls' },
+    { page: 'Bio', url: 'bio.html', title: 'Doctoral research at the University of Notre Dame', text: 'richter lab tropical cyclone rapid intensification air-sea interaction submesoscale turbulent scales storm intensity geostatistical framework sea surface temperature SST anomalies physics of turbulence coherent turbulent structures roll vortices mesovortices streaks updraft-downdraft couplets hurricane eyewalls influence on storm dynamics' },
     { page: 'Bio', url: 'bio.html', title: 'Ph.D. in Civil and Environmental Engineering & Earth Sciences (Fluid Dynamics), 2020 - 2024', text: 'University of Notre Dame United States dissertation On the Internal Processes Modulating Tropical Cyclone Intensity Turbulent Stresses & Submesoscale Dynamics timeline academic journey' },
     { page: 'Bio', url: 'bio.html', title: 'Postgraduate (PGd.) in Earth System Physics, 2019 - 2020', text: 'International Center for Theoretical Physics ICTP Italy thesis Local and Non-Local PBL schemes in WRF model Impact on the Intensification of Tropical cyclone Idai timeline academic journey' },
     { page: 'Bio', url: 'bio.html', title: 'Masters (MSc.) in Mathematical Sciences, 2018 - 2019', text: 'African Institute for Mathematical Sciences AIMS Rwanda thesis Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean UEMS-WRF regional climate model timeline academic journey' },
@@ -120,8 +159,8 @@
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
 
-  // The search panel drops from the navbar under the Search button; it is
-  // built on first use.
+  // The search panel floats over the content, opened by the toolbar's search
+  // button; it is built on first use.
   var $searchOverlay = null;
 
   var searchIsOpen = function() {
@@ -174,17 +213,14 @@
   };
 
   var buildSearchOverlay = function() {
-    // The .container lines the panel's right edge up with the page content
     $searchOverlay = $(
       '<div class="site-search-overlay" role="dialog" aria-label="Site search">' +
-      '<div class="container">' +
       '<div class="site-search-box">' +
       '<div class="site-search-input-wrap">' +
       '<input type="text" class="site-search-input" placeholder="Search this site…" aria-label="Search this site" autocomplete="off">' +
       '<button type="button" class="site-search-close" aria-label="Close search">&times;</button>' +
       '</div>' +
       '<ul class="site-search-results"></ul>' +
-      '</div>' +
       '</div>' +
       '</div>'
     ).appendTo('body');
@@ -211,10 +247,11 @@
     $searchOverlay.find('.site-search-results').empty();
   };
 
-  // The Search button toggles the panel
+  // The toolbar's search button toggles the panel (in the phone menu it closes
+  // the menu first)
   $('#search-toggle').click(function(e) {
     e.preventDefault();
-    $('.navbar-collapse').collapse('hide');
+    closeMenu(false);
     if (searchIsOpen()) {
       closeSearch();
     } else {
@@ -229,10 +266,21 @@
     }
   });
 
+  // Escape closes the search panel first, then the phone menu. Focus returns
+  // to the search button, or to the menu button when the toolbar is hidden.
   $(document).keydown(function(e) {
-    if (e.key === 'Escape' && searchIsOpen()) {
+    if (e.key !== 'Escape') {
+      return;
+    }
+    if (searchIsOpen()) {
       closeSearch();
-      $('#search-toggle').trigger('focus');
+      if (window.innerWidth >= RAIL_MIN) {
+        $('#search-toggle').trigger('focus');
+      } else {
+        $menuToggle.trigger('focus');
+      }
+    } else if (menuIsOpen()) {
+      closeMenu(true);
     }
   });
 
