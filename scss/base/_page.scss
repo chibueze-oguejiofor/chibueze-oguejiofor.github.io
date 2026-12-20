@@ -29,7 +29,7 @@ body {
   font-size: 21px;
   line-height: 1.5;
   color: $text;
-  background-color: $white;
+  background-color: $page-bg;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -62,12 +62,12 @@ strong {
   font-weight: 600;
 }
 
-// Default link colour. Links in running text get the gold underline via the
+// Default link colour. Links in running text get the slate underline via the
 // `text-link` mixin where they occur; component links style themselves.
 a {
-  color: $text;
+  color: $primary;
   &:hover {
-    color: $gold-ink;
+    color: $navy;
   }
 }
 
@@ -75,7 +75,7 @@ a {
   color: $primary !important;
 }
 
-// Bootstrap's muted gray, deepened for contrast on white
+// Bootstrap's muted gray, replaced by a cool slate with AA contrast
 .text-muted {
   color: $muted !important;
 }
@@ -85,7 +85,7 @@ h2,
 h3,
 h4 {
   font-weight: 500;
-  color: $black;
+  color: $heading;
   @include heading-font;
 }
 h5,
@@ -117,7 +117,7 @@ h6 {
 
 .page-section {
   padding: 64px 0 88px;
-  // Page title: the IAS h1 treatment, closed by a short gold rule
+  // Page title: the IAS h1 treatment, closed by a short blue rule
   h2.section-heading {
     margin: 0 0 46px;
     font-size: 2.25rem;
@@ -159,14 +159,14 @@ section.page-section:first-of-type {
 
 // Highlight color customization
 ::-moz-selection {
-  background: $primary;
-  color: #111;
+  background: $cyan;
+  color: $navy;
   text-shadow: none;
 }
 
 ::selection {
-  background: $primary;
-  color: #111;
+  background: $cyan;
+  color: $navy;
   text-shadow: none;
 }
 
@@ -212,7 +212,7 @@ ul.pub-list {
     font-size: 1.75rem;
     font-weight: 500;
     line-height: 1.25;
-    color: $black !important;
+    color: $heading !important;
     @include heading-font-text;
   }
   ul.pub-entries {
@@ -225,7 +225,7 @@ ul.pub-list {
       &:last-child {
         padding-bottom: 0;
       }
-      // Gold ring bullet, centred on the first line; fills on hover
+      // Blue ring bullet, centred on the first line; fills on hover
       &::before {
         content: '';
         position: absolute;
@@ -234,7 +234,7 @@ ul.pub-list {
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background: $white;
+        background: $page-bg;
         border: 2px solid $primary;
         transition: background 0.2s;
       }

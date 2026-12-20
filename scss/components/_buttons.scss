@@ -18,7 +18,7 @@
   padding: 20px 40px;
 }
 
-// Black with white text; gold with black text on hover (the navbar's motif)
+// Navy with white text; the lighter link blue on hover
 .btn-primary {
   color: $white;
   background-color: $ink;
@@ -26,7 +26,7 @@
   &:active,
   &:focus,
   &:hover {
-    color: $ink !important;
+    color: $white !important;
     background-color: $primary !important;
     border-color: $primary !important;
   }

@@ -1,8 +1,8 @@
 // Bio page academic timeline: a heading on the page, then one white card per
-// degree drawn as a thin black outline (the navbar's black), with dark text
-// and the years in dark gold. A thin gold connector runs down through the
+// degree drawn as a thin navy outline (the navbar's navy), with dark text
+// and the years in link blue. A thin blue connector runs down through the
 // cards' ring markers, showing in the gaps between cards. Hovering a card
-// turns its degree title dark gold and fills its marker. Nothing moves on
+// turns its degree title blue and fills its marker. Nothing moves on
 // hover. (Dec 2026: the owner preferred this outline to black filled cards.)
 .bio-timeline-section {
   margin-top: 60px;
@@ -13,9 +13,9 @@
   font-size: 1.75rem;
   font-weight: 500;
   line-height: 1.25;
-  color: $black;
+  color: $heading;
   @include heading-font-text;
-  // Short gold rule, as under the page titles
+  // Short blue rule, as under the page titles
   &::after {
     content: '';
     display: block;
@@ -85,17 +85,16 @@ $tl-marker-x-sm: 16px;
     // Degree title, then the years
     b {
       font-weight: 600;
-      color: $ink;
+      color: $text;
       transition: color 0.2s;
     }
-    // The year range never breaks across lines. Dark gold: the brand gold is
-    // too light for text on white.
+    // The year range never breaks across lines
     p b + b {
-      color: $gold-ink;
+      color: $primary;
       white-space: nowrap;
     }
     u {
-      text-decoration-color: $primary;
+      text-decoration-color: $slate;
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
@@ -104,7 +103,7 @@ $tl-marker-x-sm: 16px;
     }
     &:hover {
       b {
-        color: $gold-ink;
+        color: $primary;
       }
       &::before {
         background: $primary;

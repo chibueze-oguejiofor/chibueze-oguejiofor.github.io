@@ -16,7 +16,7 @@
 .profile-main {
   min-width: 0;
 }
-// Headshot: circular, inside a thin gold ring
+// Headshot: circular, inside a thin blue ring
 .profile-photo {
   display: inline-block;
   border-radius: 50%;
@@ -27,7 +27,7 @@
     padding: 6px;
     border: 2px solid $primary;
     border-radius: 50%;
-    background: $white;
+    background: $page-bg;
     object-fit: cover;
   }
 }

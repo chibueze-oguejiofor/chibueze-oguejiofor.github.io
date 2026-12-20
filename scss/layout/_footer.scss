@@ -1,5 +1,5 @@
-// Footer: a black band closing every page (the navbar's black), with white
-// text and outlined icon circles that fill gold on hover.
+// Footer: a navy band closing every page (the navbar's navy), with white
+// text and outlined icon circles that fill cyan on hover.
 .footer {
   padding: 52px 0 58px;
   text-align: center;
@@ -35,8 +35,8 @@ ul.social-buttons {
       &:focus,
       &:hover {
         color: $ink;
-        border-color: $primary;
-        background-color: $primary;
+        border-color: $cyan;
+        background-color: $cyan;
       }
     }
   }

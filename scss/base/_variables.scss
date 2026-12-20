@@ -14,30 +14,33 @@ $gray-800: #343a40 !default;
 $gray-900: #212529 !default;
 $black: #000 !default;
 
-// Gold + black palette. The golds are the University of Notre Dame brand
-// values as defined in nd.edu's stylesheet (--brand-gold, --brand-gold-light,
-// --brand-gold-dark).
-$primary: #ae9142 !default; // ND brand gold: accents, rules, gold text on black
-$gold-light: #ddc278; // link text on dark backgrounds
-$gold-dark: #8c7535; // ND dark gold (reference value)
-// Gold-toned text on white. ND's dark gold is 4.46:1 on #fff, just short of
-// WCAG AA, so text uses this slightly deeper shade (5.4:1).
-$gold-ink: #7d6830;
+// Navy + blue palette (Dec 2026). The values are the "glacier" theme of the
+// Princeton OpenScholar site the owner chose as the model
+// (biaozhao.scholar.princeton.edu): its --primary-100/-80, --neutral-05/-10/-20
+// and --bright-medium/-light custom properties.
+$navy: #042133; // --primary-100: navbar, footer, menus, buttons, card outlines
+$primary: #084266 !default; // --primary-80: links and accents on light surfaces; rules on navy
+$cyan: #4ef1ff; // --bright-light: accent on navy (hover, active, icons); links in dark mode
+$sky: #03a9f4; // --bright-medium: rules, markers and outlines in dark mode
+$slate: #bac7d8; // --neutral-20: link underlines at rest
+$page-bg: #f8f9fb; // --neutral-05: page background (cards stay pure white)
 
-$ink: $gray-900; // the "black" of the navbar, footer, buttons and timeline card outlines
-$text: #2b2b2b; // body text on white
-$muted: #5f6368; // secondary text on white (6:1)
-$hairline: #e5e5e5; // rules and card frames on white
+$ink: $navy; // the "black" of the navbar, footer, buttons and timeline card outlines
+$text: #121212; // body text
+$heading: #121212; // headings
+$muted: #566170; // secondary text (6:1 on the page; the model's #828b97 is only 3.3:1)
+$hairline: #e3e8ef; // --neutral-10: rules and card frames
 
-// Dark-mode palette (applied in components/_theme.scss)
-$dark-page: #121416;
-$dark-surface: #1b1e22;
-$dark-ink: #0b0c0d; // navbar / footer: one step blacker than the page
-$dark-hairline: #2c3136;
-$dark-text: #e8e8e8;
-$dark-muted: #a9b0b7;
+// Dark-mode palette (applied in components/_theme.scss): navy-tinted blacks
+$dark-page: #0b1620;
+$dark-surface: #12202c;
+$dark-modal: #0f1c28; // pop-up panels: between the page and the surfaces
+$dark-ink: #06111a; // navbar / footer: one step blacker than the page
+$dark-hairline: #233243;
+$dark-text: #e6ebf1;
+$dark-muted: #a4b1c0;
 
 // Layout
-$nav-h: 75px; // fixed navbar height from 992px up (72px bar + 3px gold rule)
+$nav-h: 75px; // fixed navbar height from 992px up (72px bar + 3px top rule)
 $nav-h-mobile: 63px; // collapsed navbar height below 992px
 $container-max: 1380px;

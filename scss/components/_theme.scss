@@ -7,7 +7,7 @@
 // Search panel. Built by js/agency.js; drops from the navbar under the Search
 // button (the IAS arrangement) instead of covering the page. It sits in a
 // zero-height fixed strip holding a .container, so its right edge lines up
-// with the page content and the Search button at every width. Always black
+// with the page content and the Search button at every width. Always navy
 // with white text, in both themes, like the navbar's drop-down menus.
 // ---------------------------------------------------------------------------
 .site-search-overlay {
@@ -60,7 +60,7 @@
       color: $muted;
     }
     &:focus {
-      border-color: $primary;
+      border-color: $cyan;
     }
   }
   .site-search-close {
@@ -77,7 +77,7 @@
     cursor: pointer;
     &:hover,
     &:focus {
-      color: $black;
+      color: $text;
       outline: none;
     }
   }
@@ -102,11 +102,10 @@
         background: rgba($white, 0.07);
         color: $white;
         outline: none;
-        // The highlighted row is lighter than the panel, where the brand
-        // gold drops to 4.1:1, so label and title step up to the light gold
+        // The highlighted row's title turns cyan (9.9:1 on the lighter row)
         .site-search-page,
         .site-search-title {
-          color: $gold-light;
+          color: $cyan;
         }
       }
     }
@@ -121,7 +120,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       @include caps-size-adjust;
-      color: $primary;
+      color: $cyan;
       margin-bottom: 2px;
     }
     .site-search-title {
@@ -139,7 +138,7 @@
       line-height: 1.45;
       color: rgba($white, 0.74);
       mark {
-        background: rgba($primary, 0.5);
+        background: rgba($cyan, 0.3);
         color: $white;
         padding: 0 1px;
       }
@@ -161,21 +160,21 @@
 // and the light theme has a hover on the same property, the hover is restated.
 // ---------------------------------------------------------------------------
 @mixin dark-text-link {
-  color: $gold-light;
-  text-decoration-color: rgba($gold-light, 0.6);
+  color: $cyan;
+  text-decoration-color: rgba($cyan, 0.6);
   &:hover,
   &:focus {
     color: $white;
-    text-decoration-color: $gold-light;
+    text-decoration-color: $cyan;
   }
 }
 @mixin dark-label-link {
   color: $dark-text;
-  border-bottom-color: $primary;
+  border-bottom-color: $sky;
   &:hover,
   &:focus {
-    color: $gold-light;
-    border-bottom-color: $gold-light;
+    color: $cyan;
+    border-bottom-color: $cyan;
   }
 }
 
@@ -197,8 +196,14 @@ html.dark-mode {
   a {
     color: $dark-text;
     &:hover {
-      color: $gold-light;
+      color: $cyan;
     }
+  }
+
+  // The deep link blue of the light theme's rules and markers is too dark to
+  // see on this page: they switch to the brighter sky blue
+  .page-section h2.section-heading::after {
+    background: $sky;
   }
 
   .text-muted {
@@ -235,7 +240,7 @@ html.dark-mode {
         color: $dark-muted;
       }
       &:focus {
-        border-color: $primary;
+        border-color: $cyan;
       }
     }
     .site-search-close {
@@ -249,6 +254,7 @@ html.dark-mode {
 
   // Bio page
   .profile-photo img {
+    border-color: $sky;
     background: $dark-page;
   }
   .bio-tagline::first-line {
@@ -260,6 +266,12 @@ html.dark-mode {
   }
   .bio-timeline-heading {
     color: $white;
+    &::after {
+      background: $sky;
+    }
+  }
+  .bio-timeline::before {
+    background: $sky;
   }
   // Cards: the page colour inside a light-gray outline. The hovers are
   // restated here, since these rest-state rules outrank the light :hover ones
@@ -268,23 +280,24 @@ html.dark-mode {
     border-color: $dark-muted;
     color: $dark-text;
     &::before {
+      border-color: $sky;
       background: $dark-page;
     }
     b {
       color: $white;
     }
     p b + b {
-      color: $primary;
+      color: $sky;
     }
     a {
       @include dark-text-link;
     }
     &:hover {
       b {
-        color: $primary;
+        color: $sky;
       }
       &::before {
-        background: $primary;
+        background: $sky;
       }
     }
   }
@@ -319,10 +332,11 @@ html.dark-mode {
     color: $white !important;
   }
   ul.pub-list ul.pub-entries > li::before {
+    border-color: $sky;
     background: $dark-page;
   }
   ul.pub-list ul.pub-entries > li:hover::before {
-    background: $primary;
+    background: $sky;
   }
   ul.pub-list .pub-links a {
     @include dark-label-link;
@@ -345,7 +359,7 @@ html.dark-mode {
 
   // Bootstrap modals (portfolio pop-ups)
   .modal-content {
-    background-color: #16181b;
+    background-color: $dark-modal;
     color: $dark-text;
   }
   .portfolio-modal .modal-content p a {
@@ -358,11 +372,23 @@ html.dark-mode {
     }
   }
 
-  // Buttons: outlined on dark surfaces; the light theme's gold hover still applies
+  // Buttons: outlined in sky blue on dark surfaces, filling sky blue with navy
+  // text on hover (restated with !important to beat the light theme's hover)
   .btn-primary {
     color: $white;
     background-color: transparent;
-    border-color: $primary;
+    border-color: $sky;
+    &:active,
+    &:focus,
+    &:hover {
+      color: $navy !important;
+      background-color: $sky !important;
+      border-color: $sky !important;
+    }
+    &:active,
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($sky, 0.45) !important;
+    }
   }
 
   // Footer

@@ -1,7 +1,7 @@
 // Navbar. Arrangement follows the IAS header: name at the left, tracked
 // uppercase links with drop-down section menus, and a labelled Search button
-// at the far right. Colours are the site's own: black bar, gold name, white
-// links that turn gold on hover.
+// at the far right. Colours follow the model site's header: navy bar, white
+// name, white links that turn cyan on hover.
 //
 // The bar is a constant height (no scroll-shrink) and its inner .container
 // shares the page container's width and gutters, so the name's left edge and
@@ -9,7 +9,7 @@
 #mainNav {
   padding: 0;
   background-color: $ink;
-  border-top: 3px solid $primary;
+  border-top: 3px solid $primary; // tone-on-tone blue rule, as on the model's footer
   @include body-font;
 
   // Bootstrap zeroes this container's padding below 992px; restate the page
@@ -33,13 +33,13 @@
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0.005em;
-    color: $primary;
+    color: $white;
     @include heading-font-text;
     &.active,
     &:active,
     &:focus,
     &:hover {
-      color: $gold-light;
+      color: $cyan;
     }
   }
 
@@ -55,8 +55,8 @@
     &:hover,
     &:focus {
       color: $ink;
-      border-color: $primary;
-      background-color: $primary;
+      border-color: $cyan;
+      background-color: $cyan;
       outline: none;
     }
   }
@@ -78,7 +78,7 @@
         &.active,
         &:hover,
         &:focus {
-          color: $primary;
+          color: $cyan;
         }
       }
     }
@@ -98,7 +98,7 @@
       transition: color 0.2s;
       &:hover,
       &:focus {
-        color: $primary;
+        color: $cyan;
         text-decoration: none;
       }
     }
@@ -126,7 +126,7 @@
     }
     &:hover,
     &:focus {
-      color: $primary;
+      color: $cyan;
       outline: none;
     }
   }
@@ -134,7 +134,7 @@
   .nav-search i {
     margin-right: 9px;
     font-size: 0.8125rem;
-    color: $primary;
+    color: $cyan;
     transition: color 0.2s;
   }
 }
@@ -166,7 +166,7 @@
         display: none;
         flex: 0 0 100%;
         padding: 0 0 12px 16px;
-        border-left: 2px solid rgba($primary, 0.6);
+        border-left: 2px solid rgba($cyan, 0.6);
         margin: 0 0 12px 2px;
         a {
           padding: 7px 0;
@@ -201,10 +201,10 @@
         .nav-link {
           // Full bar height, so the drop-down hangs flush from the bar's edge
           padding: 25px 17px;
-          // Gold underline under the link text: grows in on hover, stays on
+          // Cyan underline under the link text: grows in on hover, stays on
           // the current page's link. Sized to the content box (the 2px taken
           // off is the trailing letter-space).
-          background-image: linear-gradient($primary, $primary);
+          background-image: linear-gradient($cyan, $cyan);
           background-repeat: no-repeat;
           background-origin: content-box;
           background-position: 0 calc(100% + 7px);
@@ -236,7 +236,7 @@
       }
       &:hover > .nav-link,
       &:focus-within > .nav-link {
-        color: $primary;
+        color: $cyan;
         background-size: calc(100% - 2px) 2px;
         &::after {
           transform: rotate(180deg);
@@ -275,13 +275,13 @@
       display: none;
     }
 
-    // Search: outlined gold button that fills on hover and while its panel is open
+    // Search: outlined cyan button that fills on hover and while its panel is open
     .navbar-nav .nav-item .nav-link.nav-search {
       display: inline-flex;
       align-items: center;
       margin-left: 14px;
       padding: 8px 15px 8px 16px;
-      border: 1px solid rgba($primary, 0.8);
+      border: 1px solid rgba($cyan, 0.8);
       border-radius: 2px;
       background-image: none;
       line-height: 20px;
@@ -289,8 +289,8 @@
       &:focus,
       &[aria-expanded='true'] {
         color: $ink;
-        border-color: $primary;
-        background-color: $primary;
+        border-color: $cyan;
+        background-color: $cyan;
         i {
           color: $ink;
         }

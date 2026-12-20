@@ -64,19 +64,19 @@ $sans-cap-height: 0.682;
     font-weight: inherit;
   }
 }
-// Link inside running text: the text colour with a gold underline. Gold-coloured
-// text is reserved for dark backgrounds, where it has enough contrast.
+// Link inside running text: blue text over a light slate underline that turns
+// the link blue on hover (the model site's link treatment).
 @mixin text-link {
-  color: inherit;
+  color: $primary;
   text-decoration: underline;
-  text-decoration-color: $primary;
+  text-decoration-color: $slate;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
   &:hover,
   &:focus {
-    color: $gold-ink;
-    text-decoration-color: $gold-ink;
+    color: $primary;
+    text-decoration-color: $primary;
   }
 }
 // Small tracked uppercase link (publication links, card DOI links), after the
@@ -84,15 +84,15 @@ $sans-cap-height: 0.682;
 @mixin label-link {
   @include label-font;
   font-size: 0.8125rem;
-  color: $text;
+  color: $primary;
   text-decoration: none;
   padding-bottom: 2px;
-  border-bottom: 2px solid $primary;
+  border-bottom: 2px solid $slate;
   transition: color 0.2s, border-color 0.2s;
   &:hover,
   &:focus {
-    color: $gold-ink;
-    border-bottom-color: $gold-ink;
+    color: $primary;
+    border-bottom-color: $primary;
     text-decoration: none;
   }
 }
