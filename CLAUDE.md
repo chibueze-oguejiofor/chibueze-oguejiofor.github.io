@@ -49,6 +49,9 @@ Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html
     - title and venue separated by a period.
   - Dashes in venue and title text are spaced hyphens (` - `) site-wide; there are no en or em dashes anywhere.
 - **`satellite-products.html`** is a `.tile-grid` of three tiles, with thumbnails CSS-cropped to a square frame, and modals with MP4s.
+  - The tiles, in order: SAR (Hurricane Polo, 2026: `cyclone_polo2026.png` / `.mp4`), EarthCARE (Typhoon Fung-Wong, 2025) and Geostationary (Hurricane Melissa, 2025: `hurricane_melissa2025.png` / `.mp4`).
+  - **Pop-up videos must be H.264 and under 100 MB.** GitHub rejects any file over 100 MiB. The owner's notebooks export 4K HEVC (level 6), which Firefox and many Chrome setups can't play. Make web copies with the ffmpeg in the owner's `satdl` conda env: `/opt/anaconda3/envs/satdl/bin/ffmpeg -i IN.mp4 -vf "scale=1950:-2:flags=lanczos" -c:v libx264 -preset slow -crf 22 -profile:v high -pix_fmt yuv420p -movflags +faststart -an OUT.mp4`. Raise the CRF if a file is over 50 MB.
+  - Keep thumbnails about 1950 px wide (`sips --resampleWidth 1950`).
 
 **Every page shares one navigation block, duplicated verbatim** in all 5 real pages (no templating). In order, it contains:
 
