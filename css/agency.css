@@ -1244,6 +1244,7 @@ body.home > .site-main {
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .home-page {
     --home-photo: clamp(160px, 100vh - 520px, 220px);
+    padding-top: calc(var(--header-h) + 8px);
   }
   .hero-role {
     font-size: 1rem;

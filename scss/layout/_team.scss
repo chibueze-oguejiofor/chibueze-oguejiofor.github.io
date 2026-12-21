@@ -246,6 +246,9 @@ body.home {
 @media (min-width: $rail-bp) and (max-width: 1199.98px) {
   .home-page {
     --home-photo: clamp(160px, 100vh - 520px, 220px);
+    // The paragraph runs to six lines here; a little less top space keeps
+    // the page to one screen at 992 x 700
+    padding-top: calc(var(--header-h) + 8px);
   }
   .hero-role {
     font-size: 1rem;
