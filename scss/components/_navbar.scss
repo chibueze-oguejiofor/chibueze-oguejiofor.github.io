@@ -6,8 +6,8 @@
 //    top left over a blurred page-coloured strip;
 //  - below 992px, a fixed top bar (name + menu button) and the same <nav>
 //    shown as a full-screen menu of centred serif links.
-// Markup: header.site-header + nav#sideNav.side-nav, identical in the four
-// pages (bio.html leaves out the name, which is its hero).
+// Markup: header.site-header + nav#sideNav.side-nav, identical in the five
+// pages (index.html leaves out the name, which is its hero).
 
 // ---------------------------------------------------------------------------
 // Shared pieces
@@ -403,6 +403,10 @@
     &.active {
       color: $text;
     }
+  }
+  // Home has no section list, so no caret to offset
+  .side-nav-list > li:not(.has-submenu) > .side-link {
+    margin-left: 0;
   }
   .has-submenu {
     > .submenu {

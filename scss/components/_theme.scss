@@ -337,7 +337,7 @@ html.dark-mode {
     }
   }
 
-  // Bio page
+  // Home and bio pages
   .hero-name {
     color: $white;
   }
@@ -345,8 +345,18 @@ html.dark-mode {
     color: $dark-text;
   }
   .hero-prose a,
+  .bio-prose a,
   .tl-thesis a {
     @include dark-text-link;
+  }
+  // "bio →"; the hover is restated, because the dark rest-state rule outranks
+  // the light :hover
+  .home-more {
+    color: $cyan;
+    &:hover,
+    &:focus {
+      color: $white;
+    }
   }
   .bio-timeline-section {
     border-top-color: $dark-hairline;

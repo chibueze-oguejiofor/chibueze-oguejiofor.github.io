@@ -1,22 +1,49 @@
-// Bio page (the landing page), after ubadah.sy (Dec 2026).
+// Home page (index.html) and bio page (bio.html), after ubadah.sy (Dec 2026).
 //
-// One two-column section (.bio-page), like ubadah.sy/bio. Left (.hero-text):
-// the name in bold Newsreader with a small Ph.D., the role line in wide
-// tracking and the three bio paragraphs. Right: the headshot with the CV and
-// academic-profile pill buttons (.hero-photo), then the academic timeline
-// (.bio-timeline-section, _timeline.scss). Below 992px it is one column:
-// headshot and buttons (centred), the text, then the timeline.
+// Home (.home-page): one screen, footer included. Left (.hero-text): the name
+// in bold Newsreader with a small Ph.D., the role line in wide tracking, the
+// first bio paragraph and a "bio →" link. Right (.hero-photo): the headshot
+// with the CV and academic-profile pill buttons. Below 992px: headshot and
+// buttons (centred), then the text.
+//
+// Bio (.bio-page): the "bio" page title, then the other two bio paragraphs
+// (.bio-prose) beside the academic timeline (.bio-timeline-section,
+// _timeline.scss), like ubadah.sy/bio. Below 992px the timeline follows the
+// paragraphs.
 
-.bio-page {
-  padding: calc(var(--header-h) + 32px) 0 64px;
+// ---------------------------------------------------------------------------
+// Home
+// ---------------------------------------------------------------------------
+
+// The page is a column as tall as the window: the hero takes the space left
+// over by the footer and is centred in it, so the footer sits at the bottom
+body.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  > .site-main {
+    display: flex;
+    flex: 1 0 auto;
+  }
 }
+.home-page {
+  // Headshot size: phones first; from 992px it also shrinks with the window
+  // height so the page fits on one screen
+  --home-photo: 180px;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  padding: calc(var(--header-h) + 24px) 0 8px;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "photo"
-    "text"
-    "timeline";
+    "text";
 }
 .hero-text {
   grid-area: text;
@@ -52,15 +79,12 @@
   color: $text;
 }
 
-// The three bio paragraphs
+// The first bio paragraph
 .hero-prose {
   max-width: 45rem;
   p {
     font-size: 1rem;
     line-height: 1.625;
-    margin-bottom: 16px;
-  }
-  p:last-child {
     margin-bottom: 0;
   }
   a {
@@ -68,20 +92,36 @@
   }
 }
 
-// Academic timeline, set off from what is above it by a hairline
-.bio-timeline-section {
-  grid-area: timeline;
-  min-width: 0;
-  max-width: 45rem;
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid $hairline;
+// "bio →": the way on to the rest of the bio; the arrow nudges right on hover
+.home-more {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: $primary;
+  text-transform: lowercase;
+  text-decoration: none;
+  transition: color 0.2s;
+  span {
+    transition: transform 0.2s ease-out;
+  }
+  &:hover,
+  &:focus {
+    color: $navy;
+    text-decoration: none;
+    span {
+      transform: translateX(3px);
+    }
+  }
 }
 
 // Headshot: circular, inside a thin blue ring
 .hero-photo {
   grid-area: photo;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   text-align: center;
 }
 .profile-photo {
@@ -89,8 +129,8 @@
   border-radius: 50%;
   img {
     display: block;
-    width: 220px;
-    height: 220px;
+    width: var(--home-photo);
+    height: var(--home-photo);
     padding: 6px;
     border: 2px solid $primary;
     border-radius: 50%;
@@ -107,7 +147,7 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   max-width: 360px;
-  margin: 24px auto 0;
+  margin: 20px auto 0;
 }
 .scholar-link {
   display: inline-flex;
@@ -170,6 +210,9 @@
   .hero-role span {
     white-space: nowrap;
   }
+  .home-page {
+    --home-photo: 220px;
+  }
 }
 @media (min-width: 768px) {
   .hero-role {
@@ -184,48 +227,107 @@
 }
 
 @media (min-width: $rail-bp) {
-  .bio-page {
-    padding: 96px 0 96px;
+  .home-page {
+    padding: calc(var(--header-h) + 16px) 0 0;
   }
-  // The text spans both rows; any height it has beyond the photo and the
-  // timeline goes to the second row, below the timeline
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 300px;
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "text photo"
-      "text timeline";
-    column-gap: 48px;
-    align-items: start;
+    grid-template-areas: "text photo";
+    column-gap: 40px;
+    align-items: center;
   }
   .hero-photo {
     margin: 0;
   }
-  .profile-photo img {
-    width: 220px;
-    height: 220px;
-    padding: 6px;
-  }
 }
-// 992-1199px: the narrowest two-column layout; a smaller role line keeps it to
-// two lines beside the photo
+// 992-1199px: the narrowest two-column layout. The buttons stack one to a
+// row, so the photo gives way to them on short windows; a smaller role line
+// keeps it to two lines beside the photo.
 @media (min-width: $rail-bp) and (max-width: 1199.98px) {
-  .hero-grid {
-    column-gap: 40px;
+  .home-page {
+    --home-photo: clamp(160px, 100vh - 520px, 220px);
   }
   .hero-role {
     font-size: 1rem;
     letter-spacing: 0.06em;
   }
 }
+// From 1200px the photo column grows with the window and the buttons sit two
+// to a row; the photo fills the column unless the window is too short
 @media (min-width: 1200px) {
+  .home-page {
+    --home-photo: clamp(200px, min(28vw, 100vh - 420px), 420px);
+  }
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 420px);
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 420px);
     column-gap: 64px;
   }
   .profile-photo img {
-    width: clamp(300px, 28vw, 420px);
-    height: clamp(300px, 28vw, 420px);
     padding: 8px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bio
+// ---------------------------------------------------------------------------
+.bio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "prose"
+    "timeline";
+}
+
+// The second and third bio paragraphs
+.bio-prose {
+  grid-area: prose;
+  min-width: 0;
+  max-width: 45rem;
+  p {
+    font-size: 1rem;
+    line-height: 1.625;
+    margin-bottom: 16px;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  a {
+    @include text-link;
+  }
+}
+
+// Academic timeline: after the paragraphs behind a hairline on phones, the
+// right-hand column from 992px
+.bio-timeline-section {
+  grid-area: timeline;
+  min-width: 0;
+  max-width: 45rem;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid $hairline;
+}
+
+@media (min-width: 768px) {
+  .bio-prose p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+@media (min-width: $rail-bp) {
+  .bio-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    grid-template-areas: "prose timeline";
+    column-gap: 48px;
+    align-items: start;
+  }
+  .bio-timeline-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .bio-grid {
+    column-gap: 64px;
   }
 }

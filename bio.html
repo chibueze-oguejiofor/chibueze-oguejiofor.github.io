@@ -42,7 +42,7 @@
 
   <!-- Custom styles for this template -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-mode');}})();</script>
-  <link href="css/agency.css?v=22" rel="stylesheet">
+  <link href="css/agency.css?v=23" rel="stylesheet">
 
 </head>
 
@@ -55,10 +55,14 @@
   <!-- Navigation: name + menu button (top), floating left toolbar / phone menu -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
+    <a class="site-brand" href="index.html"><span>Chibueze N.</span> <span>Oguejiofor</span></a>
     <button class="menu-toggle" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="Open menu"><i class="fas fa-bars"></i></button>
   </header>
   <nav class="side-nav" id="sideNav" aria-label="Main navigation">
     <ul class="side-nav-list">
+      <li>
+        <a class="side-link" href="index.html">Home</a>
+      </li>
       <li class="has-submenu">
         <a class="side-link active" href="bio.html" aria-current="page">Bio</a>
         <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show Bio sections"></button>
@@ -104,45 +108,16 @@
 
   <main class="site-main" id="main-content">
 
-    <!-- Bio: name, role and the three paragraphs on the left; the headshot,
-         the CV and profile buttons, then the academic timeline on the right -->
-    <section class="bio-page" id="about">
+    <!-- Bio: the second and third bio paragraphs on the left, the academic
+         timeline on the right (after it on phones) -->
+    <section class="bio-page page-section" id="about">
       <div class="page-wrap">
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 class="hero-name"><span>Chibueze N.</span> <span>Oguejiofor <small>Ph.D.</small></span></h1>
-            <p class="hero-role"><span>Scientist II &middot;</span> <span>Verisk Catastrophe &amp; Risk Solutions,</span> <span>United States</span></p>
-            <div class="hero-prose">
-              <p>I am a research scientist, applying my expertise in modeling and understanding the submesoscale dynamics of hurricanes towards an improved representation of their physics in natural catastrophe risk models.</p>
+        <h1 class="page-title">Bio</h1>
+        <div class="bio-grid">
+          <div class="bio-prose">
+            <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b>tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
 
-              <p>My doctoral (Ph.D.) research at the University of Notre Dame (<a href="https://richterlab.nd.edu/people/" target="_blank">richter lab</a>) focused on understanding the internal dynamical processes influencing <b>tropical cyclone rapid intensification</b>, modeling air-sea interaction from submesoscale to turbulent scales and their impact on storm intensity. As part of my dissertation, I proposed a novel geostatistical framework utilizing a combination of numerical model simulations and observation data, to understand the role of anomalies in sea surface temperature (SST) on the rapid intensification of hurricanes.</p>
-
-              <p>In addition, I also investigate the <b>physics of turbulence</b> and coherent turbulent structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls and their influence on storm dynamics.</p>
-            </div>
-          </div>
-
-          <div class="hero-photo">
-            <a class="profile-photo" href="https://www.linkedin.com/in/chibueze-oguejiofor-ph-d-81083195/" target="=_blank">
-              <img src="img/Chibueze.jpg" alt="Chibueze's headshot">
-            </a>
-            <div class="scholar-links">
-              <a class="scholar-link cv-link" href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">
-                <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                CV
-              </a>
-              <a class="scholar-link orcid-link" href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">
-                <img src="img/orcid.svg" alt="" width="16" height="16">
-                ORCID
-              </a>
-              <a class="scholar-link github-link" href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                GitHub
-              </a>
-              <a class="scholar-link gscholar-link" href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                Google Scholar
-              </a>
-            </div>
+            <p>In addition, I also investigate the <b>physics of turbulence</b> and coherent turbulent structures (roll vortices, mesovortices, streaks and updraft-downdraft couplets) in hurricane eyewalls and their influence on storm dynamics.</p>
           </div>
 
           <div class="bio-timeline-section" id="timeline">
@@ -219,7 +194,7 @@
   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
   <!-- Custom scripts for this template -->
-  <script src="js/agency.min.js?v=11"></script>
+  <script src="js/agency.min.js?v=12"></script>
 
 </body>
 

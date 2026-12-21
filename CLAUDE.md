@@ -8,23 +8,30 @@ Personal portfolio website for Chibueze Nnamdi Oguejiofor, hosted via GitHub Pag
 
 ## Pages
 
-Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redirects to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The four real pages are:
+Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The five real pages are:
 
-- **`bio.html`** is the landing page: one section, `section.bio-page#about > .page-wrap > .hero-grid`, laid out like ubadah.sy/bio. The grid has three children:
+- **`index.html`** is the **home page** (since 21 Dec 2026; before that it was a redirect to `bio.html`), laid out like the ubadah.sy home page. It **fits on one screen, footer included**, at laptop sizes: the owner asked for a home page that needs no scrolling. `<body class="home">` makes the page a flex column as tall as the window, so the footer sits at the bottom and the hero is centred in the rest. One section, `section.home-page > .page-wrap > .hero-grid`, with two children:
   - **`.hero-text`** (left), from top to bottom:
     - `h1.hero-name`: "Chibueze N." / "Oguejiofor" with a small `<small>Ph.D.</small>`;
     - `p.hero-role`: "Scientist II · Verisk Catastrophe & Risk Solutions, United States", in three `span`s that never break inside from 576px;
-    - `.hero-prose`: **the three bio paragraphs, together**. The owner wants them read as one bio, even though the page scrolls.
-  - **`.hero-photo`** (right, top): the headshot `a.profile-photo > img/Chibueze.jpg`, a circle with a thin blue ring. Under it, `div.scholar-links` holds four **pill buttons with logos**, in the owner's order:
+    - `.hero-prose`: **only the first bio paragraph** ("I am a research scientist, …");
+    - `a.home-more`: "bio →" to `bio.html`, a small `$primary` link whose arrow nudges right on hover.
+  - **`.hero-photo`** (right): the headshot `a.profile-photo > img/Chibueze.jpg`, a circle with a thin blue ring. Under it, `div.scholar-links` holds four **pill buttons with logos**, in the owner's order:
     - CV (`.cv-link`, `fa-file-pdf`, the PDF);
     - ORCID (`.orcid-link`, `img/orcid.svg`);
     - GitHub (`.github-link`, `fab fa-github`);
     - Google Scholar (`.gscholar-link`, `fa-graduation-cap`).
 
     Each pill hovers in its brand colour.
-  - **`div.bio-timeline-section#timeline`** (right, under the buttons, behind a hairline): `h2.bio-aside-heading` and the academic timeline as a **plain list**. Each `li.bio-timeline-item` is `p.tl-degree`, `p.tl-place`, `p.tl-years`, then an optional `p.tl-thesis` with the [DOI] link. There are no cards.
 
-  The right column is taller than the bio text, so there is blank space under the paragraphs on desktop; the owner chose this arrangement knowing that. Below 992px the order is headshot and buttons (centred), then the text, then the timeline.
+  Below 992px the order is headshot and buttons (centred), then the text. On a 390×844 phone everything up to "bio →" is on the first screen, with the footer below.
+- **`bio.html`** is laid out like ubadah.sy/bio: `section.bio-page.page-section#about > .page-wrap`, holding:
+  - `h1.page-title` "Bio";
+  - `div.bio-grid`, holding:
+    - **`div.bio-prose`** (left): **the second and third bio paragraphs** (the Notre Dame doctoral research, then "In addition, I also investigate …");
+    - **`div.bio-timeline-section#timeline`** (right): `h2.bio-aside-heading` and the academic timeline as a **plain list**. Each `li.bio-timeline-item` is `p.tl-degree`, `p.tl-place`, `p.tl-years`, then an optional `p.tl-thesis` with the [DOI] link. There are no cards.
+
+  The timeline is taller than the two paragraphs, so there is blank space under them on desktop; the owner wants the timeline on the right regardless. Below 992px the timeline follows the paragraphs, behind a hairline.
 - **`research.html`** is a `.tile-grid` of three tiles in the owner's chosen order. The pop-up ids are not in tile order:
   1. Eddies In The Hurricane Eyewall (`#portfolioModal2`)
   2. Turbulence In Hurricanes (`#portfolioModal1`)
@@ -43,11 +50,11 @@ Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redir
   - Dashes in venue and title text are spaced hyphens (` - `) site-wide; there are no en or em dashes anywhere.
 - **`satellite-products.html`** is a `.tile-grid` of three tiles, with thumbnails CSS-cropped to a square frame, and modals with MP4s.
 
-**Every page shares one navigation block, duplicated verbatim** in all 4 real pages (no templating). In order, it contains:
+**Every page shares one navigation block, duplicated verbatim** in all 5 real pages (no templating). In order, it contains:
 
 - `a.skip-link`;
-- `header.site-header`, holding `a.site-brand` (the name, italic, on two lines) and `button.menu-toggle`. **`bio.html` leaves out `.site-brand`**, because its hero is the name.
-- `nav#sideNav.side-nav`, holding `ul.side-nav-list`. That list has four `li.has-submenu` items: Bio, Research, Publications and Satellite Products. Each item has:
+- `header.site-header`, holding `a.site-brand` (the name, italic, on two lines, linking to `index.html`) and `button.menu-toggle`. **`index.html` leaves out `.site-brand`**, because its hero is the name.
+- `nav#sideNav.side-nav`, holding `ul.side-nav-list`. That list starts with a plain `li` for Home (`a.side-link` to `index.html`, with no section list and no caret), then four `li.has-submenu` items: Bio, Research, Publications and Satellite Products. Each of those has:
   - `a.side-link` (rendered lowercase);
   - `button.submenu-toggle`, the caret used in the phone menu;
   - `ul.submenu` with the **section links**:
@@ -59,11 +66,11 @@ Six root HTML files. `index.html` and `contact.html` are pure meta-refresh redir
 The page content then sits in `main#main-content.site-main`. The modals stay outside `<main>`.
 
 Rules for changing the navigation:
-- Any navigation change must be applied in all 4 files.
-- **A renamed or added tile or section needs its submenu entry updated in all 4 files too.**
+- Any navigation change must be applied in all 5 files.
+- **A renamed or added tile or section needs its submenu entry updated in all 5 files too.**
 - Each page hardcodes `active` + `aria-current="page"` on its own link, and `js/agency.js` also sets them by filename.
 
-Contact info lives only in the footer (`footer.site-footer#contact`), which is duplicated on all 4 pages.
+Contact info lives only in the footer (`footer.site-footer#contact`), which is duplicated on all 5 pages.
 
 ## Build Commands
 
@@ -73,7 +80,7 @@ There is no npm toolchain. The former gulp pipeline (`package.json`, `package-lo
 - `sass scss/agency.scss css/agency.min.css --load-path=node_modules --style=compressed --no-source-map` builds the minified CSS. It is built but not linked.
 - `terser js/agency.js -o js/agency.min.js --compress --mangle` minifies the JS. Pages load the **minified** file.
 
-**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 4 pages**, or GitHub Pages serves stale assets.
+**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 5 pages**, or GitHub Pages serves stale assets.
 
 ## Architecture
 
@@ -88,14 +95,15 @@ There is no npm toolchain. The former gulp pipeline (`package.json`, `package-lo
 The owner's **colour theme was kept** (see Colours below).
 
 The owner's choices for this redesign:
-- the bio landing page as name, role and the three paragraphs together on the left; on the right, the headshot, the CV / ORCID / GitHub / Google Scholar pill buttons (logos and brand hovers), then the timeline. This was revised twice on the same day:
+- until 21 Dec, the bio landing page as name, role and the three paragraphs together on the left; on the right, the headshot, the CV / ORCID / GitHub / Google Scholar pill buttons (logos and brand hovers), then the timeline. This was revised twice on the same day:
   - the first version, a first screen with only the first paragraph and quiet text links, left a large gap on a laptop and split the bio;
   - the timeline then sat under the bio for one deploy, before the owner moved it to the right column;
+- **21 Dec 2026: home and bio split**, at the owner's request, after the ubadah.sy home page, so the landing page needs no scrolling. `index.html` became a one-screen home page with the headshot, the pills, the name, the role and the first paragraph, plus a "bio →" link. `bio.html` kept the other two paragraphs, with the timeline still on the right, under a "bio" page title. The owner chose to fit the footer on the first screen too (the photo shrinks on shorter windows), the "bio" title, and the "bio →" link;
 - the timeline as a plain list;
 - section links kept, as flyouts beside the toolbar;
 - the toolbar and footer light, not navy.
 
-The model's particle animation was not wanted; the bio shows the plain headshot. The previous IAS-modeled look (Dec 2026: Gill Sans / Bodoni, navy top navbar, navy footer, outlined timeline cards) is gone.
+The model's particle animation was not wanted; the home page shows the plain headshot. The previous IAS-modeled look (Dec 2026: Gill Sans / Bodoni, navy top navbar, navy footer, outlined timeline cards) is gone.
 
 **Colours** are the navy/blue/white "glacier" theme of https://biaozhao.scholar.princeton.edu/people/biao-zhao-phd, adopted 19 Dec 2026. Its `theme--glacier` custom properties supply the values. The site returns 403 to plain fetches, so read it with headless Chrome.
 
@@ -159,7 +167,7 @@ All custom styling lives in `scss/`; there are no inline `<style>` blocks in the
     - Each `.has-submenu` opens its `.submenu` as an **opaque flyout panel to the right of the toolbar** on `:hover` / `:focus-within`. An invisible `::before` bridge lets the pointer cross the gap.
     - `.site-header` is a fixed 80px strip in the page colour at 80% with a 12px backdrop blur. It ignores pointer events, except for the name at top 24px / left 24px.
   - **Below 992px**, `.site-header` is a fixed top bar (name left, menu button right). The menu button toggles `html.menu-open`, which turns `.side-nav` into a full-screen overlay:
-    - centred Newsreader 24px links;
+    - centred Newsreader 24px links (Home has no caret, so its link drops the caret offset);
     - the caret buttons that expand each page's section list;
     - then the search and theme buttons.
     - The page behind is scroll-locked.
@@ -167,13 +175,20 @@ All custom styling lives in `scss/`; there are no inline `<style>` blocks in the
 - `_theme.scss`: the **search panel and dark mode**. It is imported last so its overrides win.
 
 **`layout/`:**
-- `_team.scss`: the bio page.
-  - **The grid.** `.hero-grid` places its three children by `grid-template-areas`:
-    - below 992px, one column: `photo / text / timeline`;
-    - from 992px, `"text photo" "text timeline"` with rows `auto 1fr`, so any extra height of the text goes below the timeline rather than between the buttons and the timeline.
-  - **Column sizes.** The right column is 300px with a 48px gap at 992–1199px (a 220px photo, centred). From 1200px it is `clamp(300px, 28vw, 420px)`, the photo's own size, with a 64px gap.
+- `_team.scss`: the home page, then the bio page.
+  - **One screen (home).** `body.home` is a flex column with `min-height: 100vh` / `100svh`. `.site-main` grows (`flex: 1 0 auto`), and `.home-page` centres the hero vertically, so the footer sits at the window's bottom.
+  - **The home grid.** `.hero-grid` places its two children by `grid-template-areas`:
+    - below 992px, one column: `photo / text`;
+    - from 992px, `"text photo"`, centred vertically against each other.
+  - **Column sizes (home).** The right column is 300px with a 40px gap at 992–1199px, where the pills stack one to a row. From 1200px it is `clamp(320px, 28vw, 420px)` with a 64px gap, so the pills always fit two to a row.
+  - **Photo size (home).** The `--home-photo` custom property on `.home-page` sets it:
+    - 180px on phones and 220px from 576px;
+    - `clamp(160px, 100vh - 520px, 220px)` at 992–1199px;
+    - `clamp(200px, min(28vw, 100vh - 420px), 420px)` from 1200px.
+
+    The subtracted heights are the header, the padding, the pills and the footer. If any of those change, re-measure that `scrollHeight === innerHeight`.
   - **The name and role line.** The name size is fluid, `clamp(2.75rem, 1rem + 4.2vw, 4.5rem)`, so "Oguejiofor" never wraps. The role line drops to 16px at 992–1199px. Right at 992px it wraps to three lines at its separators.
-  - **Spacing.** `.hero-prose` paragraphs are 16px apart. `.bio-timeline-section` sits 40px below what precedes it, over a `$hairline` rule with 32px padding.
+  - **The bio grid.** `.bio-grid` is one column (`prose / timeline`) below 992px, where `.bio-timeline-section` sits 40px below the paragraphs over a `$hairline` rule with 32px padding. From 992px it is `minmax(0, 2fr) minmax(300px, 1fr)`, after ubadah.sy/bio's `2fr 1fr`, with a 48 / 64px gap, and the timeline loses the rule. `.bio-prose` paragraphs are 16px apart.
   - **Pills.** `.scholar-links` is a grid, `repeat(auto-fit, minmax(150px, 1fr))` with a 10px gap and a 360px max. It is 2×2 from 1200px and on phones, and one column at 992–1199px. The `.scholar-link` pills restore the pre-Dec-20 style and brand hovers:
     - white, with a `#d9dce1` border and a 100px radius, at 15px / 500;
     - hovers: ORCID green, Google Scholar blue, GitHub gray, and CV in `$primary`.
@@ -221,7 +236,7 @@ Sizes follow the model:
 | Tile titles | 20px |
 | Toolbar labels | 14px lowercase |
 | Small links | 13px |
-| Bio name | Newsreader 700, up to 72px |
+| Home-page name | Newsreader 700, up to 72px |
 
 `text-transform: lowercase` is the only case change. Content is stored in its normal case.
 
@@ -244,7 +259,7 @@ All dark styles live in one `html.dark-mode` block in `scss/components/_theme.sc
 | Toolbar | the page colour at 95% with a white 15% hairline |
 
 **Specificity gotchas** (each has bitten once):
-- The leading `html.dark-mode` adds (0,1,1) to every dark rule. So a dark *rest-state* rule silently beats the matching light-mode `:hover` rule. Wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block: toolbar links, icon buttons, flyout links, `.portfolio-card`, links, the bio's `.scholar-link` pills, and `.btn-primary`, whose light hover is `!important`, so the dark one is too.
+- The leading `html.dark-mode` adds (0,1,1) to every dark rule. So a dark *rest-state* rule silently beats the matching light-mode `:hover` rule. Wherever dark mode restyles a rest state that has a light hover on the same property, the hover is restated in the dark block: toolbar links, icon buttons, flyout links, `.portfolio-card`, links, the home page's `.scholar-link` pills and "bio →" link, and `.btn-primary`, whose light hover is `!important`, so the dark one is too.
 - In the other direction, a dark rule must be spelled at least as specifically as the light one it overrides. For example, the flyout panel needs `.side-nav-list > li.has-submenu > .submenu`.
 
 ### Search
@@ -301,13 +316,14 @@ Serve locally (`python3 -m http.server <port>`) and check each changed page:
 
 The theme choice persists across pages via localStorage. Things that have gone wrong before and are worth a look after a style change:
 
-- **No horizontal overflow** at any width, 320px included (`scrollWidth === innerWidth`). The bio role line's non-breaking segments only apply from 576px for this reason.
-- **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The bio name stays on two lines. On phones the bio timeline comes after the bio text, not between the photo and the name.
+- **The home page fits on one screen, footer included**: `scrollHeight === innerHeight` at 1920×1000, 1536×760, 1440×800, 1366×680, 1280×700, 1200×700 and 992×700.
+- **No horizontal overflow** at any width, 320px included (`scrollWidth === innerWidth`). The home page's role line's non-breaking segments only apply from 576px for this reason.
+- **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The home-page name stays on two lines. On phones the bio timeline comes after the bio paragraphs.
 - **Flyouts** open on hover and keyboard focus and stay open while the pointer crosses the gap. A section link opens the right pop-up from another page and from the same page. In the phone menu, the carets expand the lists, and Escape, a link click and a resize all close the menu.
 - **Hover states in dark mode** actually change something (see the specificity gotchas):
   - toolbar links brighten;
   - tiles lift 4px with a neutral frame (no colour accent, no scale);
-  - links change colour, and each bio pill turns its brand colour.
+  - links change colour, "bio →" turns white with its arrow nudged, and each home-page pill turns its brand colour.
 - The three `.portfolio-card` heights match at desktop width.
 - **Contrast:** cyan text appears only in dark mode. On light surfaces, blue text is `$primary` (10:1), never `$sky` or `$cyan`.
 - **Screenshots:** puppeteer's clipped screenshots can drop a `:hover` mid-transition and show a half-faded flyout. Inject `*{transition:none!important}` before capturing hover states.
