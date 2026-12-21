@@ -1328,6 +1328,57 @@ body.home > .site-main {
     column-gap: 64px;
   }
 }
+ul.press-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul.press-list > li + li {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid #e3e8ef;
+}
+
+.press-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+.press-title a {
+  color: #084266;
+  text-decoration: underline;
+  text-decoration-color: #bac7d8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.press-title a:hover, .press-title a:focus {
+  color: #042133;
+  text-decoration-color: currentColor;
+}
+.press-title a {
+  color: inherit;
+}
+.press-title a:hover, .press-title a:focus {
+  color: #084266;
+}
+
+.press-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #566170;
+}
+
+.press-excerpt {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
 section#contact {
   background-color: #212529;
   background-image: url("../img/map-image.png");
@@ -1820,6 +1871,20 @@ html.dark-mode ul.pub-list .pub-links a {
 html.dark-mode ul.pub-list .pub-links a:hover, html.dark-mode ul.pub-list .pub-links a:focus {
   color: #fff;
   text-decoration-color: currentColor;
+}
+html.dark-mode ul.press-list > li + li {
+  border-top-color: #233243;
+}
+html.dark-mode .press-title a {
+  color: #e6ebf1;
+  text-decoration-color: rgba(230, 235, 241, 0.35);
+}
+html.dark-mode .press-title a:hover, html.dark-mode .press-title a:focus {
+  color: #4ef1ff;
+  text-decoration-color: currentColor;
+}
+html.dark-mode .press-meta {
+  color: #a4b1c0;
 }
 html.dark-mode .portfolio-item .portfolio-card {
   background-color: #12202c;

@@ -1,0 +1,47 @@
+// Press page (press.html): one column of news items, newest first, after the
+// publications list. Each item is the headline (a link to the story), the
+// outlet and date, then the story's opening sentence. Items after the first
+// are set off by a hairline. Dark-mode colours are in components/_theme.scss.
+ul.press-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  > li + li {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid $hairline;
+  }
+}
+
+// Headline: Newsreader, in the text colour over the slate underline; it turns
+// $primary on hover
+.press-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+  @include heading-font;
+  a {
+    @include text-link;
+    color: inherit;
+    &:hover,
+    &:focus {
+      color: $primary;
+    }
+  }
+}
+
+// Outlet · date
+.press-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $muted;
+}
+
+// The story's opening sentence
+.press-excerpt {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.625;
+}

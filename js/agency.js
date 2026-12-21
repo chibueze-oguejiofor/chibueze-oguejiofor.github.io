@@ -152,6 +152,8 @@
     { page: 'Satellite Products', url: 'satellite-products.html', title: 'Synthetic Aperture Radar (SAR)', text: 'Monitoring the structural evolution of storms with high resolution 500m SAR imagery Sentinel Radarsat RCM satellite missions Hurricane Polo 2026 successive SAR snapshots track Pacific coast Mexico' },
     { page: 'Satellite Products', url: 'satellite-products.html', title: 'Cloud Profiling Radars & Multispectral Imagers', text: 'Cloud Profiling Radar CPR Multi-Spectral Imager MSI Atmospheric Lidar ATLID Broad-Band Radiometer BBR ESA EARTHCare satellite mission Typhoon Fung-Wong 2025 cross section storm structure Phillipines' },
     { page: 'Satellite Products', url: 'satellite-products.html', title: 'Geostationary Satellite', text: 'Advanced Baseline Imager ABI Geostationary Operational Environmental Satellite GOES SAR data sources Hurricane Melissa 2025 landfall Jamaica' },
+    // Press (newest first)
+    { page: 'Press', url: 'press.html', title: 'Ph.D. student joins NCAR Graduate Visitor Program to examine the dynamics of hurricanes (2022)', text: 'press news media College of Engineering University of Notre Dame NCAR National Center for Atmospheric Research Graduate Visitor Program Boulder Colorado hurricanes' },
     // Contact (footer on every page)
     { page: 'Home', url: 'index.html', title: 'Contact — Connect with me', text: 'email oguejiofor.n.chibueze@gmail.com twitter github linkedin google scholar social contact' }
   ];

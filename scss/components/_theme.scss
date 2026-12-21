@@ -425,6 +425,24 @@ html.dark-mode {
     @include dark-text-link;
   }
 
+  // Press: the headline link's dark rest state would outrank its light
+  // hover, so the hover is restated here
+  ul.press-list > li + li {
+    border-top-color: $dark-hairline;
+  }
+  .press-title a {
+    color: $dark-text;
+    text-decoration-color: rgba($dark-text, 0.35);
+    &:hover,
+    &:focus {
+      color: $cyan;
+      text-decoration-color: currentColor;
+    }
+  }
+  .press-meta {
+    color: $dark-muted;
+  }
+
   // Tiles (research / satellite products)
   .portfolio-item {
     .portfolio-card {

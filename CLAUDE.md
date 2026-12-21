@@ -8,7 +8,7 @@ Personal portfolio website for Chibueze Nnamdi Oguejiofor, hosted via GitHub Pag
 
 ## Pages
 
-Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The five real pages are:
+Seven root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The six real pages are:
 
 - **`index.html`** is the **home page** (since 21 Dec 2026; before that it was a redirect to `bio.html`), laid out like the ubadah.sy home page. It **fits on one screen, footer included**, at most laptop sizes: the owner asked for a home page that needs no scrolling. The longer first paragraph of 21 Dec 2026 (two sentences, ≈385 characters) makes the smallest laptop windows scroll a little. **The owner accepted this** in preference to a smaller font or a layout change, so don't "fix" it unasked. The measured overflow is 5px at 1366×680, 8px at 1280×700, 29px at 1200×700 and 105px at 992×700. `<body class="home">` makes the page a flex column as tall as the window, so the footer sits at the bottom and the hero is centred in the rest. One section, `section.home-page > .page-wrap > .hero-grid`, with two children:
   - **`.hero-text`** (left), from top to bottom:
@@ -52,12 +52,20 @@ Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html
   - The tiles, in order: SAR (Hurricane Polo, 2026: `cyclone_polo2026.png` / `.mp4`), EarthCARE (Typhoon Fung-Wong, 2025) and Geostationary (Hurricane Melissa, 2025: `hurricane_melissa2025.png` / `.mp4`).
   - **Pop-up videos must be H.264 and under 100 MB.** GitHub rejects any file over 100 MiB. The owner's notebooks export 4K HEVC (level 6), which Firefox and many Chrome setups can't play. Make web copies with the ffmpeg in the owner's `satdl` conda env: `/opt/anaconda3/envs/satdl/bin/ffmpeg -i IN.mp4 -vf "scale=1950:-2:flags=lanczos" -c:v libx264 -preset slow -crf 22 -profile:v high -pix_fmt yuv420p -movflags +faststart -an OUT.mp4`. Raise the CRF if a file is over 50 MB.
   - Keep thumbnails about 1950 px wide (`sips --resampleWidth 1950`).
+- **`press.html`** (added 21 Dec 2026) is news coverage of the owner's work: one 896px column, `section.page-section#press > .page-wrap--narrow`, with `h1.page-title` "Press" over a `ul.press-list`.
+  - Each item, **newest first**, is an `li.press-item`:
+    - `h2.press-title`, the story's headline as a link to it;
+    - `p.press-meta`, "Outlet · Month D, YYYY";
+    - `p.press-excerpt`, the story's opening sentence, verbatim.
+  - Items after the first are set off by a hairline.
+  - **To add an item**, copy an `li.press-item` to the top of the list, and add a Press entry to `searchIndex`. The toolbar link has no section list, so the other pages need no change.
+  - The first item is the Notre Dame College of Engineering story of 10 Oct 2022 on the NCAR Graduate Visitor Program.
 
-**Every page shares one navigation block, duplicated verbatim** in all 5 real pages (no templating). In order, it contains:
+**Every page shares one navigation block, duplicated verbatim** in all 6 real pages (no templating). In order, it contains:
 
 - `a.skip-link`;
 - `header.site-header`, holding `a.site-brand` (the name, italic, on two lines, linking to `index.html`) and `button.menu-toggle`. **`index.html` leaves out `.site-brand`**, because its hero is the name.
-- `nav#sideNav.side-nav`, holding `ul.side-nav-list`. That list starts with a plain `li` for Home (`a.side-link` to `index.html`, with no section list and no caret), then four `li.has-submenu` items: Bio, Research, Publications and Satellite Products. Each of those has:
+- `nav#sideNav.side-nav`, holding `ul.side-nav-list`. That list starts with a plain `li` for Home (`a.side-link` to `index.html`, with no section list and no caret), then four `li.has-submenu` items: Bio, Research, Publications and Satellite Products, and last a plain `li` for Press (`a.side-link` to `press.html`, no section list and no caret, by the owner's choice, so that new press items never touch the toolbar). Each `has-submenu` item has:
   - `a.side-link` (rendered lowercase);
   - `button.submenu-toggle`, the caret used in the phone menu;
   - `ul.submenu` with the **section links**:
@@ -69,11 +77,11 @@ Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html
 The page content then sits in `main#main-content.site-main`. The modals stay outside `<main>`.
 
 Rules for changing the navigation:
-- Any navigation change must be applied in all 5 files.
-- **A renamed or added tile or section needs its submenu entry updated in all 5 files too.**
+- Any navigation change must be applied in all 6 files.
+- **A renamed or added tile or section needs its submenu entry updated in all 6 files too.**
 - Each page hardcodes `active` + `aria-current="page"` on its own link, and `js/agency.js` also sets them by filename.
 
-Contact info lives only in the footer (`footer.site-footer#contact`), which is duplicated on all 5 pages.
+Contact info lives only in the footer (`footer.site-footer#contact`), which is duplicated on all 6 pages.
 
 ## Build Commands
 
@@ -83,7 +91,7 @@ There is no npm toolchain. The former gulp pipeline (`package.json`, `package-lo
 - `sass scss/agency.scss css/agency.min.css --load-path=node_modules --style=compressed --no-source-map` builds the minified CSS. It is built but not linked.
 - `terser js/agency.js -o js/agency.min.js --compress --mangle` minifies the JS. Pages load the **minified** file.
 
-**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 5 pages**, or GitHub Pages serves stale assets.
+**Cache busters:** pages link `css/agency.css?v=N` and `js/agency.min.js?v=N`. After changing CSS or JS, bump the corresponding `?v=` in **all 6 pages**, or GitHub Pages serves stale assets.
 
 ## Architecture
 
@@ -197,6 +205,11 @@ All custom styling lives in `scss/`; there are no inline `<style>` blocks in the
     - hovers: ORCID green, Google Scholar blue, GitHub gray, and CV in `$primary`.
 
     The dark-mode versions are in `_theme.scss`.
+- `_press.scss`: the press list.
+  - Hairlines between items, 40px apart.
+  - The headline is Newsreader 20px / 400, in the text colour over the slate `text-link` underline, turning `$primary` on hover.
+  - The outlet and date are 14px `$muted`; the excerpt is 16px / 1.625.
+  - In dark mode the headline is `$dark-text` and turns `$cyan` on hover (restated in `_theme.scss`).
 - `_timeline.scss`: the plain timeline list. It uses 14px text, a medium-weight degree, the institution at 75% and the years and thesis in `$muted`. The heading is an 18px lowercase light serif.
 - `_portfolio.scss`: the tiles and modals.
   - **The grid.** `.tile-grid` is a CSS grid: 3 columns from 992px, 2 from 576px, 1 below, with a 32 / 40px gap.
