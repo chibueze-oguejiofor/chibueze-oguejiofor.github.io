@@ -119,7 +119,7 @@
   // changes, update the matching entries here (title/text are what's matched).
   var searchIndex = [
     // Home
-    { page: 'Home', url: 'index.html', title: 'Chibueze N. Oguejiofor, Ph.D. — Scientist II, Verisk', text: 'Scientist II Verisk Catastrophe & Risk Solutions United States research scientist high-resolution modeling understanding submesoscale dynamics hurricanes physics natural catastrophe risk models NatCat' },
+    { page: 'Home', url: 'index.html', title: 'Chibueze N. Oguejiofor, Ph.D. — Scientist II, Verisk', text: 'Scientist II Verisk Catastrophe & Risk Solutions United States research scientist high-resolution modeling fluid dynamics meteorology submesoscale turbulent-scale dynamics tropical cyclone intensity natural catastrophe NatCat risk modeling hurricane physics risk models' },
     { page: 'Home', url: 'index.html', title: 'Academic profiles — ORCID, Google Scholar, GitHub', text: 'ORCID 0000-0002-4950-7545 Google Scholar citations GitHub chibueze-oguejiofor profile links' },
     { page: 'Home', url: 'index.html', title: 'Curriculum Vitae (CV)', text: 'view complete CV resume pdf' },
     // Bio

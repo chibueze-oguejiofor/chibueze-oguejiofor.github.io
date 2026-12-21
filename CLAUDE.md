@@ -10,11 +10,11 @@ Personal portfolio website for Chibueze Nnamdi Oguejiofor, hosted via GitHub Pag
 
 Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html` (no navigation, no CSS/JS). The old Contact page was retired in Aug 2026 because its content duplicated the footer; the redirect keeps old links alive. The five real pages are:
 
-- **`index.html`** is the **home page** (since 21 Dec 2026; before that it was a redirect to `bio.html`), laid out like the ubadah.sy home page. It **fits on one screen, footer included**, at laptop sizes: the owner asked for a home page that needs no scrolling. `<body class="home">` makes the page a flex column as tall as the window, so the footer sits at the bottom and the hero is centred in the rest. One section, `section.home-page > .page-wrap > .hero-grid`, with two children:
+- **`index.html`** is the **home page** (since 21 Dec 2026; before that it was a redirect to `bio.html`), laid out like the ubadah.sy home page. It **fits on one screen, footer included**, at most laptop sizes: the owner asked for a home page that needs no scrolling. The longer first paragraph of 21 Dec 2026 (two sentences, ≈385 characters) makes the smallest laptop windows scroll a little. **The owner accepted this** in preference to a smaller font or a layout change, so don't "fix" it unasked. The measured overflow is 5px at 1366×680, 8px at 1280×700, 29px at 1200×700 and 105px at 992×700. `<body class="home">` makes the page a flex column as tall as the window, so the footer sits at the bottom and the hero is centred in the rest. One section, `section.home-page > .page-wrap > .hero-grid`, with two children:
   - **`.hero-text`** (left), from top to bottom:
     - `h1.hero-name`: "Chibueze N." / "Oguejiofor" with a small `<small>Ph.D.</small>`;
     - `p.hero-role`: "Scientist II · Verisk Catastrophe & Risk Solutions, United States", in three `span`s that never break inside from 576px;
-    - `.hero-prose`: **only the first bio paragraph** ("I am a research scientist, …");
+    - `.hero-prose`: **only the first bio paragraph** ("I am a research scientist applying my expertise …", two sentences);
     - `a.home-more`: "bio →" to `bio.html`, a small `$primary` link whose arrow nudges right on hover.
   - **`.hero-photo`** (right): the headshot `a.profile-photo > img/Chibueze.jpg`, a circle with a thin blue ring. Under it, `div.scholar-links` holds four **pill buttons with logos**, in the owner's order:
     - CV (`.cv-link`, `fa-file-pdf`, the PDF);
@@ -24,7 +24,7 @@ Six root HTML files. `contact.html` is a pure meta-refresh redirect to `bio.html
 
     Each pill hovers in its brand colour.
 
-  Below 992px the order is headshot and buttons (centred), then the text. On a 390×844 phone everything up to "bio →" is on the first screen, with the footer below.
+  Below 992px the order is headshot and buttons (centred), then the text. On a 390×844 phone the paragraph ends on the first screen; "bio →" and the footer are just below it.
 - **`bio.html`** is laid out like ubadah.sy/bio: `section.bio-page.page-section#about > .page-wrap`, holding:
   - `h1.page-title` "Bio";
   - `div.bio-grid`, holding:
@@ -319,7 +319,7 @@ Serve locally (`python3 -m http.server <port>`) and check each changed page:
 
 The theme choice persists across pages via localStorage. Things that have gone wrong before and are worth a look after a style change:
 
-- **The home page fits on one screen, footer included**: `scrollHeight === innerHeight` at 1920×1000, 1536×760, 1440×800, 1366×680, 1280×700, 1200×700 and 992×700.
+- **The home page fits on one screen, footer included**: `scrollHeight === innerHeight` at 1920×1000, 1536×760 and 1440×800. At 1366×680, 1280×700, 1200×700 and 992×700 it scrolls by the accepted 5 / 8 / 29 / 105px (see Pages); check a change does not make that worse.
 - **No horizontal overflow** at any width, 320px included (`scrollWidth === innerWidth`). The home page's role line's non-breaking segments only apply from 576px for this reason.
 - **Toolbar clear of the content** at 992, 1199, 1200 and 1440px. Content starts at x ≥ 232 and the toolbar ends at 180. The home-page name stays on two lines. On phones the bio timeline comes after the bio paragraphs.
 - **Flyouts** open on hover and keyboard focus and stay open while the pointer crosses the gap. A section link opens the right pop-up from another page and from the same page. In the phone menu, the carets expand the lists, and Escape, a link click and a resize all close the menu.
