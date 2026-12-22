@@ -94,10 +94,12 @@
   }
 }
 // Common thumbnail frame per page (CSS crop only; source files untouched).
-// Research thumbs are all 1200×920-proportioned → no crop; satellite thumbs
-// are near-square (1.03–1.10) → ≤4.5% trimmed per side, centred.
+// Research thumbs are all 1200×920-proportioned and fill the frame; `contain`
+// keeps a figure of any other shape whole. Satellite thumbs are near-square
+// (1.03–1.10) → ≤4.5% trimmed per side, centred.
 #research .portfolio-item .portfolio-link img {
   aspect-ratio: 1200 / 920;
+  object-fit: contain;
 }
 #satellite-products .portfolio-item .portfolio-link img {
   aspect-ratio: 1 / 1;

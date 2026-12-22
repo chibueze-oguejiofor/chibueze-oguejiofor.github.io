@@ -842,6 +842,7 @@ header.masthead .intro-text .intro-heading {
 
 #research .portfolio-item .portfolio-link img {
   aspect-ratio: 1200/920;
+  object-fit: contain;
 }
 
 #satellite-products .portfolio-item .portfolio-link img {
@@ -1083,6 +1084,9 @@ body.home > .site-main {
   font-size: 1rem;
   line-height: 1.625;
   margin-bottom: 0;
+}
+.hero-prose p + p {
+  margin-top: 16px;
 }
 .hero-prose a {
   color: #084266;
@@ -1381,9 +1385,6 @@ ul.press-list > li + li {
 
 section#contact {
   background-color: #212529;
-  background-image: url("../img/map-image.png");
-  background-repeat: no-repeat;
-  background-position: center;
 }
 section#contact .section-heading {
   color: #fff;
