@@ -155,7 +155,7 @@
     // Press (newest first)
     { page: 'Press', url: 'press.html', title: 'Ph.D. student joins NCAR Graduate Visitor Program to examine the dynamics of hurricanes (2022)', text: 'press news media College of Engineering University of Notre Dame NCAR National Center for Atmospheric Research Graduate Visitor Program Boulder Colorado hurricanes' },
     // Contact (footer on every page)
-    { page: 'Home', url: 'index.html', title: 'Contact — Connect with me', text: 'email oguejiofor.n.chibueze@gmail.com twitter github linkedin google scholar social contact' }
+    { page: 'Home', url: 'index.html', title: 'Contact — Connect with me', text: 'email oguejiofor.n.chibueze@gmail.com X (formerly Twitter) linkedin substack social contact' }
   ];
 
   var escapeHtml = function(s) {

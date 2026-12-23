@@ -1177,11 +1177,12 @@ body.home > .site-main {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.scholar-links .scholar-link img {
+.scholar-link svg {
   width: 16px;
   height: 16px;
-  border: none;
   flex-shrink: 0;
+  fill: currentColor;
+  transition: fill 0.2s;
 }
 
 .cv-link:hover,
@@ -1196,6 +1197,11 @@ body.home > .site-main {
   border-color: #a6ce39;
   color: #4a7300;
   background: #f6ffe0;
+}
+.orcid-link:hover svg,
+.orcid-link:focus svg {
+  fill: #a6ce39;
+  background: radial-gradient(circle closest-side, #fff 75%, transparent 76%);
 }
 
 .gscholar-link:hover,
@@ -1437,6 +1443,7 @@ section#contact :-ms-input-placeholder {
 }
 
 ul.social-buttons {
+  --icon-hover: #084266;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1444,6 +1451,15 @@ ul.social-buttons {
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
+}
+ul.social-buttons .x-link {
+  --icon-hover: #000;
+}
+ul.social-buttons .linkedin-link {
+  --icon-hover: #0a66c2;
+}
+ul.social-buttons .substack-link {
+  --icon-hover: #ff6719;
 }
 ul.social-buttons a {
   display: flex;
@@ -1458,7 +1474,7 @@ ul.social-buttons a {
   transition: color 0.2s;
 }
 ul.social-buttons a:hover, ul.social-buttons a:focus {
-  color: #084266;
+  color: var(--icon-hover);
   text-decoration: none;
 }
 ul.social-buttons a:focus {
@@ -1466,6 +1482,11 @@ ul.social-buttons a:focus {
 }
 ul.social-buttons a:focus-visible {
   outline: 2px solid #084266;
+}
+ul.social-buttons a svg {
+  width: 0.875em;
+  height: 0.875em;
+  fill: currentColor;
 }
 
 .footer-label {
@@ -1936,11 +1957,17 @@ html.dark-mode .btn-primary:active, html.dark-mode .btn-primary:focus, html.dark
 html.dark-mode .btn-primary:active, html.dark-mode .btn-primary:focus {
   box-shadow: 0 0 0 0.2rem rgba(3, 169, 244, 0.45) !important;
 }
+html.dark-mode ul.social-buttons {
+  --icon-hover: #4ef1ff;
+}
+html.dark-mode ul.social-buttons .x-link {
+  --icon-hover: #fff;
+}
 html.dark-mode ul.social-buttons a {
   color: #a4b1c0;
 }
 html.dark-mode ul.social-buttons a:hover, html.dark-mode ul.social-buttons a:focus {
-  color: #4ef1ff;
+  color: var(--icon-hover);
 }
 html.dark-mode ul.social-buttons a:focus-visible {
   outline-color: #03a9f4;

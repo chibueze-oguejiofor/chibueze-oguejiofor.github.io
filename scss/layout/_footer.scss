@@ -1,13 +1,16 @@
 // Footer, after ubadah.sy (Dec 2026): a quiet, full-width centred block on the
-// page colour. The five contact icons as plain muted icons that turn blue on
-// hover, then "Connect with me" as a small uppercase line where the model puts
-// its copyright.
+// page colour. The four contact icons (email, X, LinkedIn, Substack) are all
+// muted gray at rest and turn their brand's own colour on hover, then "Connect
+// with me" as a small uppercase line where the model puts its copyright.
 .site-footer {
   padding: 48px 32px;
   text-align: center;
 }
 
 ul.social-buttons {
+  // Hover colour of each icon. Email has no brand, so it takes the site's blue.
+  // The dark-mode values are in _theme.scss.
+  --icon-hover: #{$primary};
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -15,6 +18,15 @@ ul.social-buttons {
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
+  .x-link {
+    --icon-hover: #000;
+  }
+  .linkedin-link {
+    --icon-hover: #0a66c2;
+  }
+  .substack-link {
+    --icon-hover: #ff6719;
+  }
   a {
     display: flex;
     align-items: center;
@@ -28,7 +40,7 @@ ul.social-buttons {
     transition: color 0.2s;
     &:hover,
     &:focus {
-      color: $primary;
+      color: var(--icon-hover);
       text-decoration: none;
     }
     &:focus {
@@ -36,6 +48,13 @@ ul.social-buttons {
     }
     &:focus-visible {
       outline: 2px solid $primary;
+    }
+    // X and Substack are inline SVGs (Font Awesome 5.10.2 has neither), sized
+    // to match the LinkedIn glyph and coloured like the font icons.
+    svg {
+      width: 0.875em;
+      height: 0.875em;
+      fill: currentColor;
     }
   }
 }

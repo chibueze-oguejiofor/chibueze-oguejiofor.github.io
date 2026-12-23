@@ -496,12 +496,19 @@ html.dark-mode {
     }
   }
 
-  // Footer
+  // Footer. LinkedIn and Substack keep their light-mode brand colours; X is
+  // black, so it takes its white version here.
+  ul.social-buttons {
+    --icon-hover: #{$cyan};
+    .x-link {
+      --icon-hover: #{$white};
+    }
+  }
   ul.social-buttons a {
     color: $dark-muted;
     &:hover,
     &:focus {
-      color: $cyan;
+      color: var(--icon-hover);
     }
     &:focus-visible {
       outline-color: $sky;

@@ -175,12 +175,14 @@ body.home {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 }
-// Outranks the headshot rule `.profile-photo img { width/height; border }`
-.scholar-links .scholar-link img {
+// The ORCID logo is an inline SVG, in the text colour at rest like the font
+// icons beside it
+.scholar-link svg {
   width: 16px;
   height: 16px;
-  border: none;
   flex-shrink: 0;
+  fill: currentColor;
+  transition: fill 0.2s;
 }
 .cv-link:hover,
 .cv-link:focus {
@@ -193,6 +195,11 @@ body.home {
   border-color: #a6ce39;
   color: #4a7300;
   background: #f6ffe0;
+  // The official logo: green, with the cut-out "iD" backed in white
+  svg {
+    fill: #a6ce39;
+    background: radial-gradient(circle closest-side, $white 75%, transparent 76%);
+  }
 }
 .gscholar-link:hover,
 .gscholar-link:focus {
