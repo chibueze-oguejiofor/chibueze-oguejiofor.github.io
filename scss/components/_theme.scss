@@ -368,26 +368,22 @@ html.dark-mode {
     border-color: $dark-hairline;
     color: $dark-text;
   }
-  .cv-link:hover,
-  .cv-link:focus {
+  .cv-link:hover {
     border-color: $sky;
     color: $white;
     background: rgba($sky, 0.14);
   }
-  .orcid-link:hover,
-  .orcid-link:focus {
+  .orcid-link:hover {
     border-color: #a6ce39;
     color: #a6ce39;
     background: rgba(166, 206, 57, 0.12);
   }
-  .gscholar-link:hover,
-  .gscholar-link:focus {
+  .gscholar-link:hover {
     border-color: #4285f4;
     color: #8ab4f8;
     background: rgba(66, 133, 244, 0.14);
   }
-  .github-link:hover,
-  .github-link:focus {
+  .github-link:hover {
     border-color: $dark-muted;
     color: $white;
     background: $dark-hairline;
@@ -506,8 +502,7 @@ html.dark-mode {
   }
   ul.social-buttons a {
     color: $dark-muted;
-    &:hover,
-    &:focus {
+    &:hover {
       color: var(--icon-hover);
     }
     &:focus-visible {

@@ -169,8 +169,10 @@ body.home {
   color: $text;
   text-decoration: none;
   transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
-  &:hover,
-  &:focus {
+  // Here and in the brand colours below: hover only, not :focus. A clicked link
+  // keeps its focus, so the colour would stay on after the cursor leaves.
+  // Keyboard users get the browser's focus outline.
+  &:hover {
     text-decoration: none;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
@@ -184,14 +186,12 @@ body.home {
   fill: currentColor;
   transition: fill 0.2s;
 }
-.cv-link:hover,
-.cv-link:focus {
+.cv-link:hover {
   border-color: $primary;
   color: $primary;
   background: rgba($primary, 0.06);
 }
-.orcid-link:hover,
-.orcid-link:focus {
+.orcid-link:hover {
   border-color: #a6ce39;
   color: #4a7300;
   background: #f6ffe0;
@@ -201,14 +201,12 @@ body.home {
     background: radial-gradient(circle closest-side, $white 75%, transparent 76%);
   }
 }
-.gscholar-link:hover,
-.gscholar-link:focus {
+.gscholar-link:hover {
   border-color: #4285f4;
   color: #1a5fd0;
   background: #f0f5ff;
 }
-.github-link:hover,
-.github-link:focus {
+.github-link:hover {
   border-color: #333;
   color: #333;
   background: #f5f5f5;

@@ -38,8 +38,9 @@ ul.social-buttons {
     border-radius: 4px;
     text-decoration: none;
     transition: color 0.2s;
-    &:hover,
-    &:focus {
+    // Hover only, not :focus: a clicked link keeps its focus, so the colour
+    // would stay on after the cursor leaves. Keyboard users get the outline.
+    &:hover {
       color: var(--icon-hover);
       text-decoration: none;
     }

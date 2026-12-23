@@ -1172,7 +1172,7 @@ body.home > .site-main {
   text-decoration: none;
   transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
 }
-.scholar-link:hover, .scholar-link:focus {
+.scholar-link:hover {
   text-decoration: none;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
@@ -1185,34 +1185,29 @@ body.home > .site-main {
   transition: fill 0.2s;
 }
 
-.cv-link:hover,
-.cv-link:focus {
+.cv-link:hover {
   border-color: #084266;
   color: #084266;
   background: rgba(8, 66, 102, 0.06);
 }
 
-.orcid-link:hover,
-.orcid-link:focus {
+.orcid-link:hover {
   border-color: #a6ce39;
   color: #4a7300;
   background: #f6ffe0;
 }
-.orcid-link:hover svg,
-.orcid-link:focus svg {
+.orcid-link:hover svg {
   fill: #a6ce39;
   background: radial-gradient(circle closest-side, #fff 75%, transparent 76%);
 }
 
-.gscholar-link:hover,
-.gscholar-link:focus {
+.gscholar-link:hover {
   border-color: #4285f4;
   color: #1a5fd0;
   background: #f0f5ff;
 }
 
-.github-link:hover,
-.github-link:focus {
+.github-link:hover {
   border-color: #333;
   color: #333;
   background: #f5f5f5;
@@ -1473,7 +1468,7 @@ ul.social-buttons a {
   text-decoration: none;
   transition: color 0.2s;
 }
-ul.social-buttons a:hover, ul.social-buttons a:focus {
+ul.social-buttons a:hover {
   color: var(--icon-hover);
   text-decoration: none;
 }
@@ -1835,26 +1830,22 @@ html.dark-mode .scholar-link {
   border-color: #233243;
   color: #e6ebf1;
 }
-html.dark-mode .cv-link:hover,
-html.dark-mode .cv-link:focus {
+html.dark-mode .cv-link:hover {
   border-color: #03a9f4;
   color: #fff;
   background: rgba(3, 169, 244, 0.14);
 }
-html.dark-mode .orcid-link:hover,
-html.dark-mode .orcid-link:focus {
+html.dark-mode .orcid-link:hover {
   border-color: #a6ce39;
   color: #a6ce39;
   background: rgba(166, 206, 57, 0.12);
 }
-html.dark-mode .gscholar-link:hover,
-html.dark-mode .gscholar-link:focus {
+html.dark-mode .gscholar-link:hover {
   border-color: #4285f4;
   color: #8ab4f8;
   background: rgba(66, 133, 244, 0.14);
 }
-html.dark-mode .github-link:hover,
-html.dark-mode .github-link:focus {
+html.dark-mode .github-link:hover {
   border-color: #a4b1c0;
   color: #fff;
   background: #233243;
@@ -1966,7 +1957,7 @@ html.dark-mode ul.social-buttons .x-link {
 html.dark-mode ul.social-buttons a {
   color: #a4b1c0;
 }
-html.dark-mode ul.social-buttons a:hover, html.dark-mode ul.social-buttons a:focus {
+html.dark-mode ul.social-buttons a:hover {
   color: var(--icon-hover);
 }
 html.dark-mode ul.social-buttons a:focus-visible {
