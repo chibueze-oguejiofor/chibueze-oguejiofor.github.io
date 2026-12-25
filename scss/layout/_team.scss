@@ -6,7 +6,7 @@
 // with the CV and academic-profile pill buttons. Below 992px: headshot and
 // buttons (centred), then the text.
 //
-// Bio (.bio-page): the "bio" page title, then the other two bio paragraphs
+// Bio (.bio-page): the "bio" page title, then the other three bio paragraphs
 // (.bio-prose) beside the academic timeline (.bio-timeline-section,
 // _timeline.scss), like ubadah.sy/bio. Below 992px the timeline follows the
 // paragraphs.
@@ -30,7 +30,7 @@ body.home {
 .home-page {
   // Headshot size: phones first; from 992px it also shrinks with the window
   // height so the page fits on one screen
-  --home-photo: 180px;
+  --home-photo: 210px;
   display: flex;
   flex: 1;
   align-items: center;
@@ -144,7 +144,7 @@ body.home {
 
 // CV and academic-profile pill buttons under the headshot: two to a row
 // (one to a row where the column is narrow), each with its logo and a hover
-// in its brand colour
+// in its brand colour (shown while pressed on a touch screen)
 .scholar-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -169,11 +169,16 @@ body.home {
   color: $text;
   text-decoration: none;
   transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
-  // Here and in the brand colours below: hover only, not :focus. A clicked link
-  // keeps its focus, so the colour would stay on after the cursor leaves.
-  // Keyboard users get the browser's focus outline.
+  // The global a:hover rules (navy, underlined) outrank the rest state above,
+  // and a tapped link keeps :hover on a phone
   &:hover {
+    color: $text;
     text-decoration: none;
+  }
+  // Here and in the brand colours below: not on :focus. A clicked link keeps
+  // its focus, so the colour would stay on after the cursor leaves. Keyboard
+  // users get the browser's focus outline.
+  @include brand-hover {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 }
@@ -186,30 +191,38 @@ body.home {
   fill: currentColor;
   transition: fill 0.2s;
 }
-.cv-link:hover {
-  border-color: $primary;
-  color: $primary;
-  background: rgba($primary, 0.06);
-}
-.orcid-link:hover {
-  border-color: #a6ce39;
-  color: #4a7300;
-  background: #f6ffe0;
-  // The official logo: green, with the cut-out "iD" backed in white
-  svg {
-    fill: #a6ce39;
-    background: radial-gradient(circle closest-side, $white 75%, transparent 76%);
+.cv-link {
+  @include brand-hover {
+    border-color: $primary;
+    color: $primary;
+    background: rgba($primary, 0.06);
   }
 }
-.gscholar-link:hover {
-  border-color: #4285f4;
-  color: #1a5fd0;
-  background: #f0f5ff;
+.orcid-link {
+  @include brand-hover {
+    border-color: #a6ce39;
+    color: #4a7300;
+    background: #f6ffe0;
+    // The official logo: green, with the cut-out "iD" backed in white
+    svg {
+      fill: #a6ce39;
+      background: radial-gradient(circle closest-side, $white 75%, transparent 76%);
+    }
+  }
 }
-.github-link:hover {
-  border-color: #333;
-  color: #333;
-  background: #f5f5f5;
+.gscholar-link {
+  @include brand-hover {
+    border-color: #4285f4;
+    color: #1a5fd0;
+    background: #f0f5ff;
+  }
+}
+.github-link {
+  @include brand-hover {
+    border-color: #333;
+    color: #333;
+    background: #f5f5f5;
+  }
 }
 
 // From 576px the role line only breaks at its separators (on phones the
@@ -289,7 +302,7 @@ body.home {
     "timeline";
 }
 
-// The second and third bio paragraphs
+// The bio paragraphs after the home page's opening one
 .bio-prose {
   grid-area: prose;
   min-width: 0;

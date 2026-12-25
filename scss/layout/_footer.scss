@@ -1,7 +1,8 @@
 // Footer, after ubadah.sy (Dec 2026): a quiet, full-width centred block on the
 // page colour. The four contact icons (email, X, LinkedIn, Substack) are all
-// muted gray at rest and turn their brand's own colour on hover, then "Connect
-// with me" as a small uppercase line where the model puts its copyright.
+// muted gray at rest and turn their brand's own colour on hover (while pressed
+// on a touch screen), then "Connect with me" as a small uppercase line where the
+// model puts its copyright.
 .site-footer {
   padding: 48px 32px;
   text-align: center;
@@ -38,11 +39,10 @@ ul.social-buttons {
     border-radius: 4px;
     text-decoration: none;
     transition: color 0.2s;
-    // Hover only, not :focus: a clicked link keeps its focus, so the colour
-    // would stay on after the cursor leaves. Keyboard users get the outline.
-    &:hover {
+    // Not on :focus: a clicked link keeps its focus, so the colour would stay
+    // on after the cursor leaves. Keyboard users get the outline.
+    @include brand-hover {
       color: var(--icon-hover);
-      text-decoration: none;
     }
     &:focus {
       outline: none;

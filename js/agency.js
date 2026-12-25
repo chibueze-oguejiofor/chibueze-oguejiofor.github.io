@@ -98,6 +98,10 @@
     }
   });
 
+  // iPhone Safari applies :active to links only when the page listens for
+  // touches; the icons and pills show their brand colour while pressed
+  document.addEventListener('touchstart', function() {}, { passive: true });
+
   // Dark/light theme toggle: the <head> boot script in each page applies the
   // stored (or system-preferred) theme before first paint; this handles the
   // toolbar button and persists the visitor's choice.
@@ -123,7 +127,8 @@
     { page: 'Home', url: 'index.html', title: 'Academic profiles — ORCID, Google Scholar, GitHub', text: 'ORCID 0000-0002-4950-7545 Google Scholar citations GitHub chibueze-oguejiofor profile links' },
     { page: 'Home', url: 'index.html', title: 'Curriculum Vitae (CV)', text: 'view complete CV resume pdf' },
     // Bio
-    { page: 'Bio', url: 'bio.html', title: 'Doctoral research at the University of Notre Dame', text: 'richter lab tropical cyclone rapid intensification air-sea interaction submesoscale turbulent scales storm intensity geostatistical framework sea surface temperature SST anomalies physics of turbulence coherent turbulent structures roll vortices mesovortices streaks updraft-downdraft couplets hurricane eyewalls influence on storm dynamics' },
+    { page: 'Bio', url: 'bio.html', title: 'Doctoral research at the University of Notre Dame', text: 'richter lab tropical cyclone rapid intensification air-sea interaction submesoscale turbulent scales storm intensity geostatistical framework sea surface temperature SST anomalies physics of turbulence coherent turbulent structures boundary layer roll vortices mesovortices boundary layer streaks eddies hurricane eyewalls dynamics influence on storm intensity' },
+    { page: 'Bio', url: 'bio.html', title: 'Current research interests: satellite remote sensing of tropical cyclones', text: 'remote sensing technology synthetic aperture radar (SAR) overpasses satellite retrievals near-real-time monitoring wind-driven hazards high-resolution wind retrievals hurricane eyewall evolution wind hazards upon landfall' },
     { page: 'Bio', url: 'bio.html', title: 'Ph.D. in Civil and Environmental Engineering & Earth Sciences (Fluid Dynamics), 2020 - 2024', text: 'University of Notre Dame United States dissertation On the Internal Processes Modulating Tropical Cyclone Intensity Turbulent Stresses & Submesoscale Dynamics timeline academic journey' },
     { page: 'Bio', url: 'bio.html', title: 'Postgraduate (PGd.) in Earth System Physics, 2019 - 2020', text: 'International Center for Theoretical Physics ICTP Italy thesis Local and Non-Local PBL schemes in WRF model Impact on the Intensification of Tropical cyclone Idai timeline academic journey' },
     { page: 'Bio', url: 'bio.html', title: 'Masters (MSc.) in Mathematical Sciences, 2018 - 2019', text: 'African Institute for Mathematical Sciences AIMS Rwanda thesis Simulating the influence of Sea Surface Temperature on Tropical Cyclones over South-West Indian ocean UEMS-WRF regional climate model timeline academic journey' },

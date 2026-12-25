@@ -64,3 +64,20 @@ $font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+// Brand colour of an icon or pill: on hover where there is a cursor, and only
+// while pressed on a touch screen. Phones keep :hover on the last thing tapped,
+// so a plain :hover rule would leave the colour on after the tap. The colour
+// shows at once when pressed and fades when the finger lifts.
+@mixin brand-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    &:active {
+      transition-duration: 0s;
+      @content;
+    }
+  }
+}

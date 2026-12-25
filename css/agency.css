@@ -1031,7 +1031,7 @@ body.home > .site-main {
 }
 
 .home-page {
-  --home-photo: 180px;
+  --home-photo: 210px;
   display: flex;
   flex: 1;
   align-items: center;
@@ -1173,8 +1173,19 @@ body.home > .site-main {
   transition: border-color 0.2s, box-shadow 0.2s, color 0.2s, background 0.2s;
 }
 .scholar-link:hover {
+  color: #121212;
   text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scholar-link:hover {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .scholar-link:active {
+    transition-duration: 0s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
 }
 
 .scholar-link svg {
@@ -1185,32 +1196,76 @@ body.home > .site-main {
   transition: fill 0.2s;
 }
 
-.cv-link:hover {
-  border-color: #084266;
-  color: #084266;
-  background: rgba(8, 66, 102, 0.06);
+@media (hover: hover) and (pointer: fine) {
+  .cv-link:hover {
+    border-color: #084266;
+    color: #084266;
+    background: rgba(8, 66, 102, 0.06);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .cv-link:active {
+    transition-duration: 0s;
+    border-color: #084266;
+    color: #084266;
+    background: rgba(8, 66, 102, 0.06);
+  }
 }
 
-.orcid-link:hover {
-  border-color: #a6ce39;
-  color: #4a7300;
-  background: #f6ffe0;
+@media (hover: hover) and (pointer: fine) {
+  .orcid-link:hover {
+    border-color: #a6ce39;
+    color: #4a7300;
+    background: #f6ffe0;
+  }
+  .orcid-link:hover svg {
+    fill: #a6ce39;
+    background: radial-gradient(circle closest-side, #fff 75%, transparent 76%);
+  }
 }
-.orcid-link:hover svg {
-  fill: #a6ce39;
-  background: radial-gradient(circle closest-side, #fff 75%, transparent 76%);
+@media (hover: none), (pointer: coarse) {
+  .orcid-link:active {
+    transition-duration: 0s;
+    border-color: #a6ce39;
+    color: #4a7300;
+    background: #f6ffe0;
+  }
+  .orcid-link:active svg {
+    fill: #a6ce39;
+    background: radial-gradient(circle closest-side, #fff 75%, transparent 76%);
+  }
 }
 
-.gscholar-link:hover {
-  border-color: #4285f4;
-  color: #1a5fd0;
-  background: #f0f5ff;
+@media (hover: hover) and (pointer: fine) {
+  .gscholar-link:hover {
+    border-color: #4285f4;
+    color: #1a5fd0;
+    background: #f0f5ff;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .gscholar-link:active {
+    transition-duration: 0s;
+    border-color: #4285f4;
+    color: #1a5fd0;
+    background: #f0f5ff;
+  }
 }
 
-.github-link:hover {
-  border-color: #333;
-  color: #333;
-  background: #f5f5f5;
+@media (hover: hover) and (pointer: fine) {
+  .github-link:hover {
+    border-color: #333;
+    color: #333;
+    background: #f5f5f5;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .github-link:active {
+    transition-duration: 0s;
+    border-color: #333;
+    color: #333;
+    background: #f5f5f5;
+  }
 }
 
 @media (min-width: 576px) {
@@ -1468,9 +1523,16 @@ ul.social-buttons a {
   text-decoration: none;
   transition: color 0.2s;
 }
-ul.social-buttons a:hover {
-  color: var(--icon-hover);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  ul.social-buttons a:hover {
+    color: var(--icon-hover);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  ul.social-buttons a:active {
+    transition-duration: 0s;
+    color: var(--icon-hover);
+  }
 }
 ul.social-buttons a:focus {
   outline: none;
@@ -1830,25 +1892,68 @@ html.dark-mode .scholar-link {
   border-color: #233243;
   color: #e6ebf1;
 }
-html.dark-mode .cv-link:hover {
-  border-color: #03a9f4;
-  color: #fff;
-  background: rgba(3, 169, 244, 0.14);
+html.dark-mode .scholar-link:hover {
+  color: #e6ebf1;
 }
-html.dark-mode .orcid-link:hover {
-  border-color: #a6ce39;
-  color: #a6ce39;
-  background: rgba(166, 206, 57, 0.12);
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode .cv-link:hover {
+    border-color: #03a9f4;
+    color: #fff;
+    background: rgba(3, 169, 244, 0.14);
+  }
 }
-html.dark-mode .gscholar-link:hover {
-  border-color: #4285f4;
-  color: #8ab4f8;
-  background: rgba(66, 133, 244, 0.14);
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode .cv-link:active {
+    transition-duration: 0s;
+    border-color: #03a9f4;
+    color: #fff;
+    background: rgba(3, 169, 244, 0.14);
+  }
 }
-html.dark-mode .github-link:hover {
-  border-color: #a4b1c0;
-  color: #fff;
-  background: #233243;
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode .orcid-link:hover {
+    border-color: #a6ce39;
+    color: #a6ce39;
+    background: rgba(166, 206, 57, 0.12);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode .orcid-link:active {
+    transition-duration: 0s;
+    border-color: #a6ce39;
+    color: #a6ce39;
+    background: rgba(166, 206, 57, 0.12);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode .gscholar-link:hover {
+    border-color: #4285f4;
+    color: #8ab4f8;
+    background: rgba(66, 133, 244, 0.14);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode .gscholar-link:active {
+    transition-duration: 0s;
+    border-color: #4285f4;
+    color: #8ab4f8;
+    background: rgba(66, 133, 244, 0.14);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode .github-link:hover {
+    border-color: #a4b1c0;
+    color: #fff;
+    background: #233243;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode .github-link:active {
+    transition-duration: 0s;
+    border-color: #a4b1c0;
+    color: #fff;
+    background: #233243;
+  }
 }
 html.dark-mode .profile-photo img {
   border-color: #03a9f4;
@@ -1957,8 +2062,16 @@ html.dark-mode ul.social-buttons .x-link {
 html.dark-mode ul.social-buttons a {
   color: #a4b1c0;
 }
-html.dark-mode ul.social-buttons a:hover {
-  color: var(--icon-hover);
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode ul.social-buttons a:hover {
+    color: var(--icon-hover);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode ul.social-buttons a:active {
+    transition-duration: 0s;
+    color: var(--icon-hover);
+  }
 }
 html.dark-mode ul.social-buttons a:focus-visible {
   outline-color: #03a9f4;
