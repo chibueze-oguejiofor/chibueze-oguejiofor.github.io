@@ -1,5 +1,5 @@
 // Footer, after ubadah.sy (Dec 2026): a quiet, full-width centred block on the
-// page colour. The four contact icons (email, X, LinkedIn, Substack) are all
+// page colour. The four contact icons (YouTube, X, LinkedIn, Substack) are all
 // muted gray at rest and turn their brand's own colour on hover (while pressed
 // on a touch screen), then "Connect with me" as a small uppercase line where the
 // model puts its copyright.
@@ -9,9 +9,8 @@
 }
 
 ul.social-buttons {
-  // Hover colour of each icon. Email has no brand, so it takes the site's blue.
-  // The dark-mode values are in _theme.scss.
-  --icon-hover: #{$primary};
+  // --icon-hover is each icon's brand colour; X's dark-mode value is in
+  // _theme.scss
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -19,6 +18,9 @@ ul.social-buttons {
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
+  .youtube-link {
+    --icon-hover: #f03;
+  }
   .x-link {
     --icon-hover: #000;
   }
@@ -50,12 +52,30 @@ ul.social-buttons {
     &:focus-visible {
       outline: 2px solid $primary;
     }
-    // X and Substack are inline SVGs (Font Awesome 5.10.2 has neither), sized
-    // to match the LinkedIn glyph and coloured like the font icons.
+    // YouTube, X and Substack are inline SVGs (Font Awesome 5.10.2 has no X or
+    // Substack, and its YouTube icon can't have a white triangle), sized to
+    // match the LinkedIn glyph and coloured like the font icons.
     svg {
       width: 0.875em;
       height: 0.875em;
       fill: currentColor;
+    }
+  }
+  // The YouTube logo is wide and low, so it is drawn larger to look the same
+  // size as the others. Its play triangle is cut out at rest and white on the
+  // red, as in the official logo.
+  .youtube-link {
+    svg {
+      width: 1.15em;
+      height: 1.15em;
+    }
+    .play {
+      fill: transparent;
+    }
+    @include brand-hover {
+      .play {
+        fill: $white;
+      }
     }
   }
 }

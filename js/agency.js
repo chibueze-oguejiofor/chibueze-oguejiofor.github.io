@@ -98,6 +98,26 @@
     }
   });
 
+  // Contact form (contact.html): opens the visitor's own email app with the
+  // message filled in. The purpose is the subject; the visitor's name and email
+  // follow the message. The browser checks the required fields first. The form
+  // keeps its text, so nothing is lost if no email app opens.
+  $('.contact-form').on('submit', function(e) {
+    e.preventDefault();
+    var $form = $(this);
+    var mailto = $form.attr('action');
+    var address = mailto.replace('mailto:', '');
+    var value = function(name) {
+      return $.trim($form.find('[name="' + name + '"]').val());
+    };
+    var body = value('message') + '\n\n' + value('name') + '\n' + value('email');
+    window.location.href = mailto +
+      '?subject=' + encodeURIComponent(value('purpose')) +
+      '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+    $form.find('.contact-note').text('Your email app should now be open. If it isn\u2019t, write to me at ')
+      .append($('<a></a>').attr('href', mailto).text(address), '.');
+  });
+
   // iPhone Safari applies :active to links only when the page listens for
   // touches; the icons and pills show their brand colour while pressed
   document.addEventListener('touchstart', function() {}, { passive: true });
@@ -159,8 +179,8 @@
     { page: 'Satellite Products', url: 'satellite-products.html', title: 'Geostationary Satellite', text: 'Advanced Baseline Imager ABI Geostationary Operational Environmental Satellite GOES SAR data sources Hurricane Melissa 2025 landfall Jamaica' },
     // Press (newest first)
     { page: 'Press', url: 'press.html', title: 'Ph.D. student joins NCAR Graduate Visitor Program to examine the dynamics of hurricanes (2022)', text: 'press news media College of Engineering University of Notre Dame NCAR National Center for Atmospheric Research Graduate Visitor Program Boulder Colorado hurricanes' },
-    // Contact (footer on every page)
-    { page: 'Home', url: 'index.html', title: 'Contact — Connect with me', text: 'email oguejiofor.n.chibueze@gmail.com X (formerly Twitter) linkedin substack social contact' }
+    // Contact (the form and email address; the social links are in every footer)
+    { page: 'Contact', url: 'contact.html', title: 'Contact — Connect with me', text: 'email oguejiofor.n.chibueze@gmail.com gmail contact form message reach out YouTube X (formerly Twitter) linkedin substack social' }
   ];
 
   var escapeHtml = function(s) {

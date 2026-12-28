@@ -1,44 +1,79 @@
-// Styling for the contact section
-section#contact {
-  background-color: $gray-900;
-  .section-heading {
-    color: $white;
+// Contact page (contact.html), after ubadah.sy/contact (Dec 2026): a short
+// intro with the email address, then a form of labelled fields. The form opens
+// the visitor's own email app (js/agency.js). Dark-mode colours are in
+// components/_theme.scss.
+.contact-intro {
+  margin: 0 0 32px;
+  font-size: 1rem;
+  line-height: 1.625;
+  a {
+    @include text-link;
+    // A long address must not widen the page on small phones
+    overflow-wrap: anywhere;
   }
-  .form-group {
-    margin-bottom: 25px;
-    input,
-    textarea {
-      padding: 20px;
+}
+
+.contact-form {
+  max-width: 42rem;
+}
+
+.contact-field {
+  margin-bottom: 16px;
+  label {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    span {
+      color: $primary;
     }
-    input.form-control {
-      height: auto;
+  }
+  // 16px text: iPhone Safari zooms in on smaller fields
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+    @include body-font;
+    color: $text;
+    background: $white;
+    border: 1px solid rgba($ink, 0.25);
+    border-radius: 4px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    &::placeholder {
+      color: $muted;
+      opacity: 1;
     }
-    textarea.form-control {
-      height: 248px;
+    &:focus {
+      border-color: $primary;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary, 0.35);
     }
   }
-  .form-control:focus {
-    border-color: $primary;
-    box-shadow: none;
+  textarea {
+    min-height: 104px;
+    resize: vertical;
   }
-  ::-webkit-input-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
+}
+
+// What the button does, then what to do if no email app opened
+.contact-note {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $muted;
+  a {
+    @include text-link;
+    overflow-wrap: anywhere;
   }
-  :-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
-  ::-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
-  :-ms-input-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
+}
+
+@media (min-width: 768px) {
+  .contact-intro {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
   }
 }

@@ -1,8 +1,8 @@
 // Home page (index.html) and bio page (bio.html), after ubadah.sy (Dec 2026).
 //
 // Home (.home-page): one screen, footer included. Left (.hero-text): the name
-// in bold Newsreader with a small Ph.D., the role line in wide tracking, the
-// first bio paragraph and a "bio →" link. Right (.hero-photo): the headshot
+// in bold Newsreader with a small Ph.D., the role and the employer on a line
+// each in wide tracking, the first bio paragraph and a "bio →" link. Right (.hero-photo): the headshot
 // with the CV and academic-profile pill buttons. Below 992px: headshot and
 // buttons (centred), then the text.
 //
@@ -70,13 +70,16 @@ body.home {
   }
 }
 
-// Role line, in wide tracking
+// Role, then employer, one to a line, in wide tracking
 .hero-role {
   margin: 0 0 24px;
   font-size: 1rem;
   line-height: 1.5;
   letter-spacing: 0.1em;
   color: $text;
+  span {
+    display: block;
+  }
 }
 
 // The first bio paragraph, one sentence to a paragraph
@@ -225,8 +228,8 @@ body.home {
   }
 }
 
-// From 576px the role line only breaks at its separators (on phones the
-// segments are wider than the screen, so they wrap freely)
+// From 576px the employer stays on one line (on phones it is wider than the
+// screen, so it wraps)
 @media (min-width: 576px) {
   .hero-role span {
     white-space: nowrap;
@@ -262,8 +265,8 @@ body.home {
   }
 }
 // 992-1199px: the narrowest two-column layout. The buttons stack one to a
-// row, so the photo gives way to them on short windows; a smaller role line
-// keeps it to two lines beside the photo.
+// row, so the photo gives way to them on short windows; the role lines are
+// smaller, so that the employer fits on one line beside the photo.
 @media (min-width: $rail-bp) and (max-width: 1199.98px) {
   .home-page {
     --home-photo: clamp(160px, 100vh - 520px, 220px);
@@ -272,15 +275,19 @@ body.home {
     padding-top: calc(var(--header-h) + 8px);
   }
   .hero-role {
-    font-size: 1rem;
-    letter-spacing: 0.06em;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
   }
 }
 // From 1200px the photo column grows with the window and the buttons sit two
-// to a row; the photo fills the column unless the window is too short
+// to a row. The photo stops at 372px, so that it starts no higher than the name
+// and the buttons end no lower than "bio →", and it shrinks on short windows.
+// The top strip is empty on this page, so the text may start inside it; that
+// keeps the page to one screen with the employer on its own line.
 @media (min-width: 1200px) {
   .home-page {
-    --home-photo: clamp(200px, min(28vw, 100vh - 420px), 420px);
+    --home-photo: clamp(200px, min(28vw, 100vh - 420px), 372px);
+    padding-top: calc(var(--header-h) - 12px);
   }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 420px);

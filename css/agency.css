@@ -1076,6 +1076,9 @@ body.home > .site-main {
   letter-spacing: 0.1em;
   color: #121212;
 }
+.hero-role span {
+  display: block;
+}
 
 .hero-prose {
   max-width: 45rem;
@@ -1307,13 +1310,14 @@ body.home > .site-main {
     padding-top: calc(var(--header-h) + 8px);
   }
   .hero-role {
-    font-size: 1rem;
-    letter-spacing: 0.06em;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
   }
 }
 @media (min-width: 1200px) {
   .home-page {
-    --home-photo: clamp(200px, min(28vw, 100vh - 420px), 420px);
+    --home-photo: clamp(200px, min(28vw, 100vh - 420px), 372px);
+    padding-top: calc(var(--header-h) - 12px);
   }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 420px);
@@ -1439,61 +1443,108 @@ ul.press-list > li + li {
   line-height: 1.625;
 }
 
-section#contact {
-  background-color: #212529;
+.contact-intro {
+  margin: 0 0 32px;
+  font-size: 1rem;
+  line-height: 1.625;
 }
-section#contact .section-heading {
-  color: #fff;
+.contact-intro a {
+  color: #084266;
+  text-decoration: underline;
+  text-decoration-color: #bac7d8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
-section#contact .form-group {
-  margin-bottom: 25px;
+.contact-intro a:hover, .contact-intro a:focus {
+  color: #042133;
+  text-decoration-color: currentColor;
 }
-section#contact .form-group input,
-section#contact .form-group textarea {
-  padding: 20px;
-}
-section#contact .form-group input.form-control {
-  height: auto;
-}
-section#contact .form-group textarea.form-control {
-  height: 248px;
-}
-section#contact .form-control:focus {
-  border-color: #084266;
-  box-shadow: none;
-}
-section#contact ::-webkit-input-placeholder {
-  font-weight: 700;
-  color: #ced4da;
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
-}
-section#contact :-moz-placeholder {
-  font-weight: 700;
-  color: #ced4da;
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
-}
-section#contact ::-moz-placeholder {
-  font-weight: 700;
-  color: #ced4da;
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
-}
-section#contact :-ms-input-placeholder {
-  font-weight: 700;
-  color: #ced4da;
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
+.contact-intro a {
+  overflow-wrap: anywhere;
 }
 
+.contact-form {
+  max-width: 42rem;
+}
+
+.contact-field {
+  margin-bottom: 16px;
+}
+.contact-field label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.contact-field label span {
+  color: #084266;
+}
+.contact-field input,
+.contact-field textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  color: #121212;
+  background: #fff;
+  border: 1px solid rgba(4, 33, 51, 0.25);
+  border-radius: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: #566170;
+  opacity: 1;
+}
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #084266;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(8, 66, 102, 0.35);
+}
+.contact-field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.contact-note {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #566170;
+}
+.contact-note a {
+  color: #084266;
+  text-decoration: underline;
+  text-decoration-color: #bac7d8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.contact-note a:hover, .contact-note a:focus {
+  color: #042133;
+  text-decoration-color: currentColor;
+}
+.contact-note a {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .contact-intro {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
 .site-footer {
   padding: 48px 32px;
   text-align: center;
 }
 
 ul.social-buttons {
-  --icon-hover: #084266;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1501,6 +1552,9 @@ ul.social-buttons {
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
+}
+ul.social-buttons .youtube-link {
+  --icon-hover: #f03;
 }
 ul.social-buttons .x-link {
   --icon-hover: #000;
@@ -1544,6 +1598,26 @@ ul.social-buttons a svg {
   width: 0.875em;
   height: 0.875em;
   fill: currentColor;
+}
+ul.social-buttons .youtube-link svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+ul.social-buttons .youtube-link .play {
+  fill: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  ul.social-buttons .youtube-link:hover .play {
+    fill: #fff;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  ul.social-buttons .youtube-link:active {
+    transition-duration: 0s;
+  }
+  ul.social-buttons .youtube-link:active .play {
+    fill: #fff;
+  }
 }
 
 .footer-label {
@@ -2004,6 +2078,38 @@ html.dark-mode .press-title a:hover, html.dark-mode .press-title a:focus {
 html.dark-mode .press-meta {
   color: #a4b1c0;
 }
+html.dark-mode .contact-intro a,
+html.dark-mode .contact-note a {
+  color: #4ef1ff;
+  text-decoration-color: rgba(78, 241, 255, 0.4);
+}
+html.dark-mode .contact-intro a:hover, html.dark-mode .contact-intro a:focus,
+html.dark-mode .contact-note a:hover,
+html.dark-mode .contact-note a:focus {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+html.dark-mode .contact-field label span {
+  color: #4ef1ff;
+}
+html.dark-mode .contact-field input,
+html.dark-mode .contact-field textarea {
+  color: #e6ebf1;
+  background: #12202c;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+html.dark-mode .contact-field input::placeholder,
+html.dark-mode .contact-field textarea::placeholder {
+  color: #a4b1c0;
+}
+html.dark-mode .contact-field input:focus,
+html.dark-mode .contact-field textarea:focus {
+  border-color: #03a9f4;
+  box-shadow: 0 0 0 2px rgba(3, 169, 244, 0.4);
+}
+html.dark-mode .contact-note {
+  color: #a4b1c0;
+}
 html.dark-mode .portfolio-item .portfolio-card {
   background-color: #12202c;
   border-color: #233243;
@@ -2052,9 +2158,6 @@ html.dark-mode .btn-primary:active, html.dark-mode .btn-primary:focus, html.dark
 }
 html.dark-mode .btn-primary:active, html.dark-mode .btn-primary:focus {
   box-shadow: 0 0 0 0.2rem rgba(3, 169, 244, 0.45) !important;
-}
-html.dark-mode ul.social-buttons {
-  --icon-hover: #4ef1ff;
 }
 html.dark-mode ul.social-buttons .x-link {
   --icon-hover: #fff;
