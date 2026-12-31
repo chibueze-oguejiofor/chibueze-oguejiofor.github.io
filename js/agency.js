@@ -144,7 +144,7 @@
   var searchIndex = [
     // Home
     { page: 'Home', url: 'index.html', title: 'Chibueze N. Oguejiofor, Ph.D. — Scientist II, Verisk', text: 'Scientist II Verisk Catastrophe & Risk Solutions United States research scientist high-resolution modeling of hurricane physics fluid dynamics meteorology submesoscale turbulent-scale dynamics tropical cyclone intensity natural catastrophe NatCat risk modeling boundary layer physics of hurricanes satellite intelligence synthetic aperture radar SAR near-real-time wind hazard' },
-    { page: 'Home', url: 'index.html', title: 'Academic profiles — ORCID, Google Scholar, GitHub', text: 'ORCID 0000-0002-4950-7545 Google Scholar citations GitHub chibueze-oguejiofor profile links' },
+    { page: 'Home', url: 'index.html', title: 'Academic profiles — Google Scholar, ORCID, ResearchGate, GitHub', text: 'Google Scholar citations ORCID 0000-0002-4950-7545 ResearchGate GitHub chibueze-oguejiofor profile links' },
     { page: 'Home', url: 'index.html', title: 'Curriculum Vitae (CV)', text: 'view complete CV resume pdf' },
     // Bio
     { page: 'Bio', url: 'bio.html', title: 'Doctoral research at the University of Notre Dame', text: 'richter lab tropical cyclone rapid intensification air-sea interaction submesoscale turbulent scales storm intensity geostatistical framework sea surface temperature SST anomalies physics of turbulence coherent turbulent structures boundary layer roll vortices mesovortices boundary layer streaks eddies hurricane eyewalls dynamics influence on storm intensity' },

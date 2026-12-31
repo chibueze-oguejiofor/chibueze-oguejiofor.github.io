@@ -1104,28 +1104,43 @@ body.home > .site-main {
   text-decoration-color: currentColor;
 }
 
-.home-more {
+.hero-more {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.home-more,
+.home-cv {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  margin-top: 20px;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.5;
   color: #084266;
-  text-transform: lowercase;
   text-decoration: none;
   transition: color 0.2s;
 }
-.home-more span {
+.home-more span,
+.home-cv span {
   transition: transform 0.2s ease-out;
 }
-.home-more:hover, .home-more:focus {
+.home-more:hover, .home-more:focus,
+.home-cv:hover,
+.home-cv:focus {
   color: #042133;
   text-decoration: none;
 }
-.home-more:hover span, .home-more:focus span {
+.home-more:hover span, .home-more:focus span,
+.home-cv:hover span,
+.home-cv:focus span {
   transform: translateX(3px);
+}
+
+.home-more {
+  text-transform: lowercase;
 }
 
 .hero-photo {
@@ -1200,22 +1215,6 @@ body.home > .site-main {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cv-link:hover {
-    border-color: #084266;
-    color: #084266;
-    background: rgba(8, 66, 102, 0.06);
-  }
-}
-@media (hover: none), (pointer: coarse) {
-  .cv-link:active {
-    transition-duration: 0s;
-    border-color: #084266;
-    color: #084266;
-    background: rgba(8, 66, 102, 0.06);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
   .orcid-link:hover {
     border-color: #a6ce39;
     color: #4a7300;
@@ -1252,6 +1251,30 @@ body.home > .site-main {
     border-color: #4285f4;
     color: #1a5fd0;
     background: #f0f5ff;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .researchgate-link:hover {
+    border-color: #00ccbb;
+    color: #00756b;
+    background: #e8fbf9;
+  }
+  .researchgate-link:hover i {
+    color: #00ccbb;
+    background: linear-gradient(#fff, #fff) center/80% 80% no-repeat;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .researchgate-link:active {
+    transition-duration: 0s;
+    border-color: #00ccbb;
+    color: #00756b;
+    background: #e8fbf9;
+  }
+  .researchgate-link:active i {
+    color: #00ccbb;
+    background: linear-gradient(#fff, #fff) center/80% 80% no-repeat;
   }
 }
 
@@ -1952,10 +1975,13 @@ html.dark-mode .tl-thesis a:focus {
   color: #fff;
   text-decoration-color: currentColor;
 }
-html.dark-mode .home-more {
+html.dark-mode .home-more,
+html.dark-mode .home-cv {
   color: #4ef1ff;
 }
-html.dark-mode .home-more:hover, html.dark-mode .home-more:focus {
+html.dark-mode .home-more:hover, html.dark-mode .home-more:focus,
+html.dark-mode .home-cv:hover,
+html.dark-mode .home-cv:focus {
   color: #fff;
 }
 html.dark-mode .bio-timeline-section {
@@ -1968,21 +1994,6 @@ html.dark-mode .scholar-link {
 }
 html.dark-mode .scholar-link:hover {
   color: #e6ebf1;
-}
-@media (hover: hover) and (pointer: fine) {
-  html.dark-mode .cv-link:hover {
-    border-color: #03a9f4;
-    color: #fff;
-    background: rgba(3, 169, 244, 0.14);
-  }
-}
-@media (hover: none), (pointer: coarse) {
-  html.dark-mode .cv-link:active {
-    transition-duration: 0s;
-    border-color: #03a9f4;
-    color: #fff;
-    background: rgba(3, 169, 244, 0.14);
-  }
 }
 @media (hover: hover) and (pointer: fine) {
   html.dark-mode .orcid-link:hover {
@@ -2012,6 +2023,21 @@ html.dark-mode .scholar-link:hover {
     border-color: #4285f4;
     color: #8ab4f8;
     background: rgba(66, 133, 244, 0.14);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.dark-mode .researchgate-link:hover {
+    border-color: #00ccbb;
+    color: #00ccbb;
+    background: rgba(0, 204, 187, 0.12);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  html.dark-mode .researchgate-link:active {
+    transition-duration: 0s;
+    border-color: #00ccbb;
+    color: #00ccbb;
+    background: rgba(0, 204, 187, 0.12);
   }
 }
 @media (hover: hover) and (pointer: fine) {

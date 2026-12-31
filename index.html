@@ -44,7 +44,7 @@
 
   <!-- Custom styles for this template -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-mode');}})();</script>
-  <link href="css/agency.css?v=30" rel="stylesheet">
+  <link href="css/agency.css?v=31" rel="stylesheet">
 
 </head>
 
@@ -115,8 +115,8 @@
 
   <main class="site-main" id="main-content">
 
-    <!-- Home: name, role, the first bio paragraph and a link to the rest of
-         the bio on the left; the headshot with the CV and profile buttons
+    <!-- Home: name, role, the first bio paragraph and links to the rest of
+         the bio and the CV on the left; the headshot with the profile buttons
          on the right. Sized to fit one screen, footer included. -->
     <section class="home-page">
       <div class="page-wrap">
@@ -128,7 +128,10 @@
               <p>I am a research scientist applying my expertise in high-resolution modeling of hurricane physics, fluid dynamics and meteorology towards an understanding of the submesoscale and turbulent-scale dynamics affecting tropical cyclone intensity.</p>
               <p>I currently work in the natural catastrophe (NatCat) risk modeling space, where I combine my domain expertise in the boundary layer physics of hurricanes with satellite intelligence, primarily from synthetic aperture radar (SAR), to assess near-real-time wind hazard.</p>
             </div>
-            <a class="home-more" href="bio.html">Bio <span aria-hidden="true">&rarr;</span></a>
+            <div class="hero-more">
+              <a class="home-more" href="bio.html">Bio <span aria-hidden="true">&rarr;</span></a>
+              <a class="home-cv" href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">CV <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </div>
 
           <div class="hero-photo">
@@ -136,21 +139,21 @@
               <img src="img/Chibueze.jpg" alt="Chibueze's headshot">
             </a>
             <div class="scholar-links">
-              <a class="scholar-link cv-link" href="CV/chibueze_oguejiofor_cv.pdf" target="_blank">
-                <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                CV
+              <a class="scholar-link gscholar-link" href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                Google Scholar
               </a>
               <a class="scholar-link orcid-link" href="https://orcid.org/0000-0002-4950-7545" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
                 ORCID
               </a>
+              <a class="scholar-link researchgate-link" href="https://www.researchgate.net/profile/Chibueze-Oguejiofor?ev=hdr_xprf" target="_blank" rel="noopener">
+                <i class="fab fa-researchgate" aria-hidden="true"></i>
+                ResearchGate
+              </a>
               <a class="scholar-link github-link" href="https://github.com/chibueze-oguejiofor" target="_blank" rel="noopener">
                 <i class="fab fa-github" aria-hidden="true"></i>
                 GitHub
-              </a>
-              <a class="scholar-link gscholar-link" href="https://scholar.google.com/citations?user=DgbfTCoAAAAJ&hl=en" target="_blank" rel="noopener">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                Google Scholar
               </a>
             </div>
           </div>
@@ -195,7 +198,7 @@
   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
   <!-- Custom scripts for this template -->
-  <script src="js/agency.min.js?v=20"></script>
+  <script src="js/agency.min.js?v=21"></script>
 
 </body>
 

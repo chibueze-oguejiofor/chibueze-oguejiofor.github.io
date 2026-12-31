@@ -349,9 +349,10 @@ html.dark-mode {
   .tl-thesis a {
     @include dark-text-link;
   }
-  // "bio →"; the hover is restated, because the dark rest-state rule outranks
-  // the light :hover
-  .home-more {
+  // "bio →" and "CV →"; the hover is restated, because the dark rest-state
+  // rule outranks the light :hover
+  .home-more,
+  .home-cv {
     color: $cyan;
     &:hover,
     &:focus {
@@ -361,7 +362,7 @@ html.dark-mode {
   .bio-timeline-section {
     border-top-color: $dark-hairline;
   }
-  // CV and profile pills; each brand hover is restated, because the dark
+  // Profile pills; each brand hover is restated, because the dark
   // rest-state rule outranks the light :hover
   .scholar-link {
     background: $dark-surface;
@@ -371,13 +372,6 @@ html.dark-mode {
     // :hover on a phone
     &:hover {
       color: $dark-text;
-    }
-  }
-  .cv-link {
-    @include brand-hover {
-      border-color: $sky;
-      color: $white;
-      background: rgba($sky, 0.14);
     }
   }
   .orcid-link {
@@ -392,6 +386,13 @@ html.dark-mode {
       border-color: #4285f4;
       color: #8ab4f8;
       background: rgba(66, 133, 244, 0.14);
+    }
+  }
+  .researchgate-link {
+    @include brand-hover {
+      border-color: #00ccbb;
+      color: #00ccbb;
+      background: rgba(0, 204, 187, 0.12);
     }
   }
   .github-link {

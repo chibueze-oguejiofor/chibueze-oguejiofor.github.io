@@ -2,9 +2,10 @@
 //
 // Home (.home-page): one screen, footer included. Left (.hero-text): the name
 // in bold Newsreader with a small Ph.D., the role and the employer on a line
-// each in wide tracking, the first bio paragraph and a "bio →" link. Right (.hero-photo): the headshot
-// with the CV and academic-profile pill buttons. Below 992px: headshot and
-// buttons (centred), then the text.
+// each in wide tracking, the first bio paragraph, then the "bio →" and "CV →"
+// links side by side. Right (.hero-photo): the headshot with the
+// academic-profile pill buttons. Below 992px: headshot and buttons (centred),
+// then the text.
 //
 // Bio (.bio-page): the "bio" page title, then the other three bio paragraphs
 // (.bio-prose) beside the academic timeline (.bio-timeline-section,
@@ -98,17 +99,23 @@ body.home {
   }
 }
 
-// "bio →": the way on to the rest of the bio; the arrow nudges right on hover
-.home-more {
+// Under the paragraphs, a pair of small links: "bio →", the way on to the rest
+// of the bio, and "CV →" (the PDF); each arrow nudges right on hover
+.hero-more {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 20px;
+}
+.home-more,
+.home-cv {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  margin-top: 20px;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.5;
   color: $primary;
-  text-transform: lowercase;
   text-decoration: none;
   transition: color 0.2s;
   span {
@@ -122,6 +129,9 @@ body.home {
       transform: translateX(3px);
     }
   }
+}
+.home-more {
+  text-transform: lowercase;
 }
 
 // Headshot: circular, inside a thin blue ring
@@ -145,7 +155,7 @@ body.home {
   }
 }
 
-// CV and academic-profile pill buttons under the headshot: two to a row
+// Academic-profile pill buttons under the headshot: two to a row
 // (one to a row where the column is narrow), each with its logo and a hover
 // in its brand colour (shown while pressed on a touch screen)
 .scholar-links {
@@ -194,13 +204,6 @@ body.home {
   fill: currentColor;
   transition: fill 0.2s;
 }
-.cv-link {
-  @include brand-hover {
-    border-color: $primary;
-    color: $primary;
-    background: rgba($primary, 0.06);
-  }
-}
 .orcid-link {
   @include brand-hover {
     border-color: #a6ce39;
@@ -218,6 +221,18 @@ body.home {
     border-color: #4285f4;
     color: #1a5fd0;
     background: #f0f5ff;
+  }
+}
+.researchgate-link {
+  @include brand-hover {
+    border-color: #00ccbb;
+    color: #00756b;
+    background: #e8fbf9;
+    // The official logo: a teal square, with the cut-out "RG" backed in white
+    i {
+      color: #00ccbb;
+      background: linear-gradient($white, $white) center / 80% 80% no-repeat;
+    }
   }
 }
 .github-link {
